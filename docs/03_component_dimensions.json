@@ -1,33 +1,33 @@
 {
-  "schema_version": "5.3",
+  "schema_version": "5.4",
   "generated": "2026-12-24",
   "units": "mm",
   "conventions": {
     "length_width": "largest outline including leads",
     "height": "maximum Z above the mounting surface",
-    "main_board_count": "copies soldered on each side of the only PCB; null means the part is wired to it; top faces the battery, bottom faces up",
+    "main_board_count": "copies soldered on each side of the only PCB; null means the part is wired to it; top faces the battery, bottom faces up. Sides follow the Session 2A floorplan and may change in layout",
     "needs_caliper_check": "true when the size does not come from a datasheet or shop drawing for this exact part",
     "footprint": "only for parts soldered to the main PCB. status: library or drawing"
   },
   "estimated_envelope": {
     "main_pcb": {
-      "length_mm": 54,
+      "length_mm": 58,
       "width_mm": 39.0,
       "layers": 4,
-      "top_courtyard_mm2": 1200,
-      "bottom_courtyard_mm2": 1310,
-      "assumed_utilisation": 0.62,
       "kicad_courtyard_utilisation": {
-        "top": 0.79,
-        "bottom": 0.71,
-        "includes": "130 mm2 of wire holes on each side; excludes test pads, JP1 and mounting holes"
+        "average": 0.75,
+        "includes": "both sides, with wire holes, through holes, 22 test pads, JP1, 2 screw holes and the via area under the module"
       },
       "sides_populated": 2,
       "orientation": "top side faces the battery, bottom side (module) faces up",
       "tall_parts_strip": {
-        "depth_mm": 10.2,
+        "depth_mm": 14.2,
         "used_width_mm": 19.7,
         "needs_depth_mm": 7.8
+      },
+      "mounting": {
+        "front": "2x M2 screw, 2.2 mm hole",
+        "rear": "2 printed tongues, 6 mm wide, 1.2 mm deep, beside the module"
       }
     },
     "front_bay": {
@@ -76,7 +76,7 @@
       "speaker_faces": "up through a slotted grille"
     },
     "robot": {
-      "length_mm": 116,
+      "length_mm": 120,
       "width_mm": 65.0,
       "height_mm": 81,
       "tolerance_mm": 5,
@@ -115,8 +115,8 @@
       ]
     },
     "bom_totals_vnd": {
-      "lines": 58,
-      "landed_total": 2203721
+      "lines": 57,
+      "landed_total": 2202467
     }
   },
   "components": [
@@ -295,7 +295,7 @@
       "datasheet_url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi160-ds000.pdf",
       "footprint": {
         "status": "drawing",
-        "source": "Rows of 7 and 5 holes at 2.54 mm pitch, 10.16 mm apart, the 5-hole row under holes 2 to 6. First hole 1.4 mm from both edges. Seen from the component side, left to right: SAO CS SDA SCL GND 3V3 VIN, then SDX SCX INT1 INT2 OCS. On a seller photo the 5-hole row sits about 0.2 mm towards VIN, so give that row oval holes, 1.0 x 1.4 mm. Do not use the two 3 mm holes"
+        "source": "Rows of 7 and 5 holes at 2.54 mm pitch, 10.16 mm apart, the 5-hole row under holes 2 to 6. First hole 1.4 mm from both edges. Seen from the component side, left to right: SAO CS SDA SCL GND 3V3 VIN, then SDX SCX INT1 INT2 OCS. On a seller photo the 5-hole row sits about 0.2 mm towards VIN, so that row has round 1.2 mm holes. Do not use the two 3 mm holes"
       }
     },
     {
@@ -417,7 +417,7 @@
       },
       "footprint": {
         "status": "drawing",
-        "source": "24 pads 0.30 x 1.25 at 0.5 mm pitch, 11.5 mm first to last. Two tabs 2.4 wide, 18.8 mm outside to outside, 1.25 mm from tab to the centre of the first pad. Tabs start where the pads end and are about 2.7 long (scaled)"
+        "source": "24 pads 0.30 x 1.25 at 0.5 mm pitch, 11.5 mm first to last. Two tabs 2.4 wide, 18.8 mm outside to outside, 1.25 mm from tab to the centre of the first pad. Tabs start where the pads end and are about 2.7 long (scaled). Pin 1 is on the right, seen from the component side with the cable entering from below"
       }
     },
     {
@@ -583,8 +583,8 @@
       "qty": 1,
       "assembly_method": "Hand_SMD",
       "main_board_count": {
-        "top": 1,
-        "bottom": 0
+        "top": 0,
+        "bottom": 1
       },
       "length_mm": 3.0,
       "width_mm": 3.0,
@@ -708,8 +708,8 @@
       "qty": 5,
       "assembly_method": "Hand_SMD",
       "main_board_count": {
-        "top": 3,
-        "bottom": 2
+        "top": 2,
+        "bottom": 3
       },
       "length_mm": 5.28,
       "width_mm": 2.7,
@@ -855,8 +855,8 @@
       "qty": 4,
       "assembly_method": "Hand_SMD",
       "main_board_count": {
-        "top": 4,
-        "bottom": 0
+        "top": 1,
+        "bottom": 3
       },
       "length_mm": 3.5,
       "width_mm": 2.8,
@@ -871,14 +871,14 @@
     },
     {
       "id": "C22",
-      "designators": "C5-C16",
+      "designators": "C5-C14",
       "part": "Samsung 22 uF 16 V capacitor",
       "package": "0805",
-      "qty": 12,
+      "qty": 10,
       "assembly_method": "Hand_SMD",
       "main_board_count": {
-        "top": 6,
-        "bottom": 6
+        "top": 3,
+        "bottom": 7
       },
       "length_mm": 2.0,
       "width_mm": 1.25,
@@ -893,14 +893,14 @@
     },
     {
       "id": "C10",
-      "designators": "C17-C24",
+      "designators": "C17-C22",
       "part": "Yageo 10 uF 16 V capacitor",
       "package": "0603",
-      "qty": 8,
+      "qty": 6,
       "assembly_method": "Hand_SMD",
       "main_board_count": {
-        "top": 8,
-        "bottom": 0
+        "top": 3,
+        "bottom": 3
       },
       "length_mm": 1.6,
       "width_mm": 0.8,
@@ -915,14 +915,14 @@
     },
     {
       "id": "C1U",
-      "designators": "C25-C36",
+      "designators": "C25-C31",
       "part": "Samsung 1 uF 16 V capacitor",
       "package": "0603",
-      "qty": 12,
+      "qty": 7,
       "assembly_method": "Hand_SMD",
       "main_board_count": {
-        "top": 12,
-        "bottom": 0
+        "top": 6,
+        "bottom": 1
       },
       "length_mm": 1.6,
       "width_mm": 0.8,
@@ -937,14 +937,14 @@
     },
     {
       "id": "C01",
-      "designators": "C37-C66",
+      "designators": "C37-C53",
       "part": "Samsung 100 nF 50 V capacitor",
       "package": "0603",
-      "qty": 30,
+      "qty": 17,
       "assembly_method": "Hand_SMD",
       "main_board_count": {
-        "top": 30,
-        "bottom": 0
+        "top": 11,
+        "bottom": 6
       },
       "length_mm": 1.6,
       "width_mm": 0.8,
@@ -962,11 +962,11 @@
       "designators": "R-1K",
       "part": "Resistor 1k 1%",
       "package": "0603",
-      "qty": 6,
+      "qty": 7,
       "assembly_method": "Hand_SMD",
       "main_board_count": {
-        "top": 6,
-        "bottom": 0
+        "top": 4,
+        "bottom": 3
       },
       "length_mm": 1.6,
       "width_mm": 0.8,
@@ -984,11 +984,11 @@
       "designators": "R-2K2",
       "part": "Resistor 2.2k 1%",
       "package": "0603",
-      "qty": 8,
+      "qty": 10,
       "assembly_method": "Hand_SMD",
       "main_board_count": {
         "top": 8,
-        "bottom": 0
+        "bottom": 2
       },
       "length_mm": 1.6,
       "width_mm": 0.8,
@@ -1006,11 +1006,11 @@
       "designators": "R-10K",
       "part": "Resistor 10k 1%",
       "package": "0603",
-      "qty": 18,
+      "qty": 13,
       "assembly_method": "Hand_SMD",
       "main_board_count": {
-        "top": 18,
-        "bottom": 0
+        "top": 6,
+        "bottom": 7
       },
       "length_mm": 1.6,
       "width_mm": 0.8,
@@ -1028,11 +1028,11 @@
       "designators": "R-100K",
       "part": "Resistor 100k 1%",
       "package": "0603",
-      "qty": 10,
+      "qty": 13,
       "assembly_method": "Hand_SMD",
       "main_board_count": {
         "top": 10,
-        "bottom": 0
+        "bottom": 3
       },
       "length_mm": 1.6,
       "width_mm": 0.8,
@@ -1050,11 +1050,11 @@
       "designators": "R-100",
       "part": "Resistor 100R 1%",
       "package": "0603",
-      "qty": 6,
+      "qty": 5,
       "assembly_method": "Hand_SMD",
       "main_board_count": {
-        "top": 6,
-        "bottom": 0
+        "top": 0,
+        "bottom": 5
       },
       "length_mm": 1.6,
       "width_mm": 0.8,
@@ -1119,8 +1119,8 @@
       "qty": 2,
       "assembly_method": "Hand_SMD",
       "main_board_count": {
-        "top": 2,
-        "bottom": 0
+        "top": 1,
+        "bottom": 1
       },
       "length_mm": 3.2,
       "width_mm": 1.6,
@@ -1249,31 +1249,6 @@
       "weight_g": 13.5,
       "mounting_holes": [],
       "mounting_note": "2 ear holes, spacing to be measured"
-    },
-    {
-      "id": "JSRV",
-      "designators": "J9,J10",
-      "part": "Pin header 2.54 mm right angle, cut to 1x3",
-      "package": "THT P2.54, one 40-pin strip",
-      "qty": 1,
-      "assembly_method": "Hand_THT",
-      "main_board_count": {
-        "top": 0,
-        "bottom": 2
-      },
-      "length_mm": 7.62,
-      "width_mm": 10.4,
-      "height_mm": 2.54,
-      "needs_caliper_check": false,
-      "dimension_source": "Shop drawing, 6 mm pin type",
-      "datasheet_url": "https://file.thegioiic.com/upload/large/10287.jpg",
-      "mating_clearance_mm": {
-        "insertion_depth": 14.0
-      },
-      "footprint": {
-        "status": "library",
-        "source": "KiCad PinHeader_1x03_P2.54mm_Horizontal"
-      }
     },
     {
       "id": "J6",

@@ -9,7 +9,7 @@ Values marked *(est.)* are engineering estimates. Everything else comes from a d
 | Block | Choice |
 |---|---|
 | Compute | ESP32-S31-WROOM-1-N16R16V, soldered by hand |
-| Boards | **One** main PCB, 54 x 39 mm, 4 layers. Everything else is wired to it |
+| Boards | **One** main PCB, 58 x 39 mm, 4 layers. Everything else is wired to it |
 | Localization | One VL53L8CX 8x8 ToF module, motor encoders, IMU |
 | Drivetrain | Two printed tracks, two N20 300 rpm encoder motors mounted diagonally |
 | Face | 1.14 in 135x240 SPI LCD module, landscape |
@@ -21,7 +21,7 @@ Values marked *(est.)* are engineering estimates. Everything else comes from a d
 | Battery | One flat 1200 mAh LiPo, with charger and protection on the main PCB |
 | Servos | SG90 for the head, MG90S for the lift arm |
 | Dock | Two spring contacts, magnets, an old USB cable. No PCB |
-| Robot | about 116 x 65 x 81 mm, +/-5 mm |
+| Robot | about 120 x 65 x 81 mm, +/-5 mm |
 
 ### What was simplified
 
@@ -44,7 +44,7 @@ The previous robot was used as a reference only. Five ideas come from it: two se
 - **Smart home.** Home Assistant over MQTT first, plain HTTP as a fallback, Matter over Wi-Fi later.
 - **Voice.** The wake word and echo cancellation run on the robot. Speech recognition, the assistant and speech synthesis run online.
 - **USB.** The USB-C port goes to the high-speed OTG pads, for charging, flashing and debugging.
-- **Rev A test pads:** USB-Serial-JTAG, UART0, EN, BOOT, battery, switched battery, both 5 V rails, 3.3 V, 2.8 V, 1.2 V, I2C0, I2C1 and the camera clock.
+- **Rev A test pads:** USB-Serial-JTAG, UART0, EN, BOOT, battery, switched battery, both 5 V rails, 3.3 V before and after JP1, 2.8 V, 1.2 V, I2C0, I2C1, the camera clock, GPIO60, the ToF interrupt and ground.
 
 ## 3. Localization
 
@@ -68,7 +68,7 @@ The previous robot was used as a reference only. Five ideas come from it: two se
 ### The ToF sensor
 
 - **VL53L8CX module.** It sees 2.45 m on dark grey and 4.0 m on white. The VL53L5CX sees 1.3 m and 3.5 m at the same price, and stays as the backup.
-- **What the module must have.** This design supplies only 3.3 V. The module needs its own 1.8 V regulator and level shifter. Bridge SPI_I2C_N to GND on it to select I2C.
+- **What the module must have.** This design supplies only 3.3 V. The module needs its own 1.8 V regulator and level shifter. Bridge SPI_I2C_N and NCS to GND on it to select I2C.
 - **Why one.** The module is about 34.9 mm wide and the front bay is 38. While driving, the robot sees 45 degrees ahead. A pet or a foot arriving from the side is seen later.
 
 ### Placement and method
@@ -85,7 +85,7 @@ The previous robot was used as a reference only. Five ideas come from it: two se
 
 1. Leave the dock on schedule if the charge is above 60%.
 2. Drive at 0.15 m/s between rooms, with a scan turn at each stop.
-3. Return at 20% charge or 3.55 V. Stop all optional loads at 10%. Shut down at 3.2 V.
+3. Return at 20% charge or 3.55 V. Stop all optional loads at 10%. Go to deep sleep at 3.2 V. The board still draws about 13 to 25 mA then, so the protection cuts the cell off within a few hours. Only the slide switch turns the robot off.
 4. Home on the AprilTag, reverse into the dock, and confirm contact through the 5 V input sense line. The tag needs light, so the dock should carry a small lamp for night patrols.
 
 A 24 GHz presence radar was considered and dropped, because no pins are left. A wall-mounted one reporting to Home Assistant does the job better.
@@ -171,7 +171,7 @@ Dock 5V --- SS34 --+      |                                |
                                         |                              +--> ESP32-S31, LCD, IMU, AHT20, encoders, cliff LEDs
                                         |                              +--> VL53L8CX module, audio module
                                         |                              +--> IR emitter (180 mA pulses)
-                                        |                              +--> LDO 2.8 V, LDO 1.2 V --> camera
+                                        |                              +--> camera I/O, LDO 2.8 V and LDO 1.2 V --> camera
                                         +--> DRV8833 --> 2x N20 motors
                                         +--> MT3608 "B" --> 5V_S --> PTC 0.75 A --> 2x servos
 SERVO_EN (GPIO40, pulled low) --> enable pin of MT3608 "B"
@@ -180,7 +180,7 @@ SERVO_EN (GPIO40, pulled low) --> enable pin of MT3608 "B"
 - **Why two boosts stay.** The 3.3 V rail never shares a converter with the servos. A servo stall can pull its own 5 V rail down without resetting the processor. This is the one part of the power design that must not be cut.
 - **Why a buck after the boost.** A 3.3 V LDO from 5 V would save about 10.000 VND, but it would waste a third of the energy as heat beside the temperature sensor.
 - **Why one cell.** It charges from any USB port. Motors reach 280 mm/s on it, which is enough.
-- **Servo enable.** With MT3608 "B" disabled, the servo rail sits just below battery voltage. The servos get no pulses, so they stay still.
+- **Servo enable.** With MT3608 "B" disabled, the servo rail sits just below battery voltage. A 10 k pull-down on each signal wire stops stray pulses, so the servos stay still.
 - **Slide switch.** It cuts every load. It is rated 2 A, and the 2.1 A stall peaks last under 0.6 s. **The battery still charges with it off.** Off-state drain is about 30 uA *(est.)*.
 - **Power path.** With 5 V present, the AO3401A opens, the robot runs from the input and the TP4056 charges the cell alone. The robot can therefore live in its dock.
 - **USB limit.** The battery does not help while 5 V is connected. Do not drive the motors from a computer's USB port.
@@ -190,6 +190,7 @@ SERVO_EN (GPIO40, pulled low) --> enable pin of MT3608 "B"
 - **Battery temperature.** A thermistor on the TP4056 stops charging outside roughly 8 to 50 C *(est.)*.
 - **Solder bridge JP1** sits between the buck and the 3.3 V rail, so a wiring mistake cannot kill the $10 module at first power-up.
 - **Fuel gauge.** Battery voltage goes through a 100 k + 100 k divider to an ADC pin. Firmware reads it while the motors are idle.
+- **5 V sense.** The joined 5 V input goes through 100 k over 200 k, which gives 2.9 to 3.5 V. Two equal resistors would stay below the S31's 2.445 V threshold. A 1 k resistor empties the input after unplugging, so the AO3401A closes at once.
 
 ### Power budget
 
@@ -224,7 +225,7 @@ Rail currents are in mA. Battery current assumes 3.7 V, 82% efficiency for 3.3 V
 
 **Firmware rules.** One servo moves at a time. The lift arm moves only when the tracks are stopped. Servos stop below 3.5 V. Loud audio is not allowed during a stall. A stopped encoder for 200 ms cuts that motor, and a servo move is limited to 600 ms.
 
-**Load-test the battery at 2.5 A before use.** The shop gives no discharge rating, and 2.1 A is about 1.8C.
+**Load-test the battery at 2.5 A before use.** The shop gives no discharge rating, and 2.1 A is about 1.8C. With the cell near 3.5 V, draw 2.5 A for 1 s and measure at its leads. A drop of up to 0.25 V passes. From 0.25 to 0.35 V, firmware must stop the camera and ToF during lift moves. Above 0.35 V, use the 2000 mAh cell.
 
 ## 9. Pin map
 
@@ -232,12 +233,12 @@ The table lists every GPIO on the module. The validation script checks it for du
 
 | GPIO | Module pin | Signal | Peripheral | State at reset |
 |---:|---:|---|---|---|
-| 0 | 8 | I2C0_SCL (camera only) | I2C0 | Pulled up to 2.8 V |
-| 1 | 9 | I2C0_SDA (camera only) | I2C0 | Pulled up to 2.8 V |
+| 0 | 8 | I2C0_SCL (camera only) | I2C0 | Pulled up to 3.3 V |
+| 1 | 9 | I2C0_SDA (camera only) | I2C0 | Pulled up to 3.3 V |
 | 2 | 4 | IMU_INT1 | GPIO, deep-sleep wake | Input |
 | 3 | 5 | VIN5_SENSE (USB or dock present) | GPIO, deep-sleep wake | Divider, low without 5 V |
-| 4 | 6 | SERVO_HEAD | LEDC | Servo rail off |
-| 5 | 7 | SERVO_LIFT | LEDC | Servo rail off |
+| 4 | 6 | SERVO_HEAD | LEDC | Pulled down |
+| 5 | 7 | SERVO_LIFT | LEDC | Pulled down |
 | 6 | 10 | I2C1_SCL (ToF, codec, IMU, AHT20) | I2C1, 400 kHz | Pulled up to 3.3 V |
 | 7 | 11 | I2C1_SDA (ToF, codec, IMU, AHT20) | I2C1, 400 kHz | Pulled up to 3.3 V |
 | 8 | 42 | I2S_MCLK | I2S0 | Floating |
@@ -264,7 +265,7 @@ The table lists every GPIO on the module. The validation script checks it for du
 | 36 | 21 | Not connected | Strapping pin | Left open, pulled up inside the module |
 | 37 | 22 | AMP_ENABLE | GPIO | Pulled down |
 | 38 | 23 | CLIFF_LED_FRONT | GPIO | Pulled down |
-| 39 | 24 | TOF_LPN | GPIO | Low, sensor held off |
+| 39 | 24 | TOF_LPN | GPIO | Pulled down, sensor held off |
 | 40 | 25 | SERVO_EN (enable pin of the servo boost) | GPIO | Pulled down |
 | 42 | 28 | CLIFF_LEFT (front and rear) | ADC1 | Analog |
 | 43 | 29 | CLIFF_RIGHT (front and rear) | ADC1 | Analog |
@@ -299,17 +300,17 @@ The table lists every GPIO on the module. The validation script checks it for du
 | GPIO36 strap | Left open |
 | GPIO60 and GPIO61 straps | Both pulled high. Normal boot by default, and download mode with the button held |
 | Camera data and USB | Separate pins |
-| Actuators during reset | All off. Servo boost by external pull-down, motors by the driver's internal pull-downs |
+| Actuators during reset | All off. Servo boost and servo signals by external pull-downs, motors by the driver's internal pull-downs |
 | Voltage on pins with the switch off | VBAT_SENSE and VIN5_SENSE are fed through 100 k or more, so leakage stays under 50 uA |
 | Spare GPIOs | **None**. GPIO39 could be freed, because one sensor needs no address change |
 
 ### Other electrical notes
 
-- **I2C0, 2.8 V, camera only:** OV2640 0x30. The S31 needs 2.475 V for a high level, so 2.8 V pull-ups satisfy both.
+- **I2C0, 3.3 V, camera only:** OV2640 0x30. The pull-ups and the camera's DOVDD both use the 3.26 V rail.
 - **I2C1, 3.3 V:** VL53L8CX 0x29, ES8311 0x18, AHT20 0x38, BMI160 0x68. No clash. The modules carry their own pull-ups, so leave the main board pull-ups unfitted until the total is measured. Stay at 400 kHz.
 - **Bus load.** Ask the ToF sensor for distance and status only. That is roughly 0.5 KB per frame *(est.)*.
-- **Camera signal margin is thin.** The S31's 2.475 V threshold sits close to the camera's 2.8 V supply. The camera cable now plugs in directly, which removes one connector and 100 mm of flat cable. The pixel clock and master clock each get a 22 ohm series resistor.
-- **LCD.** The backlight pin is driven directly by GPIO24. Check on the bought module that it draws under 20 mA. Reset uses an RC network on the main board, followed by the software reset command.
+- **Camera I/O runs from 3.26 V.** The camera then drives about 2.93 V, 0.49 V above the S31's threshold. With 2.8 V the margin was only 0.075 V. The 2.8 V regulator feeds the analog supply only. The pixel clock and master clock each get a 22 ohm series resistor. The camera cable plugs straight into the main board.
+- **LCD.** The backlight pin is driven directly by GPIO24. The module lights up when the pin is open, so a 1 k pull-down keeps it dark during reset. Check on the bought module that it draws under 20 mA. Reset uses an RC network on the main board, followed by the software reset command.
 
 ## 10. The board and packaging
 
@@ -318,10 +319,11 @@ The table lists every GPIO on the module. The validation script checks it for du
 | Side | Parts |
 |---|---|
 | Top, faces the battery | Charger, protection, motor driver, camera regulators, MOSFETs, diodes, passives, BMI160 module, three sensor sockets |
-| Bottom, faces up | ESP32-S31, both boosts, buck, inductors, USB-C, buttons, camera socket, head sockets, servo headers, battery socket |
+| Bottom, faces up | ESP32-S31, both boosts, buck, inductors, USB-C, buttons, camera socket, head sockets, battery socket. The layout may move small parts to the other side |
 
-- The board is 54 x 39 mm, plus 6 mm of antenna overhang. Parts area is 1,200 / 1,310 mm2, top / bottom. That is body size plus a small gap, 62% utilisation at most. **With real KiCad courtyards and the wire holes it is about 79% top and 71% bottom,** before test pads. That is tight, so test the placement before routing.
-- The battery socket and LCD socket are tall. They sit side by side in a 10.2 mm strip between the speaker chamber and the head servo. That strip sets the board length.
+- The board is 58 x 39 mm, plus 6 mm of antenna overhang. It grew from 54 mm because the first size left no routing room: see [04_step2_gate_report.md](04_step2_gate_report.md). It is still tight, so follow the floorplan there.
+- The battery socket and LCD socket are tall. They sit in a 14.2 mm strip between the speaker chamber and the head servo.
+- Two M2 screws hold the front of the board. Two printed tongues grip the rear edge, one on each side of the module.
 - The slide switch is fixed in the shell and wired. With its bent legs it needs about 11 mm of board depth plus the lever, more than the strip has.
 - **Order it as 4 layers, HASL with lead.** One design, 5 pieces, no panel, no cut lines. The four spares are for practice and mistakes.
 
@@ -332,8 +334,8 @@ The table lists every GPIO on the module. The validation script checks it for du
 | LCD | 8 | Socket J8 |
 | Head sensors: AHT20, IR receiver, IR emitter | 6 | Socket J5 |
 | Camera | 24-way cable | Socket J21 |
-| Head servo, lift servo | 3 each | Headers J9, J10 |
-| ToF | 6 | Socket J2 |
+| Head servo, lift servo | 3 each | Soldered holes SV1, SV2 |
+| ToF: supply, ground, SDA, SCL, LPn, INT | 6 | Socket J2. INT reaches a test pad only |
 | Cliff sensors, left and right | 5 each | Sockets J3, J4 |
 | Motors | 6 each | Soldered holes. The motor end unplugs |
 | Audio module | 11 | Soldered holes |
@@ -347,15 +349,18 @@ Seventeen wires and the camera cable cross the neck. The IR emitter and AHT20 sh
 1. Solder the ESP32-S31 first, on the empty board. Pre-tin its 20 inner pads and the thermal pad very thinly, add flux, and heat the board from below. Check for shorts.
 2. Solder the rest of that side: boosts, buck, inductors, USB-C, sockets.
 3. Turn the board over and solder the small parts with an iron or hot air. Keep the hot air away from the module joints below. The motor driver and charger have a thermal pad underneath: give each a large plated hole in the footprint, and solder it from the other side.
-4. Leave solder bridge JP1 open. It separates the buck output from the ESP32-S31. Power the board from a current-limited supply, check 4.98 V and 3.26 V, then close JP1.
-5. Fit the IMU module and headers. Wire the switch, then the audio module last. Never blow air at its mic.
+4. Leave solder bridge JP1 open. It separates the buck output from the ESP32-S31. With no battery fitted, feed 5.0 V from a current-limited supply into the dock holes J6. Check 4.98 V and 3.26 V, then close JP1.
+5. Fit the IMU module. Solder the servo leads and the switch wires, then the audio module last. Never blow air at its mic.
+6. Wire the cut SH1.0 leads by contact position, never by colour: plug the lead into its soldered socket and buzz every wire from the pads.
+7. Look into J12 with the PCB underneath: plus is on the left. Measure the crimped plug before the first plug-in, because nothing protects against a reversed pack.
+8. If the robot stays dead after the battery is plugged in, or after an overload, apply 5 V once. The protection chip releases only then.
 
 Use SnPb 63/37 throughout. Do not mix in SnBi paste, because lead and bismuth form an alloy that melts below 100 C.
 
 ### Height and length
 
 - **Height to the neck:** 20.5 mm to the battery floor, 7 battery, 0.5 insulator, 3.0 top side, 1.6 PCB, 3.5 bottom side and 12.8 servo, for 48.9 mm. The 37 mm head brings the total to about 81 mm, 3 mm lower than before.
-- **Length:** 13 mm of rear wall and antenna, 54 PCB, 13 sensor bay, 2 front wall, 26 head overhang and 8 lift fork, for 116 mm.
+- **Length:** 13 mm of rear wall and antenna, 58 PCB, 13 sensor bay, 2 front wall, 26 head overhang and 8 lift fork, for 120 mm.
 
 | Bought module | Size (mm) | Place |
 |---|---|---|
@@ -370,7 +375,7 @@ The BMI160 outline comes from a drawing and the AHT20 outline from its shop page
 Not yet checked in CAD:
 
 - **Every PCB footprint has a source.** The list is in [02_bom.md](02_bom.md). Print the layout 1:1 and lay the BMI160, the camera socket and one SH1.0 socket on it before paying for the PCB.
-- Check which face of the camera cable is bare. The bottom and top contact sockets mirror the pin order.
+- Before layout, hold your camera cable with the bare contacts facing you and the end down: pin 1 must be on the right. If it is on the left, the J21 footprint must be mirrored.
 - The ToF, audio, LCD and AHT20 modules are wired, so their sizes only matter for the shell.
 - The camera needs about 3 mm above the LCD module board.
 - The 75 mm camera cable must reach the main board with the head at both ends of its travel.
@@ -387,7 +392,7 @@ Not yet checked in CAD:
 | Tuyet Nga stock counters are negative | Phone before paying. hshop is the backup for the motors |
 | Module boards may change between batches | Lay the real BMI160 on a 1:1 print before ordering the PCB. Buy the other modules before drawing the shell |
 | Antenna clearance is 5 mm | Accepted. Plastic only around it. Battery and speaker stay out of that end |
-| Camera signal levels are marginal | Measure at the Rev A pads. The fallback is a level shifter in Rev B |
+| Camera signal levels | The I/O now runs from 3.26 V, so the margin is about 0.49 V. Measure it at the Rev A pads |
 | Boosts are layout-sensitive | Keep diode, capacitors and inductor on the same side, within 5 mm of the chip |
 | Servo stall is not detected | 600 ms move limit, PTC, battery undervoltage stop |
 | Neck wires fatigue | Loop them along the pivot axis. Cycle test |

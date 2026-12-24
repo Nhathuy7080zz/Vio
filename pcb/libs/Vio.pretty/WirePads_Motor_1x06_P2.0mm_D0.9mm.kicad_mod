@@ -1,4 +1,4 @@
-(footprint "WirePads_1x06_P2.0mm_D0.9mm"
+(footprint "WirePads_Motor_1x06_P2.0mm_D0.9mm"
 	(version 20260206)
 	(generator "pcbnew")
 	(generator_version "10.0")
@@ -7,7 +7,7 @@
 	(property "Reference" "REF**"
 		(at 0 -1.9 0)
 		(layer "F.SilkS")
-		(uuid "5298e67c-29cb-4a7f-bfd6-906f8eb69c16")
+		(uuid "44093e6c-bfa9-408b-b529-c82d24254db3")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -15,10 +15,10 @@
 			)
 		)
 	)
-	(property "Value" "WirePads_1x06_P2.0mm_D0.9mm"
+	(property "Value" "WirePads_Motor_1x06_P2.0mm_D0.9mm"
 		(at 0 1.9 0)
 		(layer "F.Fab")
-		(uuid "a2e887b4-1ed8-4832-bb17-f0c05b454630")
+		(uuid "871754a9-0e80-454a-a74b-5800311c7c3a")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -30,7 +30,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "3e1136e1-9e58-48cc-8852-76f6ffbe72f0")
+		(uuid "a8572232-1bcc-41d6-8917-f19849633fa6")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -41,7 +41,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "61b61fbd-b47a-4470-b1fa-45764b32f6a0")
+		(uuid "95f9e467-ea5f-4a72-be60-1540a33cda7e")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -59,7 +59,7 @@
 		)
 		(fill no)
 		(layer "B.CrtYd")
-		(uuid "985d174d-11f1-4572-a443-01ed2b1f8063")
+		(uuid "2991ea6f-c89d-4e8e-9276-3eb307185f6e")
 	)
 	(fp_rect
 		(start -6.1 -1.1)
@@ -70,7 +70,7 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
-		(uuid "f090cefa-a12e-4111-813d-bae87cb7918b")
+		(uuid "89d40532-0b57-45aa-a0df-b6a471cd2766")
 	)
 	(fp_rect
 		(start -6.1 -1.1)
@@ -81,7 +81,73 @@
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "c85e08de-de0e-49af-aa12-3d37887fa1b3")
+		(uuid "4c357087-16cc-4e2f-a4c5-d67119b69368")
+	)
+	(fp_text user "M+"
+		(at -5 2.25 90)
+		(layer "F.SilkS")
+		(uuid "0b33df13-a53b-4dfc-8054-95c4c63c41bd")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "3V3"
+		(at -3 2.7 90)
+		(layer "F.SilkS")
+		(uuid "f39a33a7-5538-4de9-960d-b8fb0a3a91f6")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "A"
+		(at -1 1.8 90)
+		(layer "F.SilkS")
+		(uuid "da8ded7b-5773-4937-aeaa-9fc2a9ddc25a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "B"
+		(at 1 1.8 90)
+		(layer "F.SilkS")
+		(uuid "7a8f1afe-2e8d-4a24-a349-e171ab779460")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "GND"
+		(at 3 2.7 90)
+		(layer "F.SilkS")
+		(uuid "4c346ad3-a679-477c-8ebf-0b0372401aa5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "M-"
+		(at 5 2.25 90)
+		(layer "F.SilkS")
+		(uuid "e4153307-0a2a-4687-8205-7622e06e094a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
 	)
 	(pad "1" thru_hole rect
 		(at -5 0)
@@ -90,7 +156,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "4f5fd0b3-df8f-48cb-8f34-d9cf7562492c")
+		(uuid "e5187cde-9a06-488f-8ce9-f039e9434426")
 	)
 	(pad "2" thru_hole oval
 		(at -3 0)
@@ -99,7 +165,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "9f55fa5d-db1f-432b-a641-2456ac2cc9b7")
+		(uuid "aa5f44a7-bcba-4351-9273-5fc22a900f36")
 	)
 	(pad "3" thru_hole oval
 		(at -1 0)
@@ -108,7 +174,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "d83d7adb-36db-4985-9527-768390f76188")
+		(uuid "61a553b6-e083-4ea3-8037-2740a3b260a4")
 	)
 	(pad "4" thru_hole oval
 		(at 1 0)
@@ -117,7 +183,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "7e3bbe07-9eee-42bc-afbd-22bfc75bfe76")
+		(uuid "013f5a87-4337-4811-8d46-768e4a1964dd")
 	)
 	(pad "5" thru_hole oval
 		(at 3 0)
@@ -126,7 +192,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "1fbff2aa-86da-48da-ba2e-a6efe68bd4f7")
+		(uuid "a150895b-ad03-4e40-9051-1cc480d75d9e")
 	)
 	(pad "6" thru_hole oval
 		(at 5 0)
@@ -135,7 +201,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "93449c7a-b477-4799-b5e2-daf6b1963a50")
+		(uuid "bcc25942-c7a7-4dcc-98a7-e4640b1c46ff")
 	)
 	(embedded_fonts no)
 )

@@ -1,0 +1,147 @@
+(footprint "WirePads_Servo_1x03_P2.0mm_D0.9mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Three plated holes for a soldered servo lead")
+	(property "Reference" "REF**"
+		(at 0 -1.9 0)
+		(layer "F.SilkS")
+		(uuid "2f78b10a-9249-4c76-b52d-66c72c7a0ac6")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Value" "WirePads_Servo_1x03_P2.0mm_D0.9mm"
+		(at 0 1.9 0)
+		(layer "F.Fab")
+		(uuid "a1fd9662-a231-43fa-aaa3-f2ebb295a3e9")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "8e4e99f9-fba3-4156-ab67-18500510414e")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e5661f91-f409-445a-9693-d8c661ea1adf")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -3.1 -1.1)
+		(end 3.1 1.1)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "B.CrtYd")
+		(uuid "7eb15585-e9dc-4647-ab24-c8e2a181714d")
+	)
+	(fp_rect
+		(start -3.1 -1.1)
+		(end 3.1 1.1)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "83567833-2518-423d-a882-8df0601702c2")
+	)
+	(fp_rect
+		(start -3.1 -1.1)
+		(end 3.1 1.1)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "ece8fa4a-2c1b-4f46-b95c-fe5b27860a46")
+	)
+	(fp_text user "GND"
+		(at -2 2.7 90)
+		(layer "F.SilkS")
+		(uuid "0e09bae2-857d-4141-984d-86de0937f962")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "5V"
+		(at 0 2.25 90)
+		(layer "F.SilkS")
+		(uuid "46ef7877-10e6-4844-8f66-e2962708a29c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "SIG"
+		(at 2 2.7 90)
+		(layer "F.SilkS")
+		(uuid "b8276b68-1fb1-4b64-9c34-6da5454e89aa")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole rect
+		(at -2 0)
+		(size 1.5 1.5)
+		(drill 0.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "b8d7f77f-26ec-410e-a34c-94b6f19fdce2")
+	)
+	(pad "2" thru_hole oval
+		(at 0 0)
+		(size 1.5 1.5)
+		(drill 0.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "e96595a3-631c-43c3-98e1-87638d7821e8")
+	)
+	(pad "3" thru_hole oval
+		(at 2 0)
+		(size 1.5 1.5)
+		(drill 0.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "810257b5-883e-4ecc-85b0-e23740c981a8")
+	)
+	(embedded_fonts no)
+)

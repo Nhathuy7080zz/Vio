@@ -1,6 +1,6 @@
 # Handoff: Step 1 to Step 2 (main PCB)
 
-> Update 2026-12-24, Session 2A: gaps 13 to 17 are closed and the 54 x 39 mm placement failed. Read [04_step2_gate_report.md](04_step2_gate_report.md) first.
+> Update 2026-12-24: Session 2A is finished. The board is now 58 x 39 mm, J9 and J10 are gone, the total is 2.202.467 VND, and the schematic is in `pcb/`. Read [04_step2_gate_report.md](04_step2_gate_report.md) first. Where this file disagrees, that report is right.
 
 Written 2026-12-24. The user has provisionally locked Step 1. **No KiCad work exists. Start it only when the user says so.** This file holds only what the other documents do not say, or what is easy to miss in them.
 

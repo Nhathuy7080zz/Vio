@@ -1,0 +1,5 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "Vio")(type "KiCad")(uri "${KIPRJMOD}/libs/Vio.kicad_sym")(options "")(descr "Vio project symbols"))
+  (lib (name "Espressif")(type "KiCad")(uri "${KIPRJMOD}/libs/Espressif.kicad_sym")(options "")(descr "ESP32-S31-WROOM-1 from espressif/kicad-libraries"))
+)

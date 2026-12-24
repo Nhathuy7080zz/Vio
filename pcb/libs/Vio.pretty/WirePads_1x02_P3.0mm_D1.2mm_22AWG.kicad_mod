@@ -7,7 +7,7 @@
 	(property "Reference" "REF**"
 		(at 0 -2.25 0)
 		(layer "F.SilkS")
-		(uuid "3af08a14-813c-4951-a68f-8383e90419c8")
+		(uuid "b79d5404-6b7d-4b12-b1aa-8ee60edc9f9d")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -18,7 +18,7 @@
 	(property "Value" "WirePads_1x02_P3.0mm_D1.2mm_22AWG"
 		(at 0 2.25 0)
 		(layer "F.Fab")
-		(uuid "5e97494a-8ee1-4451-bd81-c61b01fcfe55")
+		(uuid "9b5c3fee-62f0-4665-ad40-5e94d5cab73e")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -30,7 +30,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "fef5559e-7c02-45bf-bc44-e3d6a6fb4eb7")
+		(uuid "24a7bee3-ac0c-4eb4-8b3d-3c7c8cade806")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -41,7 +41,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "febb662c-fc30-4639-9d7e-05c81d727fc7")
+		(uuid "1b9760f3-6b3b-403e-a7d7-40b4198e6977")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -59,7 +59,7 @@
 		)
 		(fill no)
 		(layer "B.CrtYd")
-		(uuid "e724527d-d445-4fff-ae8d-d51abfd48970")
+		(uuid "0963caff-57c0-4c90-a5f0-ed955a196abb")
 	)
 	(fp_rect
 		(start -2.95 -1.45)
@@ -70,7 +70,7 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
-		(uuid "0d0650e2-f23f-46c8-b11c-b2876f9392c1")
+		(uuid "2dba8285-2c5a-44bd-81a4-95cee17cfdeb")
 	)
 	(fp_rect
 		(start -2.95 -1.45)
@@ -81,7 +81,7 @@
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "1a22fab2-1e4c-4ea5-86c9-5e29a55d6f25")
+		(uuid "de858622-2e3f-4f5f-8422-36f9115cd586")
 	)
 	(pad "1" thru_hole rect
 		(at -1.5 0)
@@ -90,7 +90,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "ff171bae-b504-4471-ad0e-0821fcb1ca25")
+		(uuid "bde9747c-cc46-4fbd-bde5-053f957588da")
 	)
 	(pad "2" thru_hole oval
 		(at 1.5 0)
@@ -99,7 +99,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "1a349469-eca1-41b0-ad82-5a8cace6178f")
+		(uuid "3fa8aaeb-3f37-43ef-b0d9-5f526c642672")
 	)
 	(embedded_fonts no)
 )

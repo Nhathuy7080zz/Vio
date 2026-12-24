@@ -1,0 +1,36 @@
+{
+  "board": {},
+  "erc": {},
+  "meta": {
+    "filename": "Vio.kicad_pro",
+    "version": 3
+  },
+  "net_settings": {},
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [
+    [
+      "8ace932c-7562-5294-ab4e-88428365bdf6",
+      "Root"
+    ],
+    [
+      "2f7dd9e1-583f-522e-8e5f-60a4c3f547bd",
+      "Power"
+    ],
+    [
+      "f60c4317-bce1-53bb-b597-5d9d03d465a4",
+      "MCU and USB"
+    ],
+    [
+      "03481a3e-988b-5796-8697-a29b87ef4ed9",
+      "Sensors and audio"
+    ],
+    [
+      "77b82845-6b5e-561b-ac40-591baaf14c23",
+      "Actuators and connectors"
+    ]
+  ],
+  "text_variables": {}
+}

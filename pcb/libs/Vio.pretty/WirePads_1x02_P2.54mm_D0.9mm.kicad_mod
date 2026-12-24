@@ -3,11 +3,11 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "Two plated holes for thermistor or dock wires")
+	(descr "Two plated holes for the thermistor")
 	(property "Reference" "REF**"
 		(at 0 -1.95 0)
 		(layer "F.SilkS")
-		(uuid "aa78d89f-12b7-46dd-82a0-79f87ec4953b")
+		(uuid "2975a455-5cae-47fb-9af1-41397a4bf270")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -18,7 +18,7 @@
 	(property "Value" "WirePads_1x02_P2.54mm_D0.9mm"
 		(at 0 1.95 0)
 		(layer "F.Fab")
-		(uuid "1628e622-5d51-45a3-86ba-5b4c0119c900")
+		(uuid "acab0da9-4f84-4458-94b4-a7c86b84b13d")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -30,7 +30,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "a3e4d047-b946-4b59-907b-f414c9698be5")
+		(uuid "d1e656ff-3602-4961-8aa4-49d48c12016f")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -41,7 +41,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "d4647191-f663-401d-a7d9-0d3a16418cd4")
+		(uuid "38fb14d8-6e3e-4b6f-9a9f-c45c6ce01767")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -59,7 +59,7 @@
 		)
 		(fill no)
 		(layer "B.CrtYd")
-		(uuid "39fca35c-d0b8-4218-931f-1bbd60513d0f")
+		(uuid "b10f0fce-227c-4c08-ba79-7257151f8589")
 	)
 	(fp_rect
 		(start -2.42 -1.15)
@@ -70,7 +70,7 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
-		(uuid "aba7c8e3-b614-4aa9-9b03-9b481f86f947")
+		(uuid "4c0a9193-0860-4721-b8c8-9aecd7f2a979")
 	)
 	(fp_rect
 		(start -2.42 -1.15)
@@ -81,7 +81,7 @@
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "dded9559-9f07-4d72-af4c-b03ae4f7fd43")
+		(uuid "fab95430-bfe5-4965-aaf4-c51d3985095e")
 	)
 	(pad "1" thru_hole rect
 		(at -1.27 0)
@@ -90,7 +90,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "d4d5edf2-05f5-4ec5-8993-3aff2904e702")
+		(uuid "f4072eb3-dfe8-4fc6-8b32-4cad49c26d51")
 	)
 	(pad "2" thru_hole oval
 		(at 1.27 0)
@@ -99,7 +99,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "0c12a4cf-cc47-4689-9e77-4d7d74acb57d")
+		(uuid "5554ccc4-7cfd-42a1-8474-3840b280eb14")
 	)
 	(embedded_fonts no)
 )
