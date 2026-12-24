@@ -131,13 +131,13 @@ Heights were measured on the exported model, from the board surface:
 - 0.45/0.2 mm vias, because JLCPCB charges nothing extra for them.
 - Part numbers that would be ambiguous are not printed. The assembly drawing has them all.
 - Names on the test pads are short: 5VL is +5V_L, 5VS is +5V_S, 3VB is the buck output before JP1.
-- The 3D path in Espressif's footprint now points to the box model. Nothing else in that file changed.
+- The 3D path in Espressif's footprint now points to the box model. The pads and outlines in that file did not change.
 
 ## 9. Not certain
 
 | Point | Why |
 |---|---|
-| USB impedance | About 91 ohm is calculated, not measured. JLCPCB's impedance control was not chosen, because it costs extra |
+| USB impedance | About 91 ohm is calculated, not measured. The order settings do not ask JLCPCB for impedance control |
 | Copper losses | Calculated for nominal copper at 20 C. Real copper may be thinner |
 | Converter noise and 3.3 V ripple | Only the first board can show it |
 | Wi-Fi range | The antenna is clear of copper, but it was not simulated |
