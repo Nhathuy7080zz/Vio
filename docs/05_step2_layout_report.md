@@ -21,7 +21,7 @@ Some parts have no 3D model and show as bare pads: the ESP32-S31, the USB, batte
 | DRC warnings | 5, harmless (section 6) |
 | `pcb/tools/verify_schematic.py` | 25 of 25. The schematic did not change |
 | Fixed placement rules | All met, measured by a script (section 3) |
-| Independent review, two rounds | 0 critical, 0 major. Ten minor findings in round 1 (section 5) |
+| Independent review, two rounds | 0 critical, 0 major. 16 minor findings, 13 fixed and 3 accepted (section 5) |
 
 **To look at it:** open `pcb/Vio.kicad_pro` in KiCad 10, then the PCB editor.
 
@@ -97,10 +97,13 @@ The own router's result was kept.
 Reviewers who did not make the layout worked from the pad coordinates, the drawings and the data sheets. In round 1, a further reviewer tried to disprove every finding.
 
 - **Connectors and polarity: no fault.** J21, J12, J1, J2 to J5, J8, the module, all six diodes, the four tantalum capacitors, all chips and all wire names were derived again from the coordinates.
-- **Fixed after round 1:** the battery and converter currents ran through single vias, C40 and the camera ground had too few vias, unfitted resistors looked like normal parts on the assembly drawing, and some test pads had no name.
+- **Fixed after round 1:** the battery and converter currents ran through single vias, C40 and the camera ground had too few vias, unfitted resistors looked like normal parts on the assembly drawing, some test pads had no name, and the tongue positions were not written down.
 - **Fixed in [01](01_system_architecture.md):** the first power-up could not work as written. The switch wires came only after the voltage check, so both readings would have been 0 V.
-- **Fixed after round 2:** three part numbers that stood closer to a neighbour, and a warning on the assembly drawing: the stripe on the tantalum capacitors C1 to C4 is **plus**, the opposite of aluminium capacitors.
-- **Accepted:** the outline lines of KiCad's stock footprints are 0.12 mm wide, below JLCPCB's 0.15 mm for legends. They may print faintly. All text is 1.0 mm high with 0.15 mm lines.
+- **Fixed after round 2:** three part numbers stood closer to a neighbour, AUDIO ran into a wire name, the power-up step did not say to remove power before closing JP1, and the assembly drawing now warns that the stripe on the tantalum capacitors C1 to C4 is **plus**, the opposite of aluminium capacitors.
+- **Accepted, with the reason:**
+  - The dock's 5 V line squeezes between two motor holes of M2 on 0.6 mm of 0.2 mm track. At 1.4 A it loses about 3 mW and warms by well under 1 C, because wide copper starts on both sides.
+  - The 5 V input still passes some layer changes through one 0.3 mm via, at up to 1.5 A. That is a loss of about 3 mW each. There was no room for a second one.
+  - The outline lines of KiCad's stock footprints are 0.12 mm wide, below JLCPCB's 0.15 mm for legends. They may print faintly. All text is 1.0 mm high with 0.15 mm lines.
 
 ## 6. DRC warnings
 
