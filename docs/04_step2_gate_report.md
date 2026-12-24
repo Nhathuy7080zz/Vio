@@ -1,5 +1,7 @@
 # 04 - Step 2 report, Session 2A (schematic)
 
+> Update 2026-12-25: the PCB is laid out and waits for approval. See [05_step2_layout_report.md](05_step2_layout_report.md).
+
 Written 2026-12-24. **The schematic is finished and checked offline. The PCB is not started.** The first placement test failed at 54 x 39 mm. The user then approved option B: a 58 x 39 mm board with soldered servo leads.
 
 ## 1. Status
