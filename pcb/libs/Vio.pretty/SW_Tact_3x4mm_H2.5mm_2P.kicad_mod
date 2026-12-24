@@ -100,4 +100,15 @@
 		(uuid "1548712d-2eb8-42a9-bd33-00575762f30f")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/libs/3d/SW_Tact_3x4mm.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

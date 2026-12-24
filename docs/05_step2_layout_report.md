@@ -10,7 +10,7 @@ Side facing the battery:
 
 ![Battery side](img/layout_top.png)
 
-Some parts have no 3D model and show as bare pads: the ESP32-S31, the USB, battery and camera sockets, the coils, the buttons, U2, U12 and F2.
+The module, the USB, battery and camera sockets, the coils, the buttons, the IMU module and F2 are plain boxes of the right size and height.
 
 ## 1. Result
 
@@ -20,6 +20,7 @@ Some parts have no 3D model and show as bare pads: the ESP32-S31, the USB, batte
 | KiCad DRC with JLCPCB limits | **0 errors, 0 unconnected, 0 schematic parity issues** |
 | DRC warnings | 5, harmless (section 6) |
 | `pcb/tools/verify_schematic.py` | 25 of 25. The schematic did not change |
+| ERC | 0 errors, 2 known warnings (DRV8833 sense pins on ground) |
 | Fixed placement rules | All met, measured by a script (section 3) |
 | Independent review, two rounds | 0 critical, 0 major. 16 minor findings, 13 fixed and 3 accepted (section 5) |
 
@@ -109,7 +110,41 @@ Reviewers who did not make the layout worked from the pad coordinates, the drawi
 
 All five say that an outline is cut by the board edge. Two belong to the USB socket, which reaches the edge on purpose. Three belong to the module's antenna, which hangs outside.
 
-## 7. Open before the PCB is ordered
+## 7. 3D model for the shell
+
+`pcb/3d/vio_rev_a_main_board.step`. Units are mm. The origin is the board corner at the antenna end and the USB side. x runs to the front, y is negative across the board, and **+z is the battery side**, so turn it over to see the robot from above.
+
+Heights were measured on the exported model, from the board surface:
+
+| Side | Highest parts |
+|---|---|
+| Battery side, limit 3.0 mm | J2 to J4 3.0, IMU module 2.8, diodes 2.3, 100 uF capacitors 2.1 |
+| Upper side, limit 3.5 mm | Coils 3.5, USB socket 3.3, module 3.1, J5 3.0. In the tall strip: J12 5.8, J8 4.35 |
+
+- **No spare height.** J2 to J4 and the coils use the whole limit. Leave a gap for tolerances in the shell.
+- **Not in the model:** solder joints, wires and wire ends, plugs in the sockets, and the modules that hang on wires.
+- Every height agrees with [03](03_component_dimensions.json) within 0.25 mm. The heights of the IMU module, the camera socket and F2 are estimates there, so measure the real parts.
+
+## 8. Choices made during the layout
+
+- Own router instead of Freerouting (section 4).
+- 0.45/0.2 mm vias, because JLCPCB charges nothing extra for them.
+- Part numbers that would be ambiguous are not printed. The assembly drawing has them all.
+- Names on the test pads are short: 5VL is +5V_L, 5VS is +5V_S, 3VB is the buck output before JP1.
+- The 3D path in Espressif's footprint now points to the box model. Nothing else in that file changed.
+
+## 9. Not certain
+
+| Point | Why |
+|---|---|
+| USB impedance | About 91 ohm is calculated, not measured. JLCPCB's impedance control was not chosen, because it costs extra |
+| Copper losses | Calculated for nominal copper at 20 C. Real copper may be thinner |
+| Converter noise and 3.3 V ripple | Only the first board can show it |
+| Wi-Fi range | The antenna is clear of copper, but it was not simulated |
+| Camera socket, IMU module and battery socket footprints | Drawn from shop drawings, partly scaled. The paper check decides |
+| Hidden pads under the module | No via lies in a pad, but hand soldering without a stencil is the largest risk of the build |
+
+## 10. Open before the PCB is ordered
 
 | Item | Who |
 |---|---|
@@ -128,11 +163,13 @@ All five say that an outline is cut by the board edge. Two belong to the USB soc
 
 The six measurements in [04](04_step2_gate_report.md), section 6, still apply to the first board.
 
-## 8. Files
+## 11. Files
 
 | Path | Content |
 |---|---|
 | `pcb/Vio.kicad_pcb` | The board |
 | `pcb/Vio.kicad_pro`, `pcb/Vio.kicad_dru` | Net classes and JLCPCB limits, read on 2026-12-25 from their [capabilities page](https://jlcpcb.com/capabilities/pcb-capabilities) |
+| `pcb/3d/vio_rev_a_main_board.step` | 3D model for the shell |
+| `pcb/libs/3d`, `pcb/tools/make_models.py` | The box models and the script that writes them |
 | `pcb/print/vio_rev_a_papercheck_1to1.pdf` | 1:1 print for the paper check |
 | `pcb/print/vio_rev_a_assembly.pdf` | Every part with reference and value, and a list of the test pads. The board has room for only 51 of the part numbers, so solder with this drawing |

@@ -335,4 +335,15 @@
 		(uuid "df6d1e69-65a1-4554-a9f5-8b932e55186b")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/libs/3d/GY-BMI160.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

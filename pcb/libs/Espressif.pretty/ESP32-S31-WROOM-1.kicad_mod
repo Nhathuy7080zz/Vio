@@ -705,16 +705,15 @@
 		)
 	)
 	(embedded_fonts no)
-	(model "${KICAD8_3RD_PARTY}/3dmodels/com_github_espressif_kicad-libraries/espressif.3dshapes/ESP32-S31-WROOM-1_V1_0.STEP"
-		(opacity 0.7500)
+	(model "${KIPRJMOD}/libs/3d/ESP32-S31-WROOM-1.step"
 		(offset
-			(xyz -9 -10.25 0)
+			(xyz 0 0 0)
 		)
 		(scale
 			(xyz 1 1 1)
 		)
 		(rotate
-			(xyz -0 -0 -0)
+			(xyz 0 0 0)
 		)
 	)
 )

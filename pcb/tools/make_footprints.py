@@ -16,6 +16,18 @@ KLIB = os.path.join(os.environ.get("KICAD10_FOOTPRINT_DIR",
                     r"C:\Program Files\KiCad\10.0\share\kicad\footprints"))
 
 
+# 3D models. The boxes come from make_models.py. The two chips use KiCad's model of the same body.
+MODELS = {
+    "FPC_24P_P0.5mm_BottomContact": "${KIPRJMOD}/libs/3d/FPC_24P_P0.5mm.step",
+    "GY-BMI160_18.4x13mm": "${KIPRJMOD}/libs/3d/GY-BMI160.step",
+    "L_CD53_5.8x5.2mm": "${KIPRJMOD}/libs/3d/L_CD53.step",
+    "SW_Tact_3x4mm_H2.5mm_2P": "${KIPRJMOD}/libs/3d/SW_Tact_3x4mm.step",
+    "XH2.54_1x02_P2.50mm_Horizontal_7.5x7.2mm": "${KIPRJMOD}/libs/3d/XH2.54_1x02_Horizontal.step",
+    "TP4056_ESOP-8_EP2.41x3.3mm_Hole1.6mm": "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.81mm.step",
+    "DRV8833PWP_HTSSOP-16_Hole1.6mm": "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm.step",
+}
+
+
 def pt(x, y):
     return VECTOR2I(mm(x), mm(y))
 
@@ -95,6 +107,12 @@ def frame(fp, body, court, both=False):
 
 
 def save(fp):
+    path = MODELS.get(str(fp.GetFPID().GetLibItemName()))
+    if path:
+        model = pcbnew.FP_3DMODEL()
+        model.m_Filename = path
+        fp.Models().clear()
+        fp.Models().push_back(model)
     pcbnew.PCB_IO_MGR.FindPlugin(pcbnew.PCB_IO_MGR.KICAD_SEXP).FootprintSave(OUT, fp)
 
 

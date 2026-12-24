@@ -124,4 +124,15 @@
 		(uuid "ed39a4df-e61a-43dc-8ed4-9e05a9e00339")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/libs/3d/XH2.54_1x02_Horizontal.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

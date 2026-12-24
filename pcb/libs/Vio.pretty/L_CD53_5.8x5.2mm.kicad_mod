@@ -89,4 +89,15 @@
 		(uuid "03078509-dec6-42d9-847a-80940fa9de89")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/libs/3d/L_CD53.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

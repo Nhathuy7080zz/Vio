@@ -292,4 +292,15 @@
 		(uuid "c1e44ece-ff4f-4dae-aca3-88d382f8f910")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/libs/3d/FPC_24P_P0.5mm.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )
