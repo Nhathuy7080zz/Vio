@@ -36,7 +36,14 @@ Three independent sources agree:
 - [ESP32-S31-Korvo-1 schematic](https://dl.espressif.com/schematics/esp32-s31-korvo-1-schematics.pdf), page 3, connector J4, pins 2 to 22.
 - [ESP32-CAM V1.6 schematic](https://raw.githubusercontent.com/SeeedDocument/forum_doc/master/reg/ESP32_CAM_V1.6.pdf), connector Cam1. **It numbers the socket from the other end:** its pin n is camera pin 25 - n.
 
-**Limit:** the shop publishes no drawing for the 75 mm camera. It is sold [for the ESP32-CAM](https://www.thegioiic.com/ov2640-camera-goc-66-do-cho-esp32-cam-dai-75mm), so it must follow this order. The same photo shows the black stiffener on the lens side, which suggests that the bare contacts are on the side away from the lens. Check yours before layout.
+**Which end is pin 1:** on the right, with the bare contacts facing you and the cable end down. The J21 footprint is drawn for that. The user's cable has no printed numbers, but its contacts are on the side away from the lens, and it looks the same as [this photo from the Armbian forum](https://forum.armbian.com/uploads/monthly_05_2016/post-1273-0-36896200-1464252773.jpg). There:
+
+- Ground is on contacts 10 and 23, counted from the left. That is 15 and 2 from the right: DGND and AGND.
+- The two leftmost contacts have no track. They are pins 24 and 23, Y0 and Y1, which an 8-bit module leaves open.
+
+Counting from the left instead would put ground on DVDD and Y1, which is impossible. The numbers written on that photo run from the left, so they are **not** the camera's pin numbers.
+
+**Not measured yet:** the cable itself. See section 7.
 
 ### Gap 14: data bits, RESETB and PWDN
 
@@ -184,7 +191,7 @@ All confirmed findings are fixed in the schematic, the footprints or the documen
 
 | Item | Needed before |
 |---|---|
-| Camera cable test: hold it with the bare contacts facing you and the end down. Pin 1 must be on the right. If it is on the left, J21 must be mirrored | Layout |
+| Camera cable, one meter check: contacts facing you, end down. Contacts 2 and 15 from the right should both be ground and beep together. The photo comparison already agrees, so layout can start | PCB order |
 | Stencil: yes or no (+81.654 VND, recommended for the hidden pads) | PCB order |
 | ESP32-S31 module in hand | PCB order |
 | 1:1 paper print checked against the real BMI160, J21, J12 and one SH1.0 socket | PCB order |
