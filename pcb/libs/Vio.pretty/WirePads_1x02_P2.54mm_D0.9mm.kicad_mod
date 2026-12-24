@@ -1,0 +1,105 @@
+(footprint "WirePads_1x02_P2.54mm_D0.9mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Two plated holes for thermistor or dock wires")
+	(property "Reference" "REF**"
+		(at 0 -1.95 0)
+		(layer "F.SilkS")
+		(uuid "aa78d89f-12b7-46dd-82a0-79f87ec4953b")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Value" "WirePads_1x02_P2.54mm_D0.9mm"
+		(at 0 1.95 0)
+		(layer "F.Fab")
+		(uuid "1628e622-5d51-45a3-86ba-5b4c0119c900")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a3e4d047-b946-4b59-907b-f414c9698be5")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d4647191-f663-401d-a7d9-0d3a16418cd4")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -2.42 -1.15)
+		(end 2.42 1.15)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "B.CrtYd")
+		(uuid "39fca35c-d0b8-4218-931f-1bbd60513d0f")
+	)
+	(fp_rect
+		(start -2.42 -1.15)
+		(end 2.42 1.15)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "aba7c8e3-b614-4aa9-9b03-9b481f86f947")
+	)
+	(fp_rect
+		(start -2.42 -1.15)
+		(end 2.42 1.15)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "dded9559-9f07-4d72-af4c-b03ae4f7fd43")
+	)
+	(pad "1" thru_hole rect
+		(at -1.27 0)
+		(size 1.6 1.6)
+		(drill 0.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "d4d5edf2-05f5-4ec5-8993-3aff2904e702")
+	)
+	(pad "2" thru_hole oval
+		(at 1.27 0)
+		(size 1.6 1.6)
+		(drill 0.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "0c12a4cf-cc47-4689-9e77-4d7d74acb57d")
+	)
+	(embedded_fonts no)
+)

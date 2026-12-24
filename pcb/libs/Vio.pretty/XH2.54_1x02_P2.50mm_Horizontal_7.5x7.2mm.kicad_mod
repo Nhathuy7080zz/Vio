@@ -1,0 +1,116 @@
+(footprint "XH2.54_1x02_P2.50mm_Horizontal_7.5x7.2mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "XH 2P right-angle header YX-XH-2, thegioiic 4576: 2.5 mm pitch, body 7.5x7.2x5.8")
+	(property "Reference" "REF**"
+		(at 0 -1.95 0)
+		(layer "F.SilkS")
+		(uuid "1eb67dc8-d6a2-40ae-8f1d-98ff58f1e4f1")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Value" "XH2.54_1x02_P2.50mm_Horizontal_7.5x7.2mm"
+		(at 0 8.6 0)
+		(layer "F.Fab")
+		(uuid "6771ccad-914c-4250-9b87-af50c61b073b")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "eb8e8123-91f0-4a53-a457-b23a0ba279dd")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a6bb485a-4c9a-441e-84fb-3a4243fa02b5")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -2.4 -1.15)
+		(end 2.4 1.15)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "B.CrtYd")
+		(uuid "8e883531-1578-4f78-8347-7ac9968b788b")
+	)
+	(fp_rect
+		(start -4 -1.15)
+		(end 4 7.8)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "a9b0eaff-1fdf-4174-b5a6-04f5df71ca41")
+	)
+	(fp_rect
+		(start -3.75 0.35)
+		(end 3.75 7.55)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "1f0f5a72-8bbd-471b-8555-47c373f094e8")
+	)
+	(fp_text user "+"
+		(at -1.25 -1.7 0)
+		(layer "F.SilkS")
+		(uuid "32fd8c21-ff02-423b-97f0-9d83bda34277")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.1)
+			)
+		)
+	)
+	(pad "1" thru_hole rect
+		(at -1.25 0)
+		(size 1.8 1.8)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "279fbdfa-e802-4767-b87a-a31760caf09d")
+	)
+	(pad "2" thru_hole oval
+		(at 1.25 0)
+		(size 1.8 1.8)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "3604919a-1e07-4f78-8b9f-da3131ad6a18")
+	)
+	(embedded_fonts no)
+)
