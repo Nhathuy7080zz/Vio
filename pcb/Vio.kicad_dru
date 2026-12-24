@@ -1,0 +1,21 @@
+(version 1)
+
+# JLCPCB, 4 layers, 1 oz outer. Read on https://jlcpcb.com/capabilities/pcb-capabilities, 2026-12-25.
+
+(rule "JLC component hole to outer copper"
+  (layer outer)
+  (constraint hole_clearance (min 0.28mm))
+  (condition "A.Type == 'Pad' && A.isPlated()"))
+
+(rule "JLC component hole to inner copper"
+  (layer inner)
+  (constraint hole_clearance (min 0.3mm))
+  (condition "A.Type == 'Pad' && A.isPlated()"))
+
+(rule "JLC via hole to copper"
+  (constraint hole_clearance (min 0.2mm))
+  (condition "A.Type == 'Via'"))
+
+(rule "JLC pad to pad"
+  (constraint clearance (min 0.15mm))
+  (condition "A.Type == 'Pad' && B.Type == 'Pad'"))
