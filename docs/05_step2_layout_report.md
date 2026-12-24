@@ -99,6 +99,7 @@ Reviewers who did not make the layout worked from the pad coordinates, the drawi
 - **Connectors and polarity: no fault.** J21, J12, J1, J2 to J5, J8, the module, all six diodes, the four tantalum capacitors, all chips and all wire names were derived again from the coordinates.
 - **Fixed after round 1:** the battery and converter currents ran through single vias, C40 and the camera ground had too few vias, unfitted resistors looked like normal parts on the assembly drawing, and some test pads had no name.
 - **Fixed in [01](01_system_architecture.md):** the first power-up could not work as written. The switch wires came only after the voltage check, so both readings would have been 0 V.
+- **Fixed after round 2:** three part numbers that stood closer to a neighbour, and a warning on the assembly drawing: the stripe on the tantalum capacitors C1 to C4 is **plus**, the opposite of aluminium capacitors.
 - **Accepted:** the outline lines of KiCad's stock footprints are 0.12 mm wide, below JLCPCB's 0.15 mm for legends. They may print faintly. All text is 1.0 mm high with 0.15 mm lines.
 
 ## 6. DRC warnings
@@ -131,4 +132,4 @@ The six measurements in [04](04_step2_gate_report.md), section 6, still apply to
 | `pcb/Vio.kicad_pcb` | The board |
 | `pcb/Vio.kicad_pro`, `pcb/Vio.kicad_dru` | Net classes and JLCPCB limits, read on 2026-12-25 from their [capabilities page](https://jlcpcb.com/capabilities/pcb-capabilities) |
 | `pcb/print/vio_rev_a_papercheck_1to1.pdf` | 1:1 print for the paper check |
-| `pcb/print/vio_rev_a_assembly.pdf` | Every part with reference and value, and a list of the test pads. The board has room for only 53 of the part numbers, so solder with this drawing |
+| `pcb/print/vio_rev_a_assembly.pdf` | Every part with reference and value, and a list of the test pads. The board has room for only 51 of the part numbers, so solder with this drawing |
