@@ -5,7 +5,7 @@
   "conventions": {
     "length_width": "largest outline including leads",
     "height": "maximum Z above the mounting surface",
-    "main_board_count": "copies soldered on each side of the only PCB; null means the part is wired to it; top faces the battery, bottom faces up. Sides follow the Session 2A floorplan and may change in layout",
+    "main_board_count": "copies soldered on each side of the only PCB; null means the part is wired to it; top faces the battery, bottom faces up. Sides are those of the finished board, 2026-12-25. The two unfitted resistors R33 and R34 are counted",
     "needs_caliper_check": "true when the size does not come from a datasheet or shop drawing for this exact part",
     "footprint": "only for parts soldered to the main PCB. status: library or drawing"
   },
@@ -234,8 +234,8 @@
       "qty": 1,
       "assembly_method": "Hand_SMD",
       "main_board_count": {
-        "top": 1,
-        "bottom": 0
+        "top": 0,
+        "bottom": 1
       },
       "length_mm": 3.05,
       "width_mm": 3.0,
@@ -450,8 +450,8 @@
       "qty": 1,
       "assembly_method": "Hand_SMD",
       "main_board_count": {
-        "top": 1,
-        "bottom": 0
+        "top": 0,
+        "bottom": 1
       },
       "length_mm": 7.0,
       "width_mm": 6.7,
@@ -686,8 +686,8 @@
       "qty": 3,
       "assembly_method": "Hand_SMD",
       "main_board_count": {
-        "top": 3,
-        "bottom": 0
+        "top": 2,
+        "bottom": 1
       },
       "length_mm": 2.9,
       "width_mm": 2.4,
@@ -708,8 +708,8 @@
       "qty": 5,
       "assembly_method": "Hand_SMD",
       "main_board_count": {
-        "top": 2,
-        "bottom": 3
+        "top": 3,
+        "bottom": 2
       },
       "length_mm": 5.28,
       "width_mm": 2.7,
@@ -730,8 +730,8 @@
       "qty": 1,
       "assembly_method": "Hand_SMD",
       "main_board_count": {
-        "top": 1,
-        "bottom": 0
+        "top": 0,
+        "bottom": 1
       },
       "length_mm": 5.28,
       "width_mm": 2.79,
@@ -855,8 +855,8 @@
       "qty": 4,
       "assembly_method": "Hand_SMD",
       "main_board_count": {
-        "top": 1,
-        "bottom": 3
+        "top": 2,
+        "bottom": 2
       },
       "length_mm": 3.5,
       "width_mm": 2.8,
@@ -899,8 +899,8 @@
       "qty": 6,
       "assembly_method": "Hand_SMD",
       "main_board_count": {
-        "top": 3,
-        "bottom": 3
+        "top": 2,
+        "bottom": 4
       },
       "length_mm": 1.6,
       "width_mm": 0.8,
@@ -921,8 +921,8 @@
       "qty": 7,
       "assembly_method": "Hand_SMD",
       "main_board_count": {
-        "top": 6,
-        "bottom": 1
+        "top": 5,
+        "bottom": 2
       },
       "length_mm": 1.6,
       "width_mm": 0.8,
@@ -943,8 +943,8 @@
       "qty": 17,
       "assembly_method": "Hand_SMD",
       "main_board_count": {
-        "top": 11,
-        "bottom": 6
+        "top": 12,
+        "bottom": 5
       },
       "length_mm": 1.6,
       "width_mm": 0.8,
@@ -965,8 +965,8 @@
       "qty": 7,
       "assembly_method": "Hand_SMD",
       "main_board_count": {
-        "top": 4,
-        "bottom": 3
+        "top": 6,
+        "bottom": 1
       },
       "length_mm": 1.6,
       "width_mm": 0.8,
@@ -987,8 +987,8 @@
       "qty": 10,
       "assembly_method": "Hand_SMD",
       "main_board_count": {
-        "top": 8,
-        "bottom": 2
+        "top": 7,
+        "bottom": 3
       },
       "length_mm": 1.6,
       "width_mm": 0.8,
@@ -1009,8 +1009,8 @@
       "qty": 13,
       "assembly_method": "Hand_SMD",
       "main_board_count": {
-        "top": 6,
-        "bottom": 7
+        "top": 10,
+        "bottom": 3
       },
       "length_mm": 1.6,
       "width_mm": 0.8,
@@ -1031,8 +1031,8 @@
       "qty": 13,
       "assembly_method": "Hand_SMD",
       "main_board_count": {
-        "top": 10,
-        "bottom": 3
+        "top": 11,
+        "bottom": 2
       },
       "length_mm": 1.6,
       "width_mm": 0.8,
@@ -1053,8 +1053,8 @@
       "qty": 5,
       "assembly_method": "Hand_SMD",
       "main_board_count": {
-        "top": 0,
-        "bottom": 5
+        "top": 5,
+        "bottom": 0
       },
       "length_mm": 1.6,
       "width_mm": 0.8,
@@ -1119,8 +1119,8 @@
       "qty": 2,
       "assembly_method": "Hand_SMD",
       "main_board_count": {
-        "top": 1,
-        "bottom": 1
+        "top": 0,
+        "bottom": 2
       },
       "length_mm": 3.2,
       "width_mm": 1.6,

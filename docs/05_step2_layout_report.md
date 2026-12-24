@@ -23,6 +23,7 @@ The module, the USB, battery and camera sockets, the coils, the buttons, the IMU
 | ERC | 0 errors, 2 known warnings (DRV8833 sense pins on ground) |
 | Fixed placement rules | All met, measured by a script (section 3) |
 | Independent review, two rounds | 0 critical, 0 major. 16 minor findings, 13 fixed and 3 accepted (section 5) |
+| Second audit after the layout | No fault in the copper. Polarity marks and three documents corrected (section 12) |
 
 **To look at it:** open `pcb/Vio.kicad_pro` in KiCad 10, then the PCB editor.
 
@@ -112,6 +113,8 @@ All five say that an outline is cut by the board edge. Two belong to the USB soc
 
 ## 7. 3D model for the shell
 
+The shell session starts from [HANDOFF_STEP2_TO_STEP3.md](HANDOFF_STEP2_TO_STEP3.md), which has all positions.
+
 `pcb/3d/vio_rev_a_main_board.step`. Units are mm. The origin is the board corner at the antenna end and the USB side. x runs to the front, y is negative across the board, and **+z is the battery side**, so turn it over to see the robot from above.
 
 Heights were measured on the exported model, from the board surface:
@@ -123,6 +126,7 @@ Heights were measured on the exported model, from the board surface:
 
 - **No spare height.** J2 to J4 and the coils use the whole limit. Leave a gap for tolerances in the shell.
 - **Not in the model:** solder joints, wires and wire ends, plugs in the sockets, and the modules that hang on wires.
+- The SH1.0 sockets are 3.0 +-0.3 mm in their drawing, so plan 3.3 mm on the battery side.
 - Every height agrees with [03](03_component_dimensions.json) within 0.25 mm. The heights of the IMU module, the camera socket and F2 are estimates there, so measure the real parts.
 
 ## 8. Choices made during the layout
@@ -170,6 +174,31 @@ The six measurements in [04](04_step2_gate_report.md), section 6, still apply to
 | `pcb/Vio.kicad_pcb` | The board |
 | `pcb/Vio.kicad_pro`, `pcb/Vio.kicad_dru` | Net classes and JLCPCB limits, read on 2026-12-25 from their [capabilities page](https://jlcpcb.com/capabilities/pcb-capabilities) |
 | `pcb/3d/vio_rev_a_main_board.step` | 3D model for the shell |
+| `docs/HANDOFF_STEP2_TO_STEP3.md` | Positions, heights and tight spots for the shell |
 | `pcb/libs/3d`, `pcb/tools/make_models.py` | The box models and the script that writes them |
 | `pcb/print/vio_rev_a_papercheck_1to1.pdf` | 1:1 print for the paper check |
 | `pcb/print/vio_rev_a_assembly.pdf` | Every part with reference and value, and a list of the test pads. The board has room for only 51 of the part numbers, so solder with this drawing |
+
+## 12. Second audit, 2026-12-25
+
+A different session checked the finished board again with its own script, three reviewers with separate topics (circuit, fabrication and soldering, parts and 3D) and a fourth who tried to disprove their findings.
+
+**Passed**
+
+- ERC 0 errors, DRC 0 errors, 0 unconnected, 0 parity issues, run on a clean export of the commit. No rule was silenced and no exclusion is stored.
+- All 568 pads carry the reviewed net. BOM quantities, part names and the 56 rows of the pin map agree.
+- Pads 42 to 61: all present, sizes as in the data sheet, no via in or touching a pad, nothing opposite. The nearest via hole is 0.20 mm away, on the same net and covered by solder mask.
+- Antenna: no copper, part or screw at x < 0 on any layer.
+- Fabrication files: one closed 58 x 39 mm outline, no panel and no cut line. Smallest hole 0.2 mm, smallest mask web 0.20 mm.
+- Copper resistances of section 2 were calculated again with a separate program and agree.
+
+**Corrected**
+
+| Finding | Change |
+|---|---|
+| The polarity mark of the tantalum capacitors C1 to C4 looked like the cathode mark of a diode. Reversed, they can burn | A + is printed at the positive end. For C2 it is under the part, because there is no room beside it |
+| `main_board_count` in [03](03_component_dimensions.json) was wrong for 15 groups, and the side table in [01](01_system_architecture.md) was old | Both now follow the board |
+| [01](01_system_architecture.md) and [02](02_bom.md) still asked for a camera cable check "before layout" | Replaced by the meter check of section 10 |
+| The sockets need more room at the board edges than the planned 40 mm body gives | Written into the Step 3 handoff. The board stays as it is |
+
+**Left as it is:** C45 is 100 nF where the DRV8833 data sheet asks for 10 nF. [04](04_step2_gate_report.md) already accepts this and asks for a start-up check on the first board. The pads fit a 10 nF part if you want to follow the data sheet.

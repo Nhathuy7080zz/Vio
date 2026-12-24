@@ -4094,7 +4094,7 @@
 		(descr "Tantalum Capacitor SMD Kemet-B (3528-21 Metric), IPC-7352 nominal, (Body size from: http://www.kemet.com/Lists/ProductCatalog/Attachments/253/KEM_TC101_STD.pdf)")
 		(tags "capacitor tantalum")
 		(property "Reference" "C2"
-			(at -0.009819 -0.079286 90)
+			(at -0.009819 -0.429286 90)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "e856d79c-3fa0-4fbd-aa19-827387f37778")
@@ -36923,6 +36923,52 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
+		)
+	)
+	(gr_text "+"
+		(at 52.69 4.64 0)
+		(layer "F.SilkS")
+		(uuid "949fba5e-f3f6-42d2-bbf7-6f5092ef8468")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "+"
+		(at 32.42 15.2 0)
+		(layer "F.SilkS")
+		(uuid "209fafe8-7464-4d1f-8e1f-f7ad2318ecf7")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "+"
+		(at 26.57 29.73 0)
+		(layer "B.SilkS")
+		(uuid "0943f092-c639-4cc8-95d2-81c066c5d166")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "+"
+		(at 49.34 32.41 0)
+		(layer "B.SilkS")
+		(uuid "6ffd8a78-e924-4102-ab53-db756cd13bbc")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+			(justify mirror)
 		)
 	)
 	(gr_text "+"

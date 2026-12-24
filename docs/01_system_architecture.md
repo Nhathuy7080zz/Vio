@@ -318,8 +318,8 @@ The table lists every GPIO on the module. The validation script checks it for du
 
 | Side | Parts |
 |---|---|
-| Top, faces the battery | Charger, protection, motor driver, camera regulators, MOSFETs, diodes, passives, BMI160 module, three sensor sockets |
-| Bottom, faces up | ESP32-S31, both boosts, buck, inductors, USB-C, buttons, camera socket, head sockets, battery socket. The layout may move small parts to the other side |
+| Top, faces the battery | Charger, protection MOSFETs Q9 and Q10, power path Q1, motor driver, 2.8 V camera regulator, D1 to D3, F2, most passives, BMI160 module, sockets J2 to J4 |
+| Bottom, faces up | ESP32-S31, both boosts, buck, inductors, D5 to D7, protection chip U11, USB protection U14, 1.2 V camera regulator, Q6, USB-C, buttons, camera socket J21, head sockets J5 and J8, battery socket J12 |
 
 - The board is 58 x 39 mm, plus 6 mm of antenna overhang. It grew from 54 mm because the first size left no routing room: see [04_step2_gate_report.md](04_step2_gate_report.md). It is still tight, so follow the floorplan there.
 - The battery socket and LCD socket are tall. They sit in a 14.2 mm strip between the speaker chamber and the head servo.
@@ -375,7 +375,7 @@ The BMI160 outline comes from a drawing and the AHT20 outline from its shop page
 Not yet checked in CAD:
 
 - **Every PCB footprint has a source.** The list is in [02_bom.md](02_bom.md). Print the layout 1:1 and lay the BMI160, the camera socket and one SH1.0 socket on it before paying for the PCB.
-- Before layout, hold your camera cable with the bare contacts facing you and the end down: pin 1 must be on the right. If it is on the left, the J21 footprint must be mirrored.
+- Before ordering the PCB, check the camera cable with a meter: contacts facing you, end down. Contacts 2 and 15 from the right should beep together. If they do not, stop: the J21 footprint may have to be mirrored.
 - The ToF, audio, LCD and AHT20 modules are wired, so their sizes only matter for the shell.
 - The camera needs about 3 mm above the LCD module board.
 - The 75 mm camera cable must reach the main board with the head at both ends of its travel.
