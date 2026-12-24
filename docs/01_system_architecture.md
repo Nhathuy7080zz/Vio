@@ -349,8 +349,8 @@ Seventeen wires and the camera cable cross the neck. The IR emitter and AHT20 sh
 1. Solder the ESP32-S31 first, on the empty board. Pre-tin its 20 inner pads and the thermal pad very thinly, add flux, and heat the board from below. Check for shorts.
 2. Solder the rest of that side: boosts, buck, inductors, USB-C, sockets.
 3. Turn the board over and solder the small parts with an iron or hot air. Keep the hot air away from the module joints below. The motor driver and charger have a thermal pad underneath: give each a large plated hole in the footprint, and solder it from the other side.
-4. Leave solder bridge JP1 open. It separates the buck output from the ESP32-S31. With no battery fitted, feed 5.0 V from a current-limited supply into the dock holes J6. Check 4.98 V and 3.26 V, then close JP1.
-5. Fit the IMU module. Solder the servo leads and the switch wires, then the audio module last. Never blow air at its mic.
+4. Leave solder bridge JP1 open. It separates the buck output from the ESP32-S31. Solder the switch wires and switch on: without them VSW stays dead and both readings are 0 V. With no battery fitted, feed 5.0 V from a current-limited supply into the dock holes J6. Check 4.98 V at TP9 and 3.26 V at TP22 against TP21 (ground), then close JP1.
+5. Fit the IMU module. Solder the servo leads, then the audio module last. Never blow air at its mic.
 6. Wire the cut SH1.0 leads by contact position, never by colour: plug the lead into its soldered socket and buzz every wire from the pads.
 7. Look into J12 with the PCB underneath: plus is on the left. Measure the crimped plug before the first plug-in, because nothing protects against a reversed pack.
 8. If the robot stays dead after the battery is plugged in, or after an overload, apply 5 V once. The protection chip releases only then.
