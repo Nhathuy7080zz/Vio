@@ -1,0 +1,116 @@
+setup 7 s
+pairs done 49 s
+
+== guards (completeness, datums, wire ends, seating, screws, one solid per printed part)
+  wire ends: largest gap 0.30 mm (limit 1.0)
+  seating: loosest cliff_rear_right 0.20 mm (limit 0.7)
+  ok: 52 required parts, 26 screws
+pairs measured: 1711, keep-out tests: 2478
+
+== interference (> 0.5 mm3)
+  none
+
+== clearances of moving parts (rigid parts; need >= 0.50 where the two move against each other)
+  ok   neck_deck              screw_head_pivot_left  head+45              0.50
+  ok   neck_yoke              head_rear              head+45              0.50
+  ok   chassis                pushrod                lift-high            0.50
+  ok   chassis                head_rear              head+45              0.50
+  ok   neck_deck              lift_crank             lift-mid             0.50
+  ok   head_rear              lift_crank             head+45,lift-high    0.50
+  ok   track_left             chassis                static               0.50
+  ok   track_right            chassis                static               0.50
+  ok   wheel_front_left       chassis                static               0.50
+  ok   wheel_front_left       screw_motor_fl_a       static               0.50
+  ok   wheel_front_left       screw_motor_fl_b       static               0.50
+  ok   wheel_front_right      chassis                static               0.50
+  ok   wheel_rear_left        chassis                static               0.50
+  ok   wheel_rear_right       chassis                static               0.50
+  ok   wheel_rear_right       screw_motor_rr_a       static               0.50
+  ok   wheel_rear_right       screw_motor_rr_b       static               0.50
+  ok   head_servo             screw_head_join_R      head-22              0.52
+  ok   rear_cover             lift_fork              lift-low             0.60
+  ok   head_servo             head_rear              head-22              0.60
+  ok   neck_yoke              screw_head_join_L      head+0               0.78
+  ok   neck_deck              head_rear              head+45              0.78
+  ok   head_servo             head_front             head+45              0.84
+  ok   head_front             screw_deck_L           head-22              0.92
+  ok   head_front             screw_deck_R           head-22              0.92
+  ok   neck_deck              head_front             head-22              1.02
+  ok   head_servo             screw_horn_a           head+45              1.02
+  ok   head_servo             lcd                    head+0               1.03
+  ok   track_left             lift_fork              lift-low             1.09
+  ok   track_right            lift_fork              lift-low             1.09
+  ok   rear_cover             lift_crank             lift-low             1.17
+  ok   main_board             pushrod                lift-mid             1.20
+  ok   chassis                head_front             head-22              1.28
+  ok   battery_tray           lift_horn              lift-low             1.38
+  ok   neck_yoke              head_front             head-22              1.40
+  ok   chassis                lift_horn              lift-high            1.50
+  ok   neck_deck              screw_head_join_L      head-22              1.66
+  ok   neck_deck              screw_head_join_R      head-22              1.66
+  ok   chassis                screw_arm_left         lift-low             1.72
+  ok   rear_cover             head_rear              head+45              2.02
+  ok   track_left             pushrod                lift-mid             2.20
+  ok   lift_servo             pushrod                lift-high            2.27
+  ok   rear_cover             pushrod                lift-mid             2.30
+  ok   chassis                ear_cap_left           head+45              2.30
+  ok   chassis                ear_cap_right          head+45              2.30
+  ok   lcd                    neck_yoke              head-22              2.33
+  fit  chassis                lift_fork              running fit          0.20
+  fit  chassis                lift_crank             running fit          0.15
+
+== tightest static pairs (designed contact = 0.00 not listed)
+       w_motor_right          chassis                  0.01
+       w_switch               chassis                  0.04
+       audio                  w_cliff_front_left       0.05
+       neck_yoke              main_board               0.05
+       w_head_sensors         neck_deck                0.05
+       slide_switch           battery_tray             0.05
+       head_servo             neck_yoke                0.05
+       camera_cable           rear_cover               0.08
+       magnet_left            chassis                  0.10
+       magnet_right           chassis                  0.10
+       motor_rear_right       cliff_rear_right         0.10
+       neck_deck              main_board               0.11
+       w_cliff_front_right    chassis                  0.12
+       w_tof                  chassis                  0.12
+       w_cliff_front_left     chassis                  0.13
+       w_battery              chassis                  0.14
+       audio                  chassis                  0.15
+       mic_gasket             chassis                  0.15
+       cliff_front_left       chassis                  0.20
+       cliff_front_right      chassis                  0.20
+       cliff_rear_left        chassis                  0.20
+       lift_servo             battery_tray             0.20
+       cliff_rear_right       chassis                  0.20
+       plug_J2_tof            chassis                  0.20
+       w_lcd_neck             neck_deck                0.24
+
+== keep-outs
+  all clear
+
+== camera cable (length along drawn path + 3.5 in J21, limit 75)
+  head -22: path  69.0  total  72.5  slack   2.5
+  head  +0: path  69.1  total  72.6  slack   2.4
+  head +45: path  69.3  total  72.8  slack   2.2
+
+== lift linkage
+  low   arm  -26.0 deg, rod 29.15 mm, transmission angle  66.5 deg
+  mid   arm   -2.5 deg, rod 29.15 mm, transmission angle  90.0 deg
+  high  arm  +20.0 deg, rod 29.15 mm, transmission angle 112.5 deg
+
+== overall size (bought + printed + screws)
+  head  +0 lift-low : L  117.9  W  69.8  H  84.0
+  head  +0 lift-mid : L  124.5  W  69.8  H  84.0
+  head  +0 lift-high: L  120.6  W  69.8  H  84.0
+  head -22 lift-low : L  117.9  W  69.8  H  81.4
+  head +45 lift-low : L  117.9  W  69.8  H  84.7
+
+== mass and balance (track contact X 25..73)
+  head -22 lift-mid :   232 g  CoM ( 51.5,  0.1, 28.3)  margin  21.5 mm  tip angle 37.2 deg
+  head -22 lift-high:   232 g  CoM ( 51.4,  0.1, 28.6)  margin  21.6 mm  tip angle 37.0 deg
+  head  +0 lift-low :   232 g  CoM ( 50.6,  0.1, 28.6)  margin  22.4 mm  tip angle 38.1 deg
+  head +45 lift-low :   232 g  CoM ( 48.8,  0.1, 28.6)  margin  23.8 mm  tip angle 39.8 deg
+
+PASS
+(57 s)

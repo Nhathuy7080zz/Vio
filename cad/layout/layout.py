@@ -1,0 +1,218 @@
+"""Build every solid of layout.json with build123d. build(layout, head_deg, lift_name) -> {name: (meta, shape)}"""
+import json, math, pathlib, functools
+from build123d import (Vertex, Solid, Face, Wire, Vector, Plane, Axis, Compound, Location, extrude, import_step)
+
+HERE = pathlib.Path(__file__).parent
+
+def load():
+    return json.loads((HERE / "layout.json").read_text())
+
+def V(p): return Vector(*[float(a) for a in p])
+
+def poly_face(pts3):
+    return Face(Wire.make_polygon([V(p) for p in pts3], close=True))
+
+def round_poly(pts, n=8):
+    """[[u,v,r?]] -> polyline with filleted corners (arcs as n segments)"""
+    out, m = [], len(pts)
+    for i, p in enumerate(pts):
+        r = p[2] if len(p) > 2 else 0
+        if r <= 0:
+            out.append((p[0], p[1])); continue
+        a, c = pts[i - 1], pts[(i + 1) % m]
+        u = (a[0] - p[0], a[1] - p[1]); v = (c[0] - p[0], c[1] - p[1])
+        lu, lv = math.hypot(*u), math.hypot(*v)
+        u = (u[0] / lu, u[1] / lu); v = (v[0] / lv, v[1] / lv)
+        th = math.acos(max(-1, min(1, u[0] * v[0] + u[1] * v[1])))
+        t = r / math.tan(th / 2)
+        t = min(t, lu * 0.999, lv * 0.999); r = t * math.tan(th / 2)
+        bis = (u[0] + v[0], u[1] + v[1]); lb = math.hypot(*bis)
+        d = r / math.sin(th / 2)
+        o = (p[0] + bis[0] / lb * d, p[1] + bis[1] / lb * d)
+        s = (p[0] + u[0] * t, p[1] + u[1] * t); e = (p[0] + v[0] * t, p[1] + v[1] * t)
+        a0 = math.atan2(s[1] - o[1], s[0] - o[0]); a1 = math.atan2(e[1] - o[1], e[0] - o[0])
+        da = (a1 - a0 + math.pi) % (2 * math.pi) - math.pi
+        out += [(o[0] + r * math.cos(a0 + da * k / n), o[1] + r * math.sin(a0 + da * k / n)) for k in range(n + 1)]
+    clean = []
+    for q in out:
+        if not clean or math.hypot(q[0] - clean[-1][0], q[1] - clean[-1][1]) > 1e-4:
+            clean.append(q)
+    if math.hypot(clean[0][0] - clean[-1][0], clean[0][1] - clean[-1][1]) <= 1e-4:
+        clean.pop()
+    return clean
+
+def cylinder(p0, p1, r):
+    d = V(p1) - V(p0)
+    return Solid.make_cylinder(r, d.length, Plane(origin=V(p0), z_dir=d.normalized()))
+
+def fuse(shapes):
+    shapes = [s for s in shapes if s is not None]
+    if not shapes: return None
+    a = shapes[0]
+    return a.fuse(*shapes[1:]) if len(shapes) > 1 else a
+
+def ribbon_segments(pts, width, t, fold):
+    """flat cable, one loft per segment. Before segment `fold` the width lies along X (leaving J21),
+    after it the width is horizontal and square to the overall heading."""
+    a, b = V(pts[fold]), V(pts[-1])
+    head = Vector(b.X - a.X, b.Y - a.Y, 0).normalized()
+    w0 = Vector(width / 2, 0, 0)
+    w1 = Vector(-head.Y, head.X, 0) * (width / 2)
+    if w1.Y < 0: w1 = -w1
+    def ring(o, wi, n):
+        return Wire.make_polygon([o + wi + n, o - wi + n, o - wi - n, o + wi - n], close=True)
+    out = []
+    for i in range(len(pts) - 1):
+        p, q = V(pts[i]), V(pts[i + 1])
+        d = (q - p).normalized()
+        wa, wb = (w0, w0) if i < fold else (w0, w1) if i == fold else (w1, w1)
+        n = d.cross((wa + wb).normalized()).normalized() * (t / 2)
+        out.append(Solid.make_loft([ring(p, wa, n), ring(q, wb, n)], True))
+    return out
+
+def prim(p):
+    if "box" in p:
+        x0, x1, y0, y1, z0, z1 = p["box"]
+        s = Solid.make_box(x1 - x0, y1 - y0, z1 - z0, Plane(origin=(x0, y0, z0)))
+        if "rot" in p:
+            r = p["rot"]
+            ax = dict(x=(1, 0, 0), y=(0, 1, 0), z=(0, 0, 1))[r["axis"]]
+            s = s.rotate(Axis(V(r["about"]), V(ax)), r["deg"])
+        return s
+    if "cyl" in p: return cylinder(*p["cyl"])
+    if "cone" in p:
+        p0, p1, r0, r1 = p["cone"]; d = V(p1) - V(p0)
+        return Solid.make_cone(r0, r1, d.length, Plane(origin=V(p0), z_dir=d.normalized()))
+    if "path" in p:
+        pts, r = p["path"]
+        segs = [cylinder(pts[i], pts[i + 1], r) for i in range(len(pts) - 1)]
+        segs += [Solid.make_sphere(r, Plane(origin=V(q))) for q in pts[1:-1]]
+        return Compound(segs)          # kept unfused: overlaps only matter against other parts
+    if "prism" in p:
+        q = p["prism"]; pl, frm, to = q["plane"], q["frm"], q["to"]
+        a, b = min(frm, to), max(frm, to)
+        uv = round_poly(q["pts"])
+        if pl == "XZ": pts3, d = [(u, a, v) for u, v in uv], (0, 1, 0)
+        elif pl == "YZ": pts3, d = [(a, u, v) for u, v in uv], (1, 0, 0)
+        else: pts3, d = [(u, v, a) for u, v in uv], (0, 0, 1)
+        return Solid.extrude(poly_face(pts3), V(d) * (b - a))
+    if "isect" in p:
+        s = prim(p["isect"][0])
+        for q in p["isect"][1:]:
+            s = s.intersect(prim(q))
+            s = as_shape(s)
+        return s
+    if "pyramid" in p:
+        q = p["pyramid"]; a = V(q["apex"]); L = q["length"]
+        def ring(dist):
+            hw = dist * math.tan(math.radians(q["half_h"])) + 0.05
+            pts = []
+            for sy, sz in ((1, 1), (-1, 1), (-1, -1), (1, -1)):
+                ang = math.radians(q["pitch"] + sz * q["half_v"])
+                pts.append((a.X + dist, a.Y + sy * hw, a.Z + dist * math.tan(ang) + sz * 0.05))
+            return Wire.make_polygon([V(x) for x in pts], close=True)
+        return Solid.make_loft([ring(0.2), ring(L)], True)
+    raise ValueError(p)
+
+def as_shape(x):
+    if x is None: return None
+    if isinstance(x, (list, tuple)):
+        return Compound(list(x)) if len(x) != 1 else x[0]
+    return x
+
+def solids_of(s):
+    return [] if s is None else list(s.solids())
+
+def cut(s, tools):
+    for t in tools:
+        if s is None: break
+        for tt in (solids_of(t) or [t]):
+            s = as_shape(s.cut(tt))
+    return s
+
+def build_part(p):
+    s = fuse([prim(a) for a in p["add"]])
+    s = cut(s, [prim(a) for a in p.get("sub", [])])
+    if p.get("add_after"):
+        s = as_shape(s.fuse(*[prim(a) for a in p["add_after"]]))
+    s = cut(s, [prim(a) for a in p.get("sub_after", [])])
+    return s
+
+@functools.lru_cache(maxsize=1)
+def board_shape(path):
+    s = import_step(str(HERE / path))
+    s = s.rotate(Axis.X, 180).moved(Location((13, -19.5, 34.6)))
+    return Compound(list(s.solids()))
+
+def screw_shape(sc, dims):
+    d = dims[sc["size"]]; o = V(sc["seat"]); u = V(sc["dir"]).normalized()
+    shank = cylinder(o, o + u * sc["length"], d["shank_r"])
+    head = cylinder(o - u * d["head_h"], o, d["head_r"])
+    return Compound([shank, head])
+
+# ---------------------------------------------------------------- poses
+def rot_y(shape, pivot, deg):
+    """positive = nose/arm up (X forward rises)"""
+    if abs(deg) < 1e-9: return shape
+    return shape.rotate(Axis(Vector(pivot[0], 0, pivot[1]), Vector(0, 1, 0)), -deg)
+
+def rot_pt(p, pivot, deg):
+    c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+    x, z = p[0] - pivot[0], p[2] - pivot[1]
+    return [pivot[0] + c * x - s * z, p[1], pivot[1] + s * x + c * z]
+
+def cable_points(L, head_deg):
+    q = next(p for p in L["parts"] if p["name"] == "camera_cable")["add"][0]["ribbon"]
+    hp = (L["joints"]["head"]["axis_point"][0], L["joints"]["head"]["axis_point"][2])
+    pts = [rot_pt(p[:3], hp, head_deg) if p[3] else p[:3] for p in q["pts"]]
+    return pts, q["width"], q["t"], q["fold"]
+
+def rod_shape(L, lift_deg):
+    k = L["joints"]["lift"]["linkage"]
+    a = math.radians(lift_deg + k["crank_angle_minus_arm_angle_deg"]); y = k["rod_plane_y"]
+    end = lambda o: (o[0] + k["crank_length"] * math.cos(a), y, o[1] + k["crank_length"] * math.sin(a))
+    p, q = end(k["horn_pivot"]), end(k["crank_pivot"])
+    return Compound([cylinder(p, q, k["rod_dia"] / 2)]), p, q
+
+def build_static(L):
+    """shapes at head 0 / arm angle 0 (modelling pose)"""
+    out = {}
+    for p in L["parts"]:
+        if p["kind"] == "board":
+            out[p["name"]] = board_shape(L["board"]["file"])
+        elif p["kind"] != "ribbon":
+            out[p["name"]] = build_part(p)
+    for sc in L["screws"]:
+        out["screw_" + sc["name"]] = screw_shape(sc, L["screw_dims"])
+    return out
+
+def pose(L, base, head_deg, lift_name):
+    """-> {name: (meta, shape)} in the requested pose"""
+    hp = (L["joints"]["head"]["axis_point"][0], L["joints"]["head"]["axis_point"][2])
+    lp = (L["joints"]["lift"]["axis_point"][0], L["joints"]["lift"]["axis_point"][2])
+    k = L["joints"]["lift"]["linkage"]
+    a = L["poses"]["lift"][lift_name]
+    a_mid_ref = 0.0
+    out = {}
+    metas = list(L["parts"]) + [dict(name="screw_" + s["name"], kind="screw", group=s["group"], holds=s["into"], add=[]) for s in L["screws"]]
+    for m in metas:
+        n = m["name"]
+        if m["kind"] == "ribbon":
+            pts, w, t, fold = cable_points(L, head_deg)
+            out[n] = (m, Compound(ribbon_segments(pts, w, t, fold))); continue
+        s = base[n]; g = m["group"]
+        if g == "head": s = rot_y(s, hp, head_deg)
+        elif g == "lift": s = rot_y(s, lp, a)
+        elif g == "pushrod": s = rot_y(s, k["horn_pivot"], a)      # horn: modelled at arm angle 0
+        out[n] = (m, s)
+    out["pushrod"] = (dict(name="pushrod", kind="bought", group="pushrod", holds=["lift_horn", "lift_crank"], mass_g=0.3), rod_shape(L, a)[0])
+    return out
+
+if __name__ == "__main__":
+    import time
+    t = time.time(); L = load(); base = build_static(L)
+    for n, s in base.items():
+        if not n.startswith("screw_"):
+            bb = s.bounding_box()
+            print(f"{n:22s} solids={len(s.solids()):3d} vol={s.volume:9.1f} bb=({bb.min.X:.1f},{bb.min.Y:.1f},{bb.min.Z:.1f})..({bb.max.X:.1f},{bb.max.Y:.1f},{bb.max.Z:.1f})")
+    print("built in", round(time.time() - t, 1), "s")
