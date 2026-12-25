@@ -78,6 +78,73 @@ def end_rim(axis, sign):
     return pick
 
 
+def near(pick, axis, at, tol=0.3):
+    """only those edges of another pick whose midpoint lies at one coordinate"""
+    return lambda bodies: [e for e in pick(bodies) if abs(arr(midpoint(e))[AXIS[axis]] - at) < tol]
+
+
+def flat(pts, n=16):
+    """[[u, v, r?]] -> polygon points, rounded corners as short chords"""
+    out = []
+    for i, p in enumerate(pts):
+        r = p[2] if len(p) > 2 else 0
+        a, c = pts[i - 1], pts[(i + 1) % len(pts)]
+        u, v = (a[0] - p[0], a[1] - p[1]), (c[0] - p[0], c[1] - p[1])
+        lu, lv = math.hypot(*u), math.hypot(*v)
+        u, v = (u[0] / lu, u[1] / lu), (v[0] / lv, v[1] / lv)
+        th = math.acos(max(-1, min(1, u[0] * v[0] + u[1] * v[1])))
+        if r <= 0 or th > math.pi - 1e-6:
+            out.append((p[0], p[1]))
+            continue
+        t = min(r / math.tan(th / 2), lu, lv)
+        r = t * math.tan(th / 2)
+        bis = (u[0] + v[0], u[1] + v[1])
+        d = r / math.sin(th / 2) / math.hypot(*bis)
+        c = (p[0] + bis[0] * d, p[1] + bis[1] * d)
+        a0 = math.atan2(p[1] + u[1] * t - c[1], p[0] + u[0] * t - c[0])
+        a1 = math.atan2(p[1] + v[1] * t - c[1], p[0] + v[0] * t - c[0])
+        da = (a1 - a0 + math.pi) % (2 * math.pi) - math.pi
+        out += [(c[0] + r * math.cos(a0 + da * j / n), c[1] + r * math.sin(a0 + da * j / n)) for j in range(n + 1)]
+    return out
+
+
+def edge_dist(poly, q):
+    """distance of q from the outline, negative inside"""
+    best, inside = 1e9, False
+    for i, b in enumerate(poly):
+        a = poly[i - 1]
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        t = max(0, min(1, ((q[0] - a[0]) * dx + (q[1] - a[1]) * dy) / ((dx * dx + dy * dy) or 1)))
+        best = min(best, math.hypot(q[0] - a[0] - t * dx, q[1] - a[1] - t * dy))
+        if (a[1] > q[1]) != (b[1] > q[1]) and q[0] < a[0] + (q[1] - a[1]) * dx / dy:
+            inside = not inside
+    return -best if inside else best
+
+
+def level_rim(axis, sign, at, keep):
+    """convex edges of the flat faces at one coordinate whose midpoint satisfies keep: the outside of a split plane"""
+    def pick(bodies):
+        out = []
+        for f in planar_faces(bodies, axis, sign):
+            if abs(arr(f.pointOnFace)[AXIS[axis]] - at) < 0.02:
+                out += [e for e in f.edges if keep(arr(midpoint(e))) and convexity(e) > 0]
+        return out
+    return pick
+
+
+def outside_plan(plans):
+    """on or beyond the outer walls, outline given by plan polygons mirrored in Y"""
+    polys = [flat(p) for p in plans]
+    return lambda m: min(edge_dist(p, (m[0], y)) for p in polys for y in (m[1], -m[1])) > -0.1
+
+
+def head_seam(k, sign):
+    """split plane of the head, outer outline only (the tunnel opens the wall, so its inner edges are in the same loop)"""
+    H = k.L["interfaces"]["hull"]
+    poly, (at, floor) = flat(H["head_section_YZ_r"]), H["head_side_XZ_r"][1][:2]
+    return level_rim("x", sign, at, lambda m: abs(edge_dist(poly, m[1:])) < 0.1 or abs(m[2] - floor) < 0.1)
+
+
 def side_ledge(axis_sign_z, min_abs_y):
     """outermost lengthwise edge of the flat faces (normal +-Z) of protrusions beyond min_abs_y"""
     def pick(bodies):
@@ -203,45 +270,30 @@ class Ctx:
 
 
 # ------------------------------------------------------------------ one entry per printed part
-def rear_bottom_wall(k, need=1.2):
-    """the cavity floor meets the rear wall on the 45 degree bottom slope: keep `need` mm of wall there"""
-    p0, p1 = k.L["interfaces"]["hull"]["body_side_profile_XZ_r"][:2]
-    sub = next(p for p in k.L["parts"] if p["name"] == "chassis")["sub"][0]["isect"]
-    xi, zi = sub[0]["prism"]["pts"][0][:2]                       # rear floor corner of the cavity
-    half = max(abs(q[0]) for q in sub[1]["prism"]["pts"][:1])
-    if abs((p1[0] - p0[0]) + (p1[1] - p0[1])) > 1e-6:
-        return
-    d = (xi + zi - p0[0] - p0[1]) / math.sqrt(2)
-    if d >= need:
-        return
-    a, s = 1.0, (need - d) / math.sqrt(2)
-    quad = [[xi - a, zi + a], [xi + a, zi - a], [xi + a + s, zi - a + s], [xi - a + s, zi + a + s]]
-    k.add("rear floor corner filled to %.1f wall (was %.2f)" % (need, d),
-          [dict(prism=dict(plane="XZ", pts=quad, frm=-half, to=half))])
-
-
 def chassis(k):
-    rear_bottom_wall(k)
     k.round("floor edge 45 deg", end_rim("z", -1), 1.2, "chamfer", False)    # no tangent chain: it climbs the rounded chin
-    k.round("front face", end_rim("x", 1), 0.6)    # also thickens the chin beside the cliff pockets
-    k.round("rear face", end_rim("x", -1), 1.6)
-    k.round("under the shoulders 45 deg", side_ledge(-1, 26.5), 1.6, "chamfer", False)
+    k.round("front rim", near(end_rim("x", 1), "z", 40.0), 0.6)
 
 
 def rear_cover(k):
-    k.round("seam on the chassis", end_rim("z", -1), 0.4, "chamfer", False)
-    k.round("back edge", end_rim("x", -1), 2.6)
-    k.round("shoulder tops", side_ledge(1, 26.5), 0.5, "fillet", False)
+    # nothing is rounded at the split: cover and chassis read as one surface with a 0.4 groove
+    I = k.L["interfaces"]["hull"]
+    k.round("groove on the split", level_rim("z", -1, 38.0, outside_plan([I["body_plan_XY_r"], I["fender_plan_XY_r"]])), 0.4, "chamfer", False)
+    k.round("lead-in of the rear lips", end_rim("z", -1), 0.4, "chamfer", False)
+    k.round("neck wall tops", side_ledge(1, 26.5), 0.5, "fillet", False)
+
+
+def servo_hood(k):
+    k.round("top rim", end_rim("z", 1), 0.3, "chamfer", False)
 
 
 def head_front(k):
     k.round("face rim", end_rim("x", 1), 1.8)
-    k.round("split seam", end_rim("x", -1), 0.4, "chamfer")
+    k.round("split seam", head_seam(k, -1), 0.4, "chamfer")
 
 
 def head_rear(k):
-    k.round("back of the head", end_rim("x", -1), 3.2)
-    k.round("split seam", end_rim("x", 1), 0.4, "chamfer")
+    k.round("split seam", head_seam(k, 1), 0.4, "chamfer")
 
 
 def face_plate(k):
@@ -309,13 +361,34 @@ def ear_cap(k):
     k.round("rim", end_rim("y", s), 0.25, "chamfer")
 
 
-TABLE = dict(chassis=chassis, rear_cover=rear_cover, head_front=head_front, head_rear=head_rear, face_plate=face_plate,
+# ------------------------------------------------------------------ outer shape, rounded before anything is cut into it
+def creases(pred):
+    """convex edges between the side, front and plan outlines of a hull: not on a split plane, longer than 0.1"""
+    return where(lambda m, e: e.length > 0.01 and pred(m, e))
+
+
+def hull_rear_cover(k):
+    k.round("rear corners of the deck and fenders", creases(lambda m, e: m[0] < 20 and m[2] > 41 and not straight_along(e, "z")), 4.0, chain=False)
+
+
+def hull_head_rear(k):
+    at = k.L["interfaces"]["hull"]["head_side_XZ_r"][1][0]
+    k.round("back of the head", creases(lambda m, e: m[0] < at - 0.1), 3.8, chain=False)
+
+
+def hull_head_front(k):
+    H = k.L["interfaces"]["hull"]["head_side_XZ_r"]
+    k.round("corners of the forehead", creases(lambda m, e: H[1][0] + 0.1 < m[0] < H[2][0] - 0.1), 3.0, chain=False)
+
+
+HULL = dict(rear_cover=hull_rear_cover, head_rear=hull_head_rear, head_front=hull_head_front)
+TABLE = dict(chassis=chassis, rear_cover=rear_cover, servo_hood=servo_hood, head_front=head_front, head_rear=head_rear, face_plate=face_plate,
              lift_fork=lift_fork)
 PREFIX = dict(wheel_=wheel, track_=track, ear_cap=ear_cap)
 
 
-def finish(builder, L, name, bodies, log):
-    fn = TABLE.get(name) or next((f for p, f in PREFIX.items() if name.startswith(p)), None)
+def finish(builder, L, name, bodies, log, table=None):
+    fn = table.get(name) if table is not None else TABLE.get(name) or next((f for p, f in PREFIX.items() if name.startswith(p)), None)
     if not fn:
         return bodies
     k = Ctx(builder, L, name, bodies, log)

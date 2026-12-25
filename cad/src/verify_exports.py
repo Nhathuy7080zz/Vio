@@ -6,12 +6,13 @@
 2. each STL is closed, manifold, one body, in mm, fits a 220 bed; area overhanging more than 45 degrees
 3. exact interference and clearances of the exported parts, bought parts and board in all poses,
    with the rules of cad/layout/check_layout.py (the exported solids replace its modelled ones)
+4. no exported file over 50 MB, no user name or local path in any of them
 Writes cad/export/verify_log.txt. Exit code 1 on any failure.
 """
 import os
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 os.environ.setdefault("OMP_NUM_THREADS", "1")
-import io, sys, json, time, pathlib, contextlib
+import io, sys, json, time, pathlib, contextlib, zipfile
 from multiprocessing import Pool
 
 sys.dont_write_bytecode = True                  # cad/layout is read only for us
@@ -139,6 +140,37 @@ def part_job(name):
     return name, row, fails
 
 
+def publishable():
+    """the repository is public: no file over 50 MB, no user name and no local path in any of them"""
+    who = {w for w in (os.environ.get("USERNAME"), os.environ.get("USER"), pathlib.Path.home().name) if w and len(w) > 2}
+    words = [w.lower().encode() for w in who] + [b":\\users\\", b":/users/", b"/home/", b"@gmail."]
+    words += [w.decode().encode("utf-16-le") for w in words]
+    fails, n = [], 0
+
+    def scan(label, data):
+        nonlocal n
+        n += 1
+        low = data.lower()
+        hit = [w.decode("latin-1").replace("\0", "") for w in words if w in low]
+        if hit:
+            fails.append(f"{label}: contains {len(hit)} private string(s)")       # the string itself stays out of the log
+        if data[:2] == b"PK":                                                       # f3d is a zip, with zips inside
+            with zipfile.ZipFile(io.BytesIO(data)) as z:
+                for i in z.namelist():
+                    scan(f"{label}/{i.rsplit('/', 1)[-1]}", z.read(i))
+    files = [f for f in EXPORT.rglob("*") if f.is_file() and f.suffix in (".step", ".stl", ".json", ".txt")] + [CAD / "vio_shell.f3d"]
+    for f in files:
+        if not f.exists():
+            fails.append(f"{f.name}: missing")
+            continue
+        if f.stat().st_size > 50e6:
+            fails.append(f"{f.name}: {f.stat().st_size / 1e6:.0f} MB")
+        scan(f.name, f.read_bytes())
+    big = max((f.stat().st_size, f.name) for f in files if f.exists())
+    print(f"\n== files to publish: {len(files)} files, {n} blocks searched, largest {big[1]} {big[0] / 1e6:.1f} MB: {fails or 'no user name, no local path'}")
+    return fails
+
+
 class Tee(io.StringIO):
     def write(self, s):
         sys.__stdout__.write(s)
@@ -176,6 +208,7 @@ def main():
                 fails.append("assembly check failed (see above)")
         finally:
             sys.argv = argv
+        fails += publishable()
         print("\n" + ("EXPORTS PASS" if not fails else f"EXPORTS FAIL ({len(fails)}):\n  " + "\n  ".join(fails)))
         print(f"({time.time() - t0:.0f} s)")
     EXPORT.mkdir(exist_ok=True)

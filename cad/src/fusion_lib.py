@@ -40,9 +40,12 @@ def load_layout(path=None):
 # ------------------------------------------------------------------ document
 def get_doc(fresh=False):
     """our own document only, found by an attribute on its root component.
-    fresh=True closes that one (never saved, we made it) and starts an empty timeline."""
+    fresh=True closes that one (never saved, we made it) and starts an empty timeline.
+    A tagged document that somebody has saved is theirs: it is neither closed nor changed."""
     app = adsk.core.Application.get()
     for d in app.documents:
+        if d.isSaved:
+            continue
         des = adsk.fusion.Design.cast(d.products.itemByProductType("DesignProductType"))
         if des and des.rootComponent.attributes.itemByName("vio", "shell"):
             if fresh:
@@ -350,9 +353,12 @@ class Builder:
             self.c.features.removeFeatures.add(t)
         return out
 
-    def part(self, p, log):
+    def part(self, p, log, hull=None):
+        """hull(bodies) -> bodies: rounds the outer shape while it is still a plain solid"""
         adds = [b for q in p["add"] for b in self.prim(q)]
         cur = self.union(adds)
+        if hull:
+            cur = hull(cur)
         for i, b in enumerate(cur):
             b.name = "r%d" % i
         cur = self.cut(cur, [b for q in p.get("sub", []) for b in self.prim(q)], log)
@@ -395,7 +401,7 @@ def paint(design, body_or_comp, rgb):
 
 
 COLORS = dict(chassis=(58, 62, 70), rear_cover=(68, 72, 82), head_front=(68, 72, 82), head_rear=(68, 72, 82),
-              neck_deck=(58, 62, 70), neck_yoke=(58, 62, 70), face_plate=(12, 12, 16), lift_fork=(205, 208, 214),
+              servo_hood=(68, 72, 82), neck_deck=(58, 62, 70), neck_yoke=(58, 62, 70), face_plate=(12, 12, 16), lift_fork=(205, 208, 214),
               ear_cap_left=(214, 170, 70), ear_cap_right=(214, 170, 70), track_left=(28, 28, 30), track_right=(28, 28, 30))
 
 
@@ -412,8 +418,8 @@ def build_printed(des, L, name, log):
     occ = new_component(des.rootComponent, name)
     comp = occ.component
     b = Builder(comp)
-    bodies = b.part(p, log)
     fin = load_module("finishing.py")
+    bodies = b.part(p, log, lambda cur: fin.finish(b, L, name, cur, log, fin.HULL))
     bodies = fin.finish(b, L, name, bodies, log)
     bodies = sorted(bodies, key=lambda x: -x.volume)
     for i, body in enumerate(bodies):

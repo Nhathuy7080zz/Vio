@@ -85,6 +85,8 @@ def scene(L):
         else:
             shape = G.build_part(p)
         base[n] = (p["group"], color_of(n, p), *tessellate(shape, 0.1 if p["kind"] == "board" else 0.04))
+    for sc in L["screws"]:
+        base["screw_" + sc["name"]] = (sc["group"], (176, 180, 188), *tessellate(G.screw_shape(sc, L["screw_dims"])))
     base["eyes"] = ("head", EYE, *tessellate(eyes(L)))
     return base
 
@@ -109,16 +111,20 @@ def posed(L, base, head, lift):
         if pv and abs(pv[1]) > 1e-9:
             V, N = rot_y(V, pv[0], pv[1]), rot_y(N, (0, 0), pv[1])
         out[n] = (g, col, V, N)
+    # these two change their shape or place with the pose: the flat cable of the camera and the wire pushrod
+    cable = next(p for p in L["parts"] if p["kind"] == "ribbon")
+    out["camera_cable"] = ("fixed", (150, 92, 40), *tessellate(G.pose_part(L, None, cable, head, lift)))
+    out["pushrod"] = ("fixed", (176, 180, 188), *tessellate(G.rod_shape(L, ang)[0]))
     return out
 
 
 def explode_offset(n, g):
     table = dict(chassis=(0, 0, 0), battery_tray=(0, 0, 14), rear_cover=(-18, 0, 62), speaker_lid=(-18, 0, 45),
-                 neck_deck=(22, 0, 34), neck_yoke=(6, 0, 52), main_board=(0, 0, 30), face_plate=(62, 0, 92),
+                 neck_deck=(22, 0, 34), neck_yoke=(6, 0, 52), servo_hood=(6, 0, 78), j12_door=(0, -30, 0), main_board=(0, 0, 30), face_plate=(62, 0, 92),
                  head_front=(44, 0, 92), head_rear=(-6, 0, 92), ear_cap_left=(-6, 24, 92), ear_cap_right=(-6, -24, 92),
                  lift_fork=(40, 0, 0), lift_crank=(0, 42, 0), battery=(0, 0, 22))
-    if n.startswith(("w_", "plug_")):
-        return None                                          # wires are left out of the exploded view
+    if n.startswith(("w_", "plug_", "screw_")) or n in ("camera_cable", "pushrod"):
+        return None                                          # wires and screws are left out of the exploded view
     if n in table:
         return table[n]
     if n.startswith("track_"):
