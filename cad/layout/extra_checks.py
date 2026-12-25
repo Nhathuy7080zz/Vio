@@ -77,8 +77,8 @@ def sweep_job(args):
     st = L["assembly"][k]; m = st["moves"][j]
     parts = {p["name"]: p for p in L["parts"]}
     if m["flexible"]: return (k, j, None)
-    if m["into"]:
-        obstacles = list(m["into"])
+    if m["into"]:                  # on the bench: what went into the same part before is in the way
+        obstacles = list(m["into"]) + [p for q in st["moves"][:j] if q["into"] and q["into"][0] == m["into"][0] for p in q["parts"]]
     else:
         obstacles, screws = installed_before(L, k)
         for q in st["moves"][:j]:
@@ -187,12 +187,12 @@ EXCEPTIONS = [
     ("chassis", (0, 2, -18, 18, 9, 18), "0.7 skin in front of the two magnets, on purpose"),
     ("chassis", (46, 65, -26, -21, 28, 33), "0.95 behind the J2 plug and its wires: battery-face plugs between board and track"),
     ("chassis", (68, 78, 20, 25, 12, 17), "0.5 web between axle hole and M1.6 counterbore: N20 hole pattern"),
-    ("chassis", (18, 24, -25, -20, 12, 17), "0.5 web between axle hole and M1.6 counterbore: N20 hole pattern"),
-    ("chassis", (83, 87, -18, 18, 7, 12), "1.15 where the rounded chin meets the cliff sensor pocket"),
+    ("chassis", (18, 31, -25, -20, 12, 17), "0.5 web between axle hole and M1.6 counterbore: N20 hole pattern"),
     ("chassis", (12, 15, -19, 19, 32, 37), "1.0 sliver at the board tongue ledge"),
+    ("neck_deck", (82, 85, -24, 24, 35, 40), "1.0 where the round front corner of the chin pocket runs out"),
     ("neck_deck", (75, 79, 18, 23, 37, 39), "0.87 rim of the deck screw seat"),
     ("face_plate", (83, 86, 4, 20, 48, 53), "0.55 cosmetic rim of the face plate under the camera hole"),
-    ("neck_deck", (78, 81, -21, 21, 37, 41), "thin lip (min 0.25) where the static neck collar leaves the deck edge"),
+    ("neck_deck", (78, 81, -22, 22, 38.6, 41), "0.3 feather edge where the static neck collar leaves the deck edge"),
     ("head_front", (80, 85, 18, 24, 44, 50), "1.1 at the root of a chin shroud arm"),
     ("head_rear", (57, 61, 18, 24, 56, 62), "1.0 at the rear corner relieved for the lift crank"),
     ("head_front", (80, 85, -18, 18, 49, 79), "0.25..0.7 webs between the face openings, backed by the face plate"),
@@ -325,14 +325,14 @@ def cable(L):
         if planar > 20: fails.append(f"cable turns {planar:.0f} deg in its own plane")
     return lines, fails
 
-def cable_vs_head(L, base):
+def cable_vs_head(L, base, h):
     """the stretch of flat cable that does not turn with the head, against every part that does"""
     out = {}
     heads = [p["name"] for p in L["parts"] if p["group"] == "head" and p["kind"] not in FLEX]
     heads += ["screw_" + s["name"] for s in L["screws"] if s["group"] == "head"]
     flags = [p[3] for p in next(p for p in L["parts"] if p["name"] == "camera_cable")["add"][0]["ribbon"]["pts"]]
     hp = (L["joints"]["head"]["axis_point"][0], L["joints"]["head"]["axis_point"][2])
-    for h in L["poses"]["head_deg"]:
+    if True:
         pts, w, t, fold = G.cable_points(L, h)
         segs = G.ribbon_segments(pts, w, t, fold)
         fixed = [(x, bb(x)) for i, x in enumerate(segs[:len(flags) - 1]) if not flags[i] and not flags[i + 1]] + [(segs[-1], bb(segs[-1]))]
@@ -349,8 +349,8 @@ def cable_vs_head(L, base):
 # ---------------------------------------------------------------- what shows at the neck (head 0)
 def ids(items, view, scale=8):
     """orthographic id buffer: items = [(tri, id)], view = direction of sight"""
-    d = np.array(view, float)
-    u = np.array((0.0, 0, 1)); r = np.cross(d, u)
+    d = np.array(view, float); d /= np.linalg.norm(d)
+    u = np.array((0.0, 0, 1) if abs(d[2]) < 0.99 else (0.0, 1, 0)); u -= d * u.dot(d); u /= np.linalg.norm(u); r = np.cross(d, u)
     allp = np.concatenate([t.reshape(-1, 3) for t, _ in items])
     x0, y1 = (allp @ r).min(), (allp @ u).max()
     W, H = int(((allp @ r).max() - x0) * scale) + 2, int((y1 - (allp @ u).min()) * scale) + 2
@@ -372,8 +372,15 @@ def ids(items, view, scale=8):
     return img, y1, scale
 
 HIDE = ("main_board", "head_servo", "camera_cable")
-def visibility(posed):
-    """posed: {name: (meta, shape)} at head 0, arm low. Pixels of board, servo or cable seen above Z 38"""
+# closure at head 0, arm low: (direction of sight, {part: mm2 allowed and why})
+CLOSED = dict(
+    top=((0, 0, -1), dict(main_board=6.0, speaker=140, camera_cable=12, head_servo=6, head_horn=0.5)),      # BOOT and RESET holes, grille, cable beside the hood, 0.2 seam of the hood
+    behind=((1, 0, 0), dict(aht20=9, head_servo=8, head_horn=6, lcd=6, motor_rear_right=2)),                                      # its vent, slit over the hood where the servo ear passes, motor shaft
+    rear_iso=((0.72, -0.6, -0.45), dict(main_board=5, aht20=9, speaker=99, camera_cable=30, head_servo=12, head_horn=30)),
+    front_iso=((-0.75, -0.6, -0.45), dict(main_board=1, camera_cable=12, head_servo=3, tof=99, camera=99, ir_led=99, ir_rx=99, lcd=600, mic_gasket=30, audio=3)))
+SHOWN = ("track_", "battery_swell", "dock_screw", "cliff_", "slide_switch", "magnet")      # outside on purpose
+
+def tessellated(posed):
     names = [n for n, (m, s) in posed.items() if m["kind"] != "volume"]
     items = []
     for k, n in enumerate(names, 1):
@@ -383,6 +390,28 @@ def visibility(posed):
             P = np.array([(p.X, p.Y, p.Z) for p in v])
             if len(t): tri.append(P[np.array(t)])
         if tri: items.append((np.concatenate(tri), k))
+    return names, items
+
+def closure(posed):
+    """what of the inside shows from above, from behind and in the two iso views; wires are reported, not judged"""
+    names, items = tessellated(posed)
+    lines, fails = [], []
+    for label, (view, allow) in CLOSED.items():
+        img, _, scale = ids(items, view)
+        area = {}
+        for k, n in enumerate(names, 1):
+            kind = posed[n][0]["kind"]
+            if kind in ("printed", "screw", "volume") or n.startswith(SHOWN): continue
+            a = float((img == k).sum()) / scale ** 2
+            if a > 0.1: area["wires" if kind == "wire" else n] = area.get("wires" if kind == "wire" else n, 0) + a
+        bad = {n: round(a, 1) for n, a in area.items() if n != "wires" and a > allow.get(n, 0.5)}
+        lines.append(f"  {'ok' if not bad else 'FAIL':4s} {label:10s} " + (", ".join(f"{n} {a:.1f}" for n, a in sorted(area.items(), key=lambda q: -q[1])) or "nothing") + (f"   too much: {bad}" if bad else ""))
+        if bad: fails.append(f"open from {label}: {bad}")
+    return lines, fails
+
+def visibility(posed):
+    """posed: {name: (meta, shape)} at head 0, arm low. Pixels of board, servo or cable seen above Z 38"""
+    names, items = tessellated(posed)
     lines, fails = [], []
     for label, view in (("front", (-1, 0, 0)), ("left side", (0, -1, 0)), ("right side", (0, 1, 0))):
         img, y1, scale = ids(items, view)
@@ -399,4 +428,36 @@ def visibility(posed):
         lines.extend("             " + w for w in where)
         if sum(seen.values()) > 3.0:      # slivers along the lift bearing notch fails.append(f"neck not closed from the {label}: {seen}")
             fails.append(f"neck not closed from the {label}: {seen}")
+    return lines, fails
+
+# ---------------------------------------------------------------- face plate inside the rim, tongues inside the hull
+def face_rim(L, base):
+    """the plate must leave LAND of flat face after the rim fillet; nothing may stick out of the head outline"""
+    lines, fails = [], []
+    h = L["interfaces"]["hull"]; rim = h["face_rim"]
+    side, sec, plate = h["head_side_XZ_r"], h["head_section_YZ_r"], G.round_poly(h["face_plate_YZ_r"], 24)
+    x = max(p[0] for p in side)
+    flat = [p[1] for p in side if abs(p[0] - x) < 1e-6]
+    tang = lambda p, q: rim["fillet"] * math.tan(math.radians((90 - math.degrees(math.atan2(abs(q[1] - p[1]), abs(q[0] - p[0])))) / 2))
+    i = [k for k, p in enumerate(side) if abs(p[0] - x) < 1e-6]
+    lo, hi = sorted(i, key=lambda k: side[k][1])
+    n = len(side)
+    other = lambda k: side[(k + 1) % n] if (k + 1) % n not in i else side[k - 1]
+    zlo = side[lo][1] + rim["fillet"] * math.tan(math.radians((90 + math.degrees(math.atan2(other(lo)[1] - side[lo][1], x - other(lo)[0]))) / 2))
+    zhi = side[hi][1] - tang(side[hi], other(hi))
+    from_edge = []
+    outline = G.round_poly(sec, 48)
+    for y, z in plate:
+        d = min(seg_dist((y, z, 0), (*outline[k - 1], 0), (*outline[k], 0)) for k in range(len(outline))) - rim["fillet"]
+        from_edge.append(min(d, z - zlo, zhi - z))
+    land = min(from_edge)
+    ok = land >= 0.795
+    lines.append(f"  {'ok' if ok else 'FAIL':4s} flat land round the face plate after a {rim['fillet']} rim fillet: {land:.2f} mm (need 0.80)")
+    if not ok: fails.append(f"face plate {land:.2f} from the rim")
+    part = {p["name"]: p for p in L["parts"]}
+    hull = G.prim(part["head_front"]["add"][0])
+    out = G.as_shape(base["head_front"].cut(hull))
+    big = [(round(s.volume, 2), [round(v, 1) for v in bb(s)]) for s in out.solids() if s.volume > 0.05 and bb(s)[5] > 50 and bb(s)[3] > 75.1] if out is not None else []
+    lines.append(f"  {'ok' if not big else 'FAIL':4s} head_front outside its hull above Z 50: {big or 'nothing'}")
+    if big: fails.append(f"head_front sticks out of the hull {big}")
     return lines, fails

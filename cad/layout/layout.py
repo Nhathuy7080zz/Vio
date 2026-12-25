@@ -80,6 +80,11 @@ def ribbon_segments(pts, width, t, fold):
     hx, hy = h.X / math.hypot(h.X, h.Y), h.Y / math.hypot(h.X, h.Y)
     slope = (1 + hy) / hx                                     # the crease bisects incoming +Y and the new heading
     a, b = (c.X - width / 2, c.Y - slope * width / 2), (c.X + width / 2, c.Y + slope * width / 2)
+    # both strips end at the crease line: what a loft leaves beyond it does not exist in a folded cable
+    k = 60 / math.hypot(1, slope); u, v = (k, k * slope), (k * slope, -k)
+    side = [(c.X - u[0], c.Y - u[1], -50), (c.X + u[0], c.Y + u[1], -50), (c.X + u[0] + v[0], c.Y + u[1] + v[1], -50), (c.X - u[0] + v[0], c.Y - u[1] + v[1], -50)]
+    keep = Solid.extrude(poly_face(side), Vector(0, 0, 200))
+    for i in (fold - 1, fold, fold + 1): out[i] = as_shape(out[i].intersect(keep))
     tri = [(a[0], a[1], c.Z - 0.4), (b[0], a[1], c.Z - 0.4), (b[0], b[1], c.Z - 0.4)]
     out.append(Solid.extrude(poly_face(tri), Vector(0, 0, 0.8)))
     return out
@@ -200,27 +205,28 @@ def build_static(L):
         out["screw_" + sc["name"]] = screw_shape(sc, L["screw_dims"])
     return out
 
-def pose(L, base, head_deg, lift_name):
-    """-> {name: (meta, shape)} in the requested pose"""
-    hp = (L["joints"]["head"]["axis_point"][0], L["joints"]["head"]["axis_point"][2])
-    lp = (L["joints"]["lift"]["axis_point"][0], L["joints"]["lift"]["axis_point"][2])
-    k = L["joints"]["lift"]["linkage"]
-    a = L["poses"]["lift"][lift_name]
-    a_mid_ref = 0.0
-    out = {}
-    metas = list(L["parts"]) + [dict(name="screw_" + s["name"], kind="screw", group=s["group"], holds=s["into"], add=[]) for s in L["screws"]]
-    for m in metas:
-        n = m["name"]
-        if m["kind"] == "ribbon":
-            pts, w, t, fold = cable_points(L, head_deg)
-            out[n] = (m, Compound(ribbon_segments(pts, w, t, fold))); continue
-        s = base[n]; g = m["group"]
-        if g == "head": s = rot_y(s, hp, head_deg)
-        elif g == "lift": s = rot_y(s, lp, a)
-        elif g == "pushrod": s = rot_y(s, k["horn_pivot"], a)      # horn: modelled at arm angle 0
-        out[n] = (m, s)
-    out["pushrod"] = (dict(name="pushrod", kind="bought", group="pushrod", holds=["lift_horn", "lift_crank"], mass_g=0.3), rod_shape(L, a)[0])
+def metas_of(L):
+    out = [dict(p) for p in L["parts"]]
+    out += [dict(name="screw_" + s["name"], kind="screw", group=s["group"], holds=s["into"], add=[]) for s in L["screws"]]
+    out.append(dict(name="pushrod", kind="bought", group="pushrod", holds=["lift_horn", "lift_crank"], mass_g=0.3))
     return out
+
+def pose_part(L, base, m, head_deg, lift):
+    """one part in the requested pose; lift = name of a pose or arm angle in degrees"""
+    n, g = m["name"], m["group"]
+    a = L["poses"]["lift"].get(lift, lift) if isinstance(lift, str) else lift
+    if m["kind"] == "ribbon":
+        return Compound(ribbon_segments(*cable_points(L, head_deg)))
+    if n == "pushrod": return rod_shape(L, a)[0]
+    axis = lambda j: (L["joints"][j]["axis_point"][0], L["joints"][j]["axis_point"][2])
+    if g == "head": return rot_y(base[n], axis("head"), head_deg)
+    if g == "lift": return rot_y(base[n], axis("lift"), a)
+    if g == "pushrod": return rot_y(base[n], L["joints"]["lift"]["linkage"]["horn_pivot"], a)      # horn: modelled at arm angle 0
+    return base[n]
+
+def pose(L, base, head_deg, lift):
+    """-> {name: (meta, shape)} in the requested pose"""
+    return {m["name"]: (m, pose_part(L, base, m, head_deg, lift)) for m in metas_of(L)}
 
 if __name__ == "__main__":
     import time

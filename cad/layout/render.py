@@ -91,7 +91,7 @@ def main():
     os.makedirs(G.HERE / "renders", exist_ok=True)
     R = G.HERE / "renders"
 
-    notes = [("battery", (38, 0, 24.6)), ("PCB", (30, 0, 33.8)), ("speaker", (31, 0, 48.4)), ("head servo", (60, 0, 44)),
+    notes = [("battery", (38, 0, 24.6)), ("PCB", (30, 0, 33.8)), ("speaker", (31, 0, 49.8)), ("head servo", (60, 0, 44)), ("hood", (62, 0, 53.3)),
              ("LCD", (82, 0, 72)), ("camera", (84, 0, 54)), ("AHT20", (63, 0, 71)), ("lift servo", (46, 0, 12)),
              ("audio", (77, 0, 30)), ("ToF", (82.4, 0, 29.8)), ("antenna", (10, 0, 33)), ("FPC", (55, 0, 44))]
     for name, yc, extra in (("section_side_y+13", 13.0, notes), ("section_side_y-12", -12.0, [("head servo", (62, -12, 46)), ("motor R", (25, -12, 14.5)), ("switch", (48, -12, 11)), ("J12", (50, -12, 38))])):
@@ -100,15 +100,17 @@ def main():
 
     im, _ = raster(gather(rest), (0, -1, 0), (0, 0, 1)); im.save(R / "side.png")
     im, _ = raster(gather(rest), (0, 0, -1), (0, 1, 0)); im.save(R / "top.png")
-    im, fr = raster(gather(rest, skip=("rear_cover", "speaker_lid", "head_", "face_plate", "lcd", "ear_cap", "neck_deck", "ir_", "camera", "aht")), (0, 0, -1), (0, 1, 0))
+    im, fr = raster(gather(rest, skip=("rear_cover", "servo_hood", "speaker_lid", "head_", "face_plate", "lcd", "ear_cap", "neck_deck", "ir_", "camera", "aht")), (0, 0, -1), (0, 1, 0))
     label(im, fr, [("J12", (50, -22, 45)), ("J5", (60, -21, 45)), ("J8", (46, 9, 45)), ("crank", (54, 21, 50)), ("yoke", (68, -16, 45)), ("speaker", (31, 0, 51)), ("USB", (36, -15, 45))]).save(R / "top_cover_off.png")
     im, _ = raster(gather(rest), (-1, 0, 0), (0, 0, 1)); im.save(R / "front.png")
-    im, _ = raster(gather(rest), (-0.75, 0.6, -0.45), (0, 0, 1)); im.save(R / "iso_front.png")
-    im, _ = raster(gather(rest), (0.72, 0.6, -0.45), (0, 0, 1)); im.save(R / "iso_rear.png")
-    im, _ = raster(gather(G.pose(L, base, 45.0, "high")), (-0.75, 0.6, -0.45), (0, 0, 1)); im.save(R / "iso_head_up_lift_high.png")
+    im, _ = raster(gather(rest), (-0.75, -0.6, -0.45), (0, 0, 1)); im.save(R / "iso_front.png")
+    im, _ = raster(gather(rest), (0.72, -0.6, -0.45), (0, 0, 1)); im.save(R / "iso_rear.png")
+    im, _ = raster(gather(rest), (0.72, 0.6, -0.45), (0, 0, 1)); im.save(R / "iso_rear_right.png")
+    im, _ = raster(gather(rest), (1, 0, 0), (0, 0, 1)); im.save(R / "rear.png")
+    im, _ = raster(gather(G.pose(L, base, 45.0, "high")), (-0.75, -0.6, -0.45), (0, 0, 1)); im.save(R / "iso_head_up_lift_high.png")
     im, _ = raster(gather(G.pose(L, base, -22.0, "mid"), cut=8.0), (0, -1, 0), (0, 0, 1)); im.save(R / "section_head-22_lift_mid.png")
     im, _ = raster(gather(G.pose(L, base, 45.0, "high"), cut=8.0), (0, -1, 0), (0, 0, 1)); im.save(R / "section_head+45_lift_high.png")
-    im, _ = raster(gather(rest, skip=("chassis", "rear_cover", "head_", "face_plate", "ear_cap", "neck_deck", "track", "wheel", "speaker_lid", "neck_yoke", "battery_tray")), (-0.7, 0.7, -0.6), (0, 0, 1)); im.save(R / "internals.png")
+    im, _ = raster(gather(rest, skip=("chassis", "rear_cover", "head_", "face_plate", "ear_cap", "neck_deck", "track", "wheel", "speaker_lid", "neck_yoke", "battery_tray", "servo_hood")), (-0.7, 0.7, -0.6), (0, 0, 1)); im.save(R / "internals.png")
     print("renders in", R)
 
 if __name__ == "__main__":
