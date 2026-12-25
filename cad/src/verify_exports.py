@@ -1,0 +1,187 @@
+"""Host Python. Checks the exported STEP/STL of the printed parts.
+
+  python verify_exports.py [--layout path/layout.json] [--jobs N]
+
+1. each STEP is one closed valid solid; volume and bounding box against the layout version
+2. each STL is closed, manifold, one body, in mm, fits a 220 bed; area overhanging more than 45 degrees
+3. exact interference and clearances of the exported parts, bought parts and board in all poses,
+   with the rules of cad/layout/check_layout.py (the exported solids replace its modelled ones)
+Writes cad/export/verify_log.txt. Exit code 1 on any failure.
+"""
+import os
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+import io, sys, json, time, pathlib, contextlib
+from multiprocessing import Pool
+
+sys.dont_write_bytecode = True                  # cad/layout is read only for us
+SRC = pathlib.Path(__file__).resolve().parent
+CAD = SRC.parent
+sys.path.insert(0, str(CAD / "layout"))
+EXPORT = CAD / "export"
+
+import numpy as np
+from build123d import import_step
+import layout as G
+import check_layout as C
+
+_model_part = G.build_part
+_load = G.load
+
+
+def load():
+    path = os.environ.get("VIO_LAYOUT")
+    return json.loads(pathlib.Path(path).read_text()) if path else _load()
+
+
+def exported(name):
+    f = EXPORT / "step" / f"{name}.step"
+    return import_step(str(f)) if f.exists() else None
+
+
+def build_part(p):
+    if p["kind"] == "printed" or p["name"].startswith("track_"):
+        s = exported(p["name"])
+        if s is not None:
+            return G.Compound(list(s.solids()))
+    return _model_part(p)
+
+
+# module level, so that spawned workers get the same substitution
+G.load = load
+G.build_part = build_part
+
+
+def volume(x):
+    if x is None:
+        return 0.0
+    if isinstance(x, list):
+        return sum(volume(i) for i in x)
+    return sum(s.volume for s in x.solids())
+
+
+def stl_report(path, step_dims):
+    raw = path.read_bytes()
+    n = int(np.frombuffer(raw, "<u4", 1, 80)[0])
+    rec = np.frombuffer(raw, np.dtype([("n", "<f4", 3), ("v", "<f4", (3, 3)), ("a", "<u2")]), n, 84)
+    tri = rec["v"].astype(float)
+    pts, idx = np.unique(np.round(tri.reshape(-1, 3), 3), axis=0, return_inverse=True)
+    f = idx.reshape(-1, 3)
+    f = f[(f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 0] != f[:, 2])]
+    he = np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]])
+    _, counts = np.unique(np.sort(he, axis=1), axis=0, return_counts=True)
+    closed = bool((counts == 2).all())
+    oriented = len(np.unique(he, axis=0)) == len(he)
+    parent = list(range(len(pts)))
+
+    def root(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+    for a, b in he:
+        ra, rb = root(int(a)), root(int(b))
+        if ra != rb:
+            parent[ra] = rb
+    bodies = len({root(int(i)) for i in np.unique(f)})
+    lo, hi = pts.min(0), pts.max(0)
+    dims = hi - lo
+    cr = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
+    area = np.linalg.norm(cr, axis=1) / 2
+    nz = cr[:, 2] / np.maximum(2 * area, 1e-12)
+    over = (nz < -0.7072) & (tri[:, :, 2].max(1) > lo[2] + 0.15)
+    bed = (nz < -0.999) & (tri[:, :, 2].max(1) <= lo[2] + 0.05)
+    signed = float(np.einsum("ij,ij->i", tri[:, 0], np.cross(tri[:, 1], tri[:, 2])).sum() / 6)
+    return dict(tris=n, closed=closed, oriented=bool(oriented), bodies=bodies, dims=dims,
+                mm=bool(np.allclose(sorted(dims), sorted(step_dims), atol=0.2)),
+                fits=bool(dims[0] <= 220 and dims[1] <= 220 and dims[2] <= 250),
+                overhang=float(area[over].sum()), bed=float(area[bed].sum()), volume=signed)
+
+
+def part_job(name):
+    fails = []
+    L = load()
+    p = next(q for q in L["parts"] if q["name"] == name)
+    f = EXPORT / "step" / f"{name}.step"
+    if not f.exists():
+        return name, None, [f"{name}: no STEP export"]
+    s = import_step(str(f))
+    sols = list(s.solids())
+    valid = all(x.is_valid for x in sols)
+    shells = sum(len(x.shells()) for x in sols)
+    if len(sols) != 1 or not valid or shells != 1:
+        fails.append(f"{name}: STEP has {len(sols)} solids, {shells} shells, valid={valid}")
+    model = _model_part(p)
+    a, b = sols[0].bounding_box(), model.bounding_box()
+    dbb = max(abs(x - y) for x, y in zip(tuple(a.min) + tuple(a.max), tuple(b.min) + tuple(b.max)))
+    ve, vm = volume(s), volume(model)
+    try:
+        common = volume(G.as_shape(s.intersect(model)))
+        if common < 0.5 * min(ve, vm):                # the boolean failed silently: not a measurement
+            raise ValueError("boolean")
+        added, removed = ve - common, vm - common
+    except Exception:
+        added = removed = float("nan")
+    row = dict(vol=ve, model=vm, added=added, removed=removed, dbb=dbb, stl=None)
+    st = EXPORT / "stl" / f"{name}.stl"
+    if not st.exists():
+        fails.append(f"{name}: no STL export")
+    else:
+        r = stl_report(st, (a.size.X, a.size.Y, a.size.Z))
+        row["stl"] = r
+        for key in ("closed", "oriented", "mm", "fits"):
+            if not r[key]:
+                fails.append(f"{name}: STL not {key}")
+        if r["bodies"] != 1:
+            fails.append(f"{name}: STL has {r['bodies']} bodies")
+        if abs(r["volume"] - ve) > max(0.02 * ve, 5):
+            fails.append(f"{name}: STL volume {r['volume']:.0f} against STEP {ve:.0f}")
+    return name, row, fails
+
+
+class Tee(io.StringIO):
+    def write(self, s):
+        sys.__stdout__.write(s)
+        return super().write(s)
+
+
+def main():
+    t0 = time.time()
+    args = sys.argv[1:]
+    if "--layout" in args:
+        os.environ["VIO_LAYOUT"] = str(pathlib.Path(args[args.index("--layout") + 1]).resolve())
+    jobs = int(args[args.index("--jobs") + 1]) if "--jobs" in args else max(2, min(16, os.cpu_count() - 4))
+    L = load()
+    names = [p["name"] for p in L["parts"] if p["kind"] == "printed" or p["name"].startswith("track_")]
+    out, fails = Tee(), []
+    with contextlib.redirect_stdout(out):
+        with Pool(jobs) as pool:
+            res = pool.map(part_job, names, chunksize=1)
+        print("== printed parts: STEP against the layout model (mm3; added/removed by finishing), STL")
+        print(f"  {'part':20s} {'volume':>9s} {'layout':>9s} {'added':>7s} {'removed':>8s} {'dbbox':>6s} | {'tris':>6s} {'print size mm':>17s} {'bed':>6s} {'over45':>7s}")
+        for name, row, f in res:
+            fails += f
+            if not row:
+                continue
+            r = row["stl"]
+            tail = "" if not r else f"{r['tris']:6d} {r['dims'][0]:5.1f} x{r['dims'][1]:5.1f} x{r['dims'][2]:5.1f} {r['bed']:6.0f} {r['overhang']:7.0f}"
+            print(f"  {name:20s} {row['vol']:9.0f} {row['model']:9.0f} {row['added']:7.0f} {row['removed']:8.0f} {row['dbb']:6.2f} | {tail}")
+        print("  (over45 = mm2 of downward faces steeper than 45 degrees above the bed; flat bridges count too)")
+        print("\n== assembly check with the exported parts")
+        argv, sys.argv = sys.argv, ["check_layout.py", "--jobs", str(jobs)]
+        try:
+            C.main()
+        except SystemExit as e:
+            if e.code:
+                fails.append("assembly check failed (see above)")
+        finally:
+            sys.argv = argv
+        print("\n" + ("EXPORTS PASS" if not fails else f"EXPORTS FAIL ({len(fails)}):\n  " + "\n  ".join(fails)))
+        print(f"({time.time() - t0:.0f} s)")
+    EXPORT.mkdir(exist_ok=True)
+    (EXPORT / "verify_log.txt").write_text(out.getvalue())
+    sys.exit(1 if fails else 0)
+
+
+if __name__ == "__main__":
+    main()
