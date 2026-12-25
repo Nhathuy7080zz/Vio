@@ -1,66 +1,65 @@
 # Vio inner layout (Step 3, before styling)
 
-Robot frame, mm: X forward from the rear wall, Y left, Z up from the floor. `make_layout.py` holds every number and writes `layout.json`; `layout.py` builds it in build123d; `check_layout.py` proves it (about 57 s on 22 threads, last run **PASS**, table in `check_output.txt`); `render.py` draws `renders/` (about 3 min). `layout.json` also holds the printed parts as CSG (`add`, `sub`, `add_after`, `sub_after`), screws, keep-outs, joints and, under `interfaces`, splits, bosses, tongues, windows and hull sections.
+Robot frame, mm: X forward from the rear wall, Y left, Z up from the floor. `make_layout.py` holds every number and writes `layout.json`; `layout.py` builds it in build123d; `check_layout.py` with `extra_checks.py` proves it (about 4 min, last run **PASS**, output in `check_output.txt`); `render.py` draws `renders/`. `layout.json` holds the printed parts as CSG, screws, keep-outs, joints, the assembly steps and, under `interfaces`, splits, bosses, windows, hull sections and radii.
 
-## Source
-Two layouts were made independently. **B (assembly and strength first) is the base**: it has real printed parts, routed wires, screws and an assembly order. A (silhouette first) had envelopes only, so its passing check said little about printed walls.
-
-| Taken or changed | From |
+## Shape and decisions
+| Item | Value |
 |---|---|
-| Dock contacts moved out of the antenna end (B had steel screws and leads at X 5, hidden by an ignore list) | A's position idea, new stack |
-| Separate rear hooks beside the antenna module and 5 mm of free air behind it | A |
-| Neck side cheeks on `neck_deck`, to hide part of the neck | new |
-| Head 1 mm shorter (front at X 87), cable slack 1.3 to 2.2 mm; cliff pockets and J-plug reliefs eased; magnets down to Z 13.5 | new |
-| Missing wires added: speaker leads did not reach the speaker (12.7 mm short); LCD, AHT20 and IR leads stopped at the neck | new |
+| Size | L 117.9 / 124.5 / 120.6 (lift low / middle / high), W 69.8, H 84.0 (81.4 head down, 83.3 head up) |
+| Hull | Front and rear corners r6, rounded chin r6, rear deck sloping from Z 52.5 to 44.5. Fender bulges both sides, X 7..51, to \|Y\| 31.6 (camera cable fold inside the left one) |
+| Neck | Two walls at \|Y\| 27..28.2 on the rear cover (outside the head, inside the lift arms). In front, a curved collar on the deck and a chin shroud on the head, both concentric with the head axis, over a closed pocket |
+| Head | 51 W x 36.5 H x 27 D, X 58..85. Pivot (68, 46.5), -22..+45. Halves joined by side tongues and 2 screws under the ear caps |
+| Camera cable | Leaves J21 lens side up, **one** flat fold turns it forward and inward, climbs over the lift crank, enters the camera from below, lens side forward, picture upright. 71.5 / 70.4 / 68.2 of 75 (slack 3.5 / 4.6 / 6.8) including 3.5 in J21 |
+| Board | Faces Z 33.0 and 34.6. Right front post and audio module ride on the battery tray, so the front motor can be lowered in |
+| J12 | Window in the right wall, X 46..54.9, Z 34.2..40.6: the plug goes straight out. J2..J5 are plugged before the board goes in |
+| Speaker | Chamber X 18..44, Y -17.8..9.5, about 4.8 cm3 net (estimate), lid with 1 screw, 5 slots |
+| Tracks | Centre rib 2.4 x 1.2 in a 3.2 wheel groove; D flat in driven bores; tread lugs 0.8 high, pitch 6, inside radius 14.5 (`TREAD`, described, not modelled) |
+| Drive, lift | Unchanged: axles X 25 and 73, lift pivot (56, 43), radius 66, -26 / -2.5 / +20 deg, MG90S with 1.0 wire pushrod |
 
-Rejected from A: 27 mm track (doc 03 says 29, B fits it by raising the board), head overhang to X 91.5 (only possible with the camera ribbon bare beside the neck for about 12 mm), lift linkage with 46 degree transmission angle, speaker hump silhouette, pan-head dock stack at |Y| 6.5 (collides with the encoder of B's motors).
+## Assembly (the order the sweeps check)
+1. Chassis. Glue magnets from inside; dock screws with washers and ring lugs from below.
+2. Motors: lower each one pulled 10 mm to the middle, slide out to its wall, 2 screws from outside.
+3. Cliff sensors from below. Lift servo with horn, then switch, from above.
+4. Battery tray: pass the left motor wires up through its slot; lower it 1.2 forward, slide back 6 above its seat, lower; 4 screws.
+5. Mic tube (from inside), audio module, ToF, battery with thermistor.
+6. Solder wires and servo leads to the board. Plug J2, J3, J4, J5. Lower the board nose up 5 deg and 1.5 forward, slide the tongues in, lay the nose down.
+7. Lift crank into the left boss (**before** the deck), hook the pushrod.
+8. Neck deck, then neck yoke; 2 screws through yoke and board, 1 screw on the deck's left (a yoke tab holds the right).
+9. Head servo from above, 2 screws, then the horn.
+10. Bench: AHT20 into the rear half, glue its lid. Face plate, LCD (glue), camera, IR parts into the front half.
+11. Rear half down onto the yoke: 2 horn screws, pivot screw.
+12. Front half from the front, 2 side screws, glue the ear caps.
+13. Bench: speaker and lid into the rear cover, 1 screw.
+14. Plug J8 and J21, test. Rear cover straight down, 2 side screws.
+15. J12 through the side window. Wheels, lift fork (spread the arms over the journals), tracks.
 
-## Decisions
-| Item | Value and reason |
-|---|---|
-| Size | L 117.9 (lift low), 124.5 (middle), 120.6 (high); W 69.8; H 84.0 (81.4 head down, 84.7 head up) |
-| Board | Raised 2.0 above the handoff: faces Z 33.0 and 34.6. J2, J3, J4 plugs lie at Z 29.7..33.0, above the track top (29) |
-| Width | Lower tub +-23.4, tracks abs Y 23.9..34.9, 45 degree flare to +-26 from Z 29.25, shoulders +-28.2 for J12 and the lift bearings |
-| Head | 51 W x 36.5 H (Z 47.5..84) x 29 D, X 58..87. Pivot (68, 46.5), -22..+45. SG90 direct drive, horn right, M2 pivot left |
-| Face | LCD centred, camera below it (Y +10, Z 53.7), IR emitter and receiver at Y +-19.5 near the top. AHT20 upper rear, 1.2 wall, 2 air gap, 4 x 2 vent |
-| Camera cable | J21, back over the socket, one 45 degree fold, under the speaker lid, up past J8, through the head pivot axis. 72.5 / 72.6 / 72.8 mm at -22 / 0 / +45 including 3.5 inside J21 |
-| Lift | Pivot (56, 43), arm radius 66, -26 / -2.5 / +20 degrees, one U fork at abs Y 28.8..32.8 |
-| Lift drive | MG90S flat under the battery, shaft (53, 14). Parallelogram r 8, 1.0 steel wire 29.15 long at Y 21.2. Transmission 66.5 / 90 / 112.5 degrees |
-| Drivetrain | Axles X 25 and 73 (48 apart), Z 14.5, track dia 29. Motors on M1.6, drive front left and rear right |
-| Battery | X 14..64, Y +-17, Z 21.6..27.6 on a screwed tray, 1.0 swelling room |
-| Speaker | Chamber X 18..43 in the rear cover, lid with 1 screw, 5-slot grille, about 6.8 cm3 net (estimate). Glue the lead hole and BOOT sleeve |
-| Front bay | ToF X 80..85 at Z 29.8, 4 degrees up, upside down. Audio X 74.4..79.4, mic tube to Y 17, Z 24.4 |
-| Cliff | Faces Z 4 at X 16 and 82.3, abs Y 15 |
-| Switch | Inside the floor, lever down (tip Z 3), right side |
-| Dock | M3x4 pan head steel at (17, +-5.5) from below, washer and ring lug under the head (face Z 3), thread cut in the 2 mm floor. Antenna zone X 0..13 has no screw, lead or battery; magnets (Z 13.5) are the only metal |
+## Screws to buy (not in the BOM)
+| Screw | Qty | Where |
+|---|---:|---|
+| M1.6x3 machine | 4 | motors |
+| M2x4 self-tapping | 2 | head horn |
+| M2x5 | 12 | tray 4, head join 2, rear cover 2, pivot 1, lid 1, deck 1, arm left 1 |
+| M2x6 | 3 | head servo 2, arm right 1 |
+| M2x12 | 4 | board and yoke 2, idler axles 2 |
+| M3x4 pan head steel | 2 | dock contacts, each with washer and ring lug |
 
-## Assembly
-1. Chassis: glue magnets, cliff sensors, ToF, audio; fit dock screws. Slide each motor out to its wall, screw from outside.
-2. Horn on the lift servo, drop it into the cradle, hook the wire. Switch into its pocket. Screw down the battery tray, tape the battery on it.
-3. Solder wires to the board (from the upper face). Slide it onto the rear tongues. Lay on the neck deck, then the yoke, two M2x10 through both.
-4. Slide the head servo into the yoke from the right, two M2x6, fit the horn.
-5. Plug J2, J3, J4, J5, J8, J12, J21 with the cover off. Test.
-6. Head: camera, LCD, IR parts in the front half; AHT20 in the rear half, leads through the pocket hole. Rear half onto the yoke (2 x M2x3 into the horn, M2x4 pivot), front half (2 x M2x4 from below), ear caps.
-7. Rear cover: seat the rear lips, two M2x5 from the sides. Lift crank through the left boss, hook the wire, U fork (M2x5 left, M2x6 right). Wheels and tracks.
+Also: 1.0 mm steel wire about 45 mm, 2 magnets 5x2, mic gasket tube, glue.
 
-Screws to buy (not in the BOM): M1.6x3 x4; M2 self-tapping x3 (2), x4 (3), x5 (10), x6 (3), x10 (2), x12 (2, idler axles); M3x4 pan head x2 with washers and ring lugs; 1.0 mm steel wire about 45 mm; glue; mic gasket tube.
+## What the check proves
+No overlap above 0.5 mm3 at head -22, 0, +45 with the lift low, middle, high. Moving parts keep 0.50; the two lift bearings are running fits. Thread engagement (3 mm in plastic, or the metal thread). Insertion sweeps in 1 mm steps and driver access at each step. Wall thickness by ray casting. Soldered wire ends on the handoff holes. Wires and fixed cable 0.5 from moving parts. Cable length, fold and lens side. Board, servo and cable hidden from front and sides at head 0 above Z 40.7. Keep-outs (antenna, USB, ToF, camera, IR, cliff, BOOT, RESET). Mass about 234 g (estimate), tip margin 21.6 or more.
 
-Printing: chassis floor down; rear cover top down; head halves split face down; neck deck, fork, crank, tray flat. The shoulder and lift-boss undersides (Z 34 and 38) need a 45 degree chamfer or small supports. Driven wheels need D bores (modelled round) and the tracks tread (modelled smooth).
+**Not swept:** wires, cable, lift fork and tracks (flexible).
 
-## Measured
-- No solid overlap above 0.5 mm3 in head -22, 0, +45 x lift low, middle, high. Rigid moving pairs keep 0.50 or more; the two lift bearings are running fits (0.15, 0.20).
-- Mass about 232 g (estimate), CoM (50.6, 0.1, 28.6). Head down, lift high: 21.6 mm to the front axle, 37 degree tip angle. By hand: about 100 g on the fork tips it.
-- Cones clear: ToF (100 mm, all head angles, lift low), camera and IR (head 0 and +45, lift low), cliff (all poses). Antenna air and no-metal zones, USB plug body, BOOT and RESET pin paths clear.
-- The check also fails on: a missing part, a wire that does not reach both ends, a cable that leaves J21 or the camera, a floating part, a screw that misses its parts, a printed part in two pieces. Proven on temporary copies: lift servo 2 mm up, camera 8 mm aside and a deleted magnet each exit 1.
+## Exceptions
+- Horn screws hold 1.8 mm, the whole horn thickness, not 3.
+- Walls under 1.2 (each listed with position in `check_output.txt`): 0.7 in front of the magnets; 0.95 behind the J2 plug; 0.5 between axle hole and motor screws; 0.25..0.7 webs between face openings and the rims around the IR receiver and camera holes; 0.95 ear caps; small slivers at the tongue ledge, chin, collar root and one head corner.
+- Outer skin 1.2..2.0 where forced: fender undersides and tub walls beside the tracks, neck walls (1.2), head floor, chin and shroud. Listed in the output.
 
 ## Open and weak
-1. **Head overhang is 0, not 26 mm** (docs 01 and 03): the 75 mm camera cable cannot reach. Length comes from the fork.
-2. **IR emitter is behind the face, not on top of the head** (docs 01): on top it would break the 86 mm height limit.
-3. **Camera cable slack is 2.2 mm on a drawn path** with an assumed 3.5 mm in J21. Measure the real cable before printing.
-4. The neck is open from the front and partly from the sides: head servo, cable and board show.
-5. Wall thickness is set by design, **not measured**; reliefs behind the tracks leave about 1.15.
-6. Head pivot M2x4 holds by about 2 mm of thread; a longer screw would reach the camera cable. Lift boss is a 2.2 wide shelf: thicken it in CAD.
-7. Tight static gaps, 0.01 to 0.15: motor and switch wires to the chassis, yoke to board parts and servo, camera cable to rear cover, motors to cliff sensors and magnet bosses 0.10. Lugs of the dock screws and solder joints are not exact.
-8. At head -22 the low fork enters the IR receiver view (measured) and the lower edge of the camera view (designer B's result, not re-measured). Moving wires at the neck are fixed paths, fatigue is not modelled.
-9. Pair test excludes wires against what they connect and each other, screws against the parts they join, horns, shafts, track on wheel.
-10. Unmeasured, measure before printing: servos, motors and encoder, camera block and where its 75 mm starts, LCD active area position, ToF ears, audio and mic, switch, AHT20, plug heights (J8, J12), horn holes.
+1. **The camera cable is still a model.** Check before printing with a paper strip 12.5 x 75: contact side, 3.5 insertion, where the flex leaves the camera block, and about 18 deg of sideways run-out that it must take as a twist over 60 mm.
+2. From above and behind, servo and cable show in the gap between rear cover and head; a sliver of the audio module shows from high in front; 2.7 mm2 of servo shows at the lift bearing from the right.
+3. J12 window is an open hole under the right arm (no door).
+4. Head overhang is gone (docs 01, 03 say 26 mm) and the head is 2 mm shorter than before; the IR emitter is behind the face, not on top.
+5. The chin shroud prints as a bridge; neck walls, shoulders and lift bosses need 45 deg chamfers or supports.
+6. Tight static gaps of 0.05..0.15 around wires, tray, deck and magnets.
+7. Caliper before printing: servos and their lead exits, motors, encoder and M1.6 depth, camera, LCD, ToF, audio, AHT20, switch, plug heights, horn thickness.

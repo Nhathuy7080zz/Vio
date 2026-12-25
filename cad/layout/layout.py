@@ -51,23 +51,37 @@ def fuse(shapes):
     a = shapes[0]
     return a.fuse(*shapes[1:]) if len(shapes) > 1 else a
 
+def ribbon_widths(pts, fold):
+    """unit width direction of each segment: along X before the crease at point `fold`, after it horizontal and
+    square to the segment (a vertical segment keeps the width of the one before it)"""
+    out = []
+    for i in range(len(pts) - 1):
+        d = V(pts[i + 1]) - V(pts[i])
+        if i < fold: w = Vector(1, 0, 0)
+        elif math.hypot(d.X, d.Y) < 0.05: w = out[-1]
+        else:
+            w = Vector(-d.Y, d.X, 0).normalized()
+            if w.Y < 0: w = -w
+        out.append(w)
+    return out
+
 def ribbon_segments(pts, width, t, fold):
-    """flat cable, one loft per segment. Before segment `fold` the width lies along X (leaving J21),
-    after it the width is horizontal and square to the overall heading."""
-    a, b = V(pts[fold]), V(pts[-1])
-    head = Vector(b.X - a.X, b.Y - a.Y, 0).normalized()
-    w0 = Vector(width / 2, 0, 0)
-    w1 = Vector(-head.Y, head.X, 0) * (width / 2)
-    if w1.Y < 0: w1 = -w1
+    """flat cable, one loft per segment"""
     def ring(o, wi, n):
         return Wire.make_polygon([o + wi + n, o - wi + n, o - wi - n, o + wi - n], close=True)
     out = []
-    for i in range(len(pts) - 1):
+    for i, w in enumerate(ribbon_widths(pts, fold)):
         p, q = V(pts[i]), V(pts[i + 1])
-        d = (q - p).normalized()
-        wa, wb = (w0, w0) if i < fold else (w0, w1) if i == fold else (w1, w1)
-        n = d.cross((wa + wb).normalized()).normalized() * (t / 2)
-        out.append(Solid.make_loft([ring(p, wa, n), ring(q, wb, n)], True))
+        n = (q - p).normalized().cross(w).normalized() * (t / 2)
+        wi = w * (width / 2)
+        out.append(Solid.make_loft([ring(p, wi, n), ring(q, wi, n)], True))
+    # the flat crease reaches further out than either strip: a two-layer triangle beyond the end of the first run
+    c, h = V(pts[fold]), V(pts[fold + 1]) - V(pts[fold])
+    hx, hy = h.X / math.hypot(h.X, h.Y), h.Y / math.hypot(h.X, h.Y)
+    slope = (1 + hy) / hx                                     # the crease bisects incoming +Y and the new heading
+    a, b = (c.X - width / 2, c.Y - slope * width / 2), (c.X + width / 2, c.Y + slope * width / 2)
+    tri = [(a[0], a[1], c.Z - 0.4), (b[0], a[1], c.Z - 0.4), (b[0], b[1], c.Z - 0.4)]
+    out.append(Solid.extrude(poly_face(tri), Vector(0, 0, 0.8)))
     return out
 
 def prim(p):

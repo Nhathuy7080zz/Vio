@@ -6,6 +6,7 @@ import sys, math, json, time, itertools
 from multiprocessing import Pool
 from build123d import Compound
 import layout as G
+import extra_checks as X
 
 VOL_LIM = 0.5          # mm3
 MOVE_GAP = 0.5         # mm, printed or rigid moving part against anything else
@@ -20,7 +21,7 @@ CONNECTS = {
     "w_cliff_front_left": ["cliff_front_left", "plug_J3_cliff_left"], "w_cliff_rear_left": ["cliff_rear_left", "plug_J3_cliff_left"],
     "w_cliff_front_right": ["cliff_front_right", "plug_J4_cliff_right"], "w_cliff_rear_right": ["cliff_rear_right", "plug_J4_cliff_right"],
     "w_tof": ["tof", "plug_J2_tof"], "w_dock_left": ["dock_screw_left", "main_board"], "w_dock_right": ["dock_screw_right", "main_board"],
-    "w_audio": ["audio", "main_board"], "w_speaker": ["audio", "speaker"],
+    "w_audio": ["audio", "main_board"], "w_speaker": ["audio", "speaker"], "w_servo_head": ["head_servo", "main_board"], "w_servo_lift": ["lift_servo", "main_board"],
     "w_lcd_head": ["lcd_plug"], "w_aht_head": ["aht20"], "w_ir_led_head": ["ir_led"], "w_ir_rx_head": ["ir_rx"],
     "camera_cable": ["camera", "main_board"], "lcd_plug": ["lcd"], "mic_gasket": ["audio"],
 }
@@ -53,9 +54,7 @@ def allowed(a, b):
         if x["kind"] == "screw" and y["kind"] == "screw": return False
     for p, q in TOUCH:
         if (na.startswith(p) and nb.startswith(q)) or (nb.startswith(p) and na.startswith(q)): return True
-    if a["kind"] in ("wire", "ribbon", "plug") and b["kind"] in ("wire", "plug"): return True
-    if b["kind"] == "ribbon" and a["kind"] in ("wire", "plug"): return na.startswith("w_lcd") or na.startswith("w_head")
-    if a["kind"] == "ribbon" and nb.startswith(("w_lcd", "w_head")): return True
+    if a["kind"] in ("wire", "plug") and b["kind"] in ("wire", "plug"): return True
     return False
 
 def bbox(s):
@@ -137,15 +136,24 @@ def job_guards(_):
         guards(W["L"], W["base"], fails)
     return out.getvalue(), fails
 
+def job_sweep(a):
+    return X.sweep_job((W["L"], W["base"]) + a)
+
+def job_driver(a):
+    return X.driver_job((W["L"], W["base"]) + a)
+
+def job_wall(name):
+    return X.wall_job((name, W["base"][name], 0.7))
+
 def chunks(seq, n):
     return [seq[i::n] for i in range(n) if seq[i::n]]
 
 # ---------------------------------------------------------------- guards against passing by accident
 REQUIRED = """main_board battery thermistor motor_front_left motor_rear_right lift_servo head_servo head_horn lift_horn tof audio
- mic_gasket speaker cliff_front_left cliff_front_right cliff_rear_left cliff_rear_right slide_switch dock_screw_left dock_screw_right
+ mic_gasket speaker w_servo_head w_servo_lift cliff_front_left cliff_front_right cliff_rear_left cliff_rear_right slide_switch dock_screw_left dock_screw_right
  magnet_left magnet_right lcd lcd_plug camera ir_led ir_rx aht20 plug_J2_tof plug_J3_cliff_left plug_J4_cliff_right plug_J5_head
  plug_J8_lcd plug_J12_battery track_left track_right chassis rear_cover speaker_lid neck_deck neck_yoke battery_tray head_front
- head_rear face_plate lift_fork lift_crank camera_cable wheel_front_left wheel_front_right wheel_rear_left wheel_rear_right""".split()
+ head_rear face_plate aht_lid lift_fork lift_crank camera_cable wheel_front_left wheel_front_right wheel_rear_left wheel_rear_right""".split()
 SEAT = 0.7      # a bought part must be this close to a printed part or the board that holds it
 END = 1.0       # a wire end must be this close to what it connects
 SEAT_VIA = {"head_horn": "head_servo", "lift_horn": "lift_servo", "lcd_plug": "lcd", "thermistor": "battery",
@@ -214,7 +222,7 @@ def guards(L, base, fails):
 # ----------------------------------------------------------------
 def main():
     t0 = time.time()
-    jobs = int(sys.argv[sys.argv.index("--jobs") + 1]) if "--jobs" in sys.argv else min(20, os.cpu_count() - 2)
+    jobs = int(sys.argv[sys.argv.index("--jobs") + 1]) if "--jobs" in sys.argv else min(12, os.cpu_count() - 2)
     L = G.load()
     HEADS, LIFTS = L["poses"]["head_deg"], list(L["poses"]["lift"])
     metas = {p["name"]: p for p in L["parts"]}
@@ -267,19 +275,63 @@ def main():
         r3 = pool.apply_async(job_guards, (None,))
         r1 = pool.map_async(job_pairs, chunks(work, jobs * 10), chunksize=1)
         r2 = pool.map_async(job_keep, chunks(keepw, jobs * 2), chunksize=1)
+        sw = [(k, j) for k, st in enumerate(L["assembly"]) for j in range(len(st["moves"]))]
+        dr = [(k, n) for k, st in enumerate(L["assembly"]) for n in st["screws"]]
+        r4 = pool.map_async(job_sweep, sw, chunksize=1)
+        r5 = pool.map_async(job_driver, dr, chunksize=1)
+        r6 = pool.map_async(job_wall, [p["name"] for p in L["parts"] if p["kind"] == "printed"], chunksize=1)
         res = [x for c in r1.get(600) for x in c]
         print(f"pairs done {time.time() - t0:.0f} s", flush=True)
         kres = [x for c in r2.get(600) for x in c]
         guard_text, guard_fails = r3.get(600)
+        sweeps = r4.get(900); drivers = r5.get(900); walls = r6.get(900)
     fails = []
     print(guard_text, end="")
     fails += guard_fails
+    def block(title, out):
+        lines, f = out
+        print("\n== " + title); print("\n".join(lines)); fails.extend(f)
+    block("thread engagement", X.threads(L, base))
+    block("soldered wire ends against the handoff holes (X = x + 13, Y = y - 19.5)", X.wire_holes(L))
+    block("drivetrain: track guidance and D bores", X.drivetrain(L, base))
+    fails.extend(X.assembly_coverage(L))
+    print("\n== assembly: insertion sweeps (1 mm steps, > 0.5 mm3) and driver access")
+    nbad = 0
+    for k, st in enumerate(L["assembly"]):
+        print(f"  step {k + 1}: {st['title']}")
+        for kk, j, hit in sweeps:
+            if kk != k: continue
+            m = st["moves"][j]
+            label = " ".join(m["parts"]) + (" (into " + " ".join(m["into"]) + ")" if m["into"] else "")
+            if hit is None: print(f"    flex  {label}: elastic fit, not swept")
+            elif hit:
+                nbad += 1; print(f"    FAIL  {label}: {hit}")
+            else: print(f"    clear {label}")
+        for kk, n, hit in drivers:
+            if kk != k: continue
+            if hit:
+                nbad += 1; print(f"    FAIL  driver {n}: {hit}")
+            else: print(f"    ok    driver {n}")
+    if nbad: fails.append(f"{nbad} assembly moves or drivers blocked")
+    print("\n== wall thickness by ray casting (area mm2, thinnest mm, where)")
+    for name, thin, skin in walls:
+        bad = [c for c in thin if c[0] >= 1.5 and not X.excepted(name, c)]
+        exc = [c for c in thin if c[0] >= 1.5 and X.excepted(name, c)]
+        small = sum(c[0] for c in thin if c[0] < 1.5)
+        print(f"  {name:18s} under 1.2: {len(bad)} unexplained, {len(exc)} listed exceptions, {small:.0f} mm2 of edge specks")
+        for c in bad: print(f"      FAIL {c}")
+        for c in exc: print(f"      exc  {c}  {X.excepted(name, c)}")
+        big = [c for c in skin if c[0] >= 4]
+        if big: print(f"      outer skin 1.2..2.0: {sum(c[0] for c in big):.0f} mm2 at " + ", ".join(f"{c[2]} {c[1]}" for c in big[:8]))
+        if bad: fails.append(f"{name}: {len(bad)} thin walls")
+    block("camera cable (drawn path + 3.5 in J21, limit 75)", X.cable(L))
+    block("neck closure, orthographic views at head 0, above Z 38.3", X.visibility(G.pose(L, base, 0.0, "low")))
     res = [(base_name(r[0]), base_name(r[1]), *r[2:]) for r in res]
     kres = [(k, base_name(n), h, l, v) for k, n, h, l, v in kres]
     metas["main_board"] = board
     print(f"pairs measured: {len(work)}, keep-out tests: {len(keepw)}")
     idle = [k["name"] for i, k in enumerate(L["keepouts"]) if not any(w[0] == i for w in keepw)]
-    if idle or len(L["keepouts"]) < 17 or len(work) < 500: fails.append(f"checks did not run: idle {idle}, {len(L['keepouts'])} keep-outs, {len(work)} pairs")
+    if idle or len(L["keepouts"]) < 13 or len(work) < 500: fails.append(f"checks did not run: idle {idle}, {len(L['keepouts'])} keep-outs, {len(work)} pairs")
 
     def pose_str(na, nb, h, l):
         parts = []
@@ -316,6 +368,26 @@ def main():
     bad_gap = [(k, v) for k, v in best.items() if v[0] < MOVE_GAP - 1e-3]
     if bad_gap: fails.append(f"{len(bad_gap)} moving pairs under {MOVE_GAP}")
 
+    print("\n== wires and flat cable against parts that move relative to them (need >= 0.50)")
+    wg = {}
+    for na, nb, h, l, v, d in res:
+        a, b = metas[na], metas[nb]
+        kinds = (a["kind"] in ("wire", "ribbon"), b["kind"] in ("wire", "ribbon"))
+        if kinds[0] == kinds[1]: continue
+        w_, o = (a, b) if kinds[0] else (b, a)
+        if o["group"] not in ("head", "lift", "pushrod", "wheel") or o["group"] == w_["group"]: continue
+        if o["kind"] == "screw" and o["group"] == "head" and w_["name"] == "camera_cable": pass
+        if w_["name"] == "camera_cable" and o["group"] == "head": continue    # measured below, fixed part of the cable only
+        k = (w_["name"], o["name"])
+        if k not in wg or d < wg[k][0]: wg[k] = (d, pose_str(na, nb, h, l))
+    for (a, b), (d, ps) in sorted(wg.items(), key=lambda kv: kv[1][0])[:14]:
+        print(f"  {'ok' if d >= MOVE_GAP - 1e-3 else 'FAIL':4s} {a:22s} {b:22s} {ps:18s} {d:6.2f}")
+    for k, v in X.cable_vs_head(L, base).items():
+        wg[k] = v
+        print(f"  {'ok' if v[0] >= MOVE_GAP - 1e-3 else 'FAIL':4s} {k[0]:22s} {k[1]:22s} {v[1]:18s} {v[0]:6.2f}")
+    low = [k for k, v in wg.items() if v[0] < MOVE_GAP - 1e-3]
+    if low: fails.append(f"{len(low)} wire/moving pairs under {MOVE_GAP}: {low[:6]}")
+
     print("\n== tightest static pairs (designed contact = 0.00 not listed)")
     stat = {}
     for na, nb, h, l, v, d in res:
@@ -332,16 +404,6 @@ def main():
     for k, n, h, l, v in sorted(set(kres)):
         print(f"  FAIL {k:20s} {n:22s} head{h:+.0f} lift-{l} {v:8.1f} mm3")
     if kres: fails.append(f"{len(kres)} keep-out hits")
-
-    print("\n== camera cable (length along drawn path + %.1f in J21, limit %.0f)" % (
-        next(p for p in L["parts"] if p["name"] == "camera_cable")["insertion"], 75))
-    cab = next(p for p in L["parts"] if p["name"] == "camera_cable")
-    for h in HEADS:
-        pts = G.cable_points(L, h)[0]
-        ln = sum(math.dist(pts[i], pts[i + 1]) for i in range(len(pts) - 1))
-        tot = ln + cab["insertion"]
-        print(f"  head{h:+4.0f}: path {ln:5.1f}  total {tot:5.1f}  slack {cab['length_limit'] - tot:5.1f}")
-        if tot > cab["length_limit"]: fails.append(f"cable too long at head {h}")
 
     print("\n== lift linkage")
     k = L["joints"]["lift"]["linkage"]
