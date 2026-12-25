@@ -1,72 +1,95 @@
-== build 14:19:09
+== build 14:57:12
   chassis: chamfer 'floor edge 45 deg' 1.20 on 8 edges
   chassis: fillet 'front rim' 0.60 on 1 edges
-chassis: 1 body(ies), volume 25047.1 mm3
-  (42.2 s)
-  rear_cover: chamfer 'groove on the split' 0.40 on 19 edges
+chassis: 1 body(ies), volume 25047.0 mm3
+  (92.0 s)
+  rear_cover: fillet 'rear corners of the deck and fenders' 4.00 on 18 edges
+  rear_cover: chamfer 'groove on the split' 0.40 on 17 edges
   rear_cover: chamfer 'lead-in of the rear lips' 0.40 on 8 edges
   rear_cover: fillet 'neck wall tops' 0.50 on 2 edges
-rear_cover: 1 body(ies), volume 11756.1 mm3
-  (108.2 s)
-  head_rear: fillet 'back of the head' 3.20 edge by edge: 6 ok, 0 FAILED []
-  head_rear: chamfer 'split seam' 0.40 on 8 edges
-head_rear: 1 body(ies), volume 6440.4 mm3
-  (64.1 s)
-  head_front: fillet 'face rim' 1.80 on 8 edges
-  head_front: chamfer 'split seam' FAILED, no edge matched
-head_front: 1 body(ies), volume 4395.6 mm3
-  (116.3 s)
+rear_cover: 1 body(ies), volume 11705.8 mm3
+  (141.5 s)
+  head_rear: fillet 'back of the head' 3.80 on 12 edges
+  head_rear: chamfer 'split seam' 0.40 on 9 edges
+head_rear: 1 body(ies), volume 6364.5 mm3
+  (107.0 s)
+  head_front: fillet 'corners of the forehead' 3.00 on 6 edges
+  head_front: fillet 'face rim' 1.80 on 12 edges
+  head_front: chamfer 'split seam' 0.40 on 11 edges
+head_front: 1 body(ies), volume 4393.8 mm3
+  (123.1 s)
   wheel_front_left: chamfer 'tyre seat edges' 0.60 on 4 edges
   wheel_front_left: hub ring recess 1.4 deep on the outer face
 wheel_front_left: 1 body(ies), volume 4564.6 mm3
-  (34.1 s)
+  (31.3 s)
   wheel_front_right: chamfer 'tyre seat edges' 0.60 on 4 edges
   wheel_front_right: hub ring recess 1.4 deep on the outer face
 wheel_front_right: 1 body(ies), volume 4539.8 mm3
-  (36.7 s)
+  (31.6 s)
   wheel_rear_left: chamfer 'tyre seat edges' 0.60 on 4 edges
   wheel_rear_left: hub ring recess 1.4 deep on the outer face
 wheel_rear_left: 1 body(ies), volume 4539.8 mm3
-  (38.4 s)
+  (34.0 s)
   wheel_rear_right: chamfer 'tyre seat edges' 0.60 on 4 edges
   wheel_rear_right: hub ring recess 1.4 deep on the outer face
 wheel_rear_right: 1 body(ies), volume 4564.6 mm3
-  (39.6 s)
+  (35.2 s)
   track_left: chamfer 'side edge +1' 0.50 on 34 edges
   track_left: chamfer 'side edge -1' 0.50 on 34 edges
   track_left: tread grooves 1.6 wide, 0.8 deep (44 grooves)
 track_left: 1 body(ies), volume 3828.9 mm3
-  (47.0 s)
+  (50.1 s)
   track_right: chamfer 'side edge +1' 0.50 on 34 edges
   track_right: chamfer 'side edge -1' 0.50 on 34 edges
   track_right: tread grooves 1.6 wide, 0.8 deep (44 grooves)
 track_right: 1 body(ies), volume 3828.9 mm3
-  (32.5 s)
+  (51.7 s)
 battery_tray: 1 body(ies), volume 3044.3 mm3
-  (47.7 s)
+  (75.1 s)
 neck_yoke: 1 body(ies), volume 1109.1 mm3
-  (47.7 s)
-neck_deck: 1 body(ies), volume 2275.6 mm3
-  (209.3 s)
+  (58.3 s)
+neck_deck: 1 body(ies), volume 2330.5 mm3
+  (230.9 s)
   servo_hood: chamfer 'top rim' 0.30 on 11 edges
 servo_hood: 1 body(ies), volume 658.0 mm3
-  (16.6 s)
+  (12.4 s)
+  j12_door: chamfer 'outer rim' 0.30 on 4 edges
+j12_door: 1 body(ies), volume 61.9 mm3
+  (18.3 s)
 speaker_lid: 1 body(ies), volume 954.6 mm3
-  (22.1 s)
+  (17.4 s)
 aht_lid: 1 body(ies), volume 316.6 mm3
-  (16.5 s)
+  (11.9 s)
   face_plate: chamfer 'face edge' 0.60 on 8 edges
 face_plate: 1 body(ies), volume 1565.0 mm3
-  (39.6 s)
+  (31.9 s)
   ear_cap_left: chamfer 'rim' 0.25 on 1 edges
 ear_cap_left: 1 body(ies), volume 184.7 mm3
-  (10.5 s)
+  (7.8 s)
   ear_cap_right: chamfer 'rim' 0.25 on 1 edges
 ear_cap_right: 1 body(ies), volume 184.7 mm3
-  (9.3 s)
+  (7.7 s)
   lift_fork: fillet 'arm edges' 1.20 on 8 edges
 lift_fork: 1 body(ies), volume 4135.1 mm3
-  (45.1 s)
+  (73.6 s)
 lift_crank: 1 body(ies), volume 397.1 mm3
-  (26.0 s)
+  (41.7 s)
 board reference at X 7.0..71.0 Y -19.5..19.5 Z 30.0..40.5
+== build 15:45:48
+  j12_door: chamfer 'outer rim' 0.30 on 4 edges
+j12_door: 1 body(ies), volume 63.4 mm3
+  (12.5 s)
+  rear_cover: fillet 'rear corners of the deck and fenders' 4.00 on 18 edges
+  rear_cover: chamfer 'groove on the split' 0.40 on 17 edges
+  rear_cover: chamfer 'lead-in of the rear lips' 0.40 on 8 edges
+  rear_cover: fillet 'neck wall tops' 0.50 on 2 edges
+rear_cover: 1 body(ies), volume 11704.6 mm3
+  (880.3 s)
+== build 16:00:52
+  rear_cover: fillet 'rear corners of the deck and fenders' 4.00 on 18 edges
+  rear_cover: chamfer 'groove on the split' 0.40 on 17 edges
+  rear_cover: chamfer 'lead-in of the rear lips' 0.40 on 8 edges
+  rear_cover: fillet 'neck wall tops' 0.50 on 2 edges
+rear_cover: 1 body(ies), volume 11702.9 mm3
+  (729.2 s)
+== done in 756 s

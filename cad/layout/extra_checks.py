@@ -6,7 +6,10 @@ from build123d import Vector, Location, Compound
 import layout as G
 
 def vol(a, b):
-    c = a.intersect(b)
+    try:
+        c = a.intersect(b)
+    except ValueError:      # OCC returns a null shape for some exactly coinciding faces: measure again 0.002 aside; a second failure still stops the check
+        c = a.moved(Location((0.0011, 0.0013, 0.0009))).intersect(b)
     if c is None: return 0.0
     if isinstance(c, list) or isinstance(c, tuple): return sum(s.volume for k in c for s in k.solids())
     return sum(s.volume for s in c.solids())
@@ -454,10 +457,16 @@ def face_rim(L, base):
     ok = land >= 0.795
     lines.append(f"  {'ok' if ok else 'FAIL':4s} flat land round the face plate after a {rim['fillet']} rim fillet: {land:.2f} mm (need 0.80)")
     if not ok: fails.append(f"face plate {land:.2f} from the rim")
-    part = {p["name"]: p for p in L["parts"]}
-    hull = G.prim(part["head_front"]["add"][0])
-    out = G.as_shape(base["head_front"].cut(hull))
-    big = [(round(s.volume, 2), [round(v, 1) for v in bb(s)]) for s in out.solids() if s.volume > 0.05 and bb(s)[5] > 50 and bb(s)[3] > 75.1] if out is not None else []
-    lines.append(f"  {'ok' if not big else 'FAIL':4s} head_front outside its hull above Z 50: {big or 'nothing'}")
-    if big: fails.append(f"head_front sticks out of the hull {big}")
+    # every surface point above Z 50 against the exact side and front outlines (both convex); works for true arcs and for chords
+    def beyond(p, outline):
+        q = np.array(outline); d = np.roll(q, -1, 0) - q; d /= np.maximum(np.linalg.norm(d, axis=1), 1e-12)[:, None]
+        n = np.stack([d[:, 1], -d[:, 0]], 1) * np.sign(np.sum(q[:, 0] * np.roll(q[:, 1], -1) - np.roll(q[:, 0], -1) * q[:, 1]))
+        return (p @ n.T - np.sum(q * n, 1)).max(1)
+    p = np.concatenate([np.array([(v.X, v.Y, v.Z) for v in s.tessellate(0.02, 0.1)[0]]) for s in base["head_front"].solids()])
+    p = p[(p[:, 2] > 50) & (p[:, 0] > 75.1)]
+    over = np.maximum(beyond(p[:, [0, 2]], G.round_poly(side, 64)), beyond(p[:, 1:], G.round_poly(sec, 64)))
+    k = int(over.argmax())
+    big = over[k] > 0.05
+    lines.append(f"  {'ok' if not big else 'FAIL':4s} head_front beyond its hull above Z 50: {max(over[k], 0):.2f} mm (limit 0.05)" + (f" at {[round(float(v), 1) for v in p[k]]}" if big else ""))
+    if big: fails.append(f"head_front sticks out of the hull by {over[k]:.2f}")
     return lines, fails

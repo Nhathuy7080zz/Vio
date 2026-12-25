@@ -10,7 +10,7 @@ FILE_DESCRIPTION(
 
 FILE_NAME(
 /* name */ 'servo_hood.step',
-/* time_stamp */ '2026-12-25T14:41:47+07:00',
+/* time_stamp */ '2026-12-25T16:21:40+07:00',
 /* author */ (''),
 /* organization */ (''),
 /* preprocessor_version */ 'ST-DEVELOPER v20.2',
@@ -879,7 +879,7 @@ SOLID_ANGLE_UNIT()
 #825=PRODUCT_DEFINITION_SHAPE('',$,#828);
 #826=SHAPE_REPRESENTATION('',(#507),#818);
 #827=PRODUCT_DEFINITION_CONTEXT('part definition',#832,'design');
-#828=PRODUCT_DEFINITION('2026-12-25-14-41-47-577','servo_hood',#829,#827);
+#828=PRODUCT_DEFINITION('2026-12-25-16-21-40-318','servo_hood',#829,#827);
 #829=PRODUCT_DEFINITION_FORMATION('',$,#834);
 #830=PRODUCT_RELATED_PRODUCT_CATEGORY('servo_hood','servo_hood',(#834));
 #831=APPLICATION_PROTOCOL_DEFINITION('international standard',
@@ -887,7 +887,7 @@ SOLID_ANGLE_UNIT()
 #832=APPLICATION_CONTEXT(
 'Core Data for Automotive Mechanical Design Process');
 #833=PRODUCT_CONTEXT('part definition',#832,'mechanical');
-#834=PRODUCT('2026-12-25-14-41-47-577','servo_hood',$,(#833));
+#834=PRODUCT('2026-12-25-16-21-40-318','servo_hood',$,(#833));
 #835=PRESENTATION_STYLE_ASSIGNMENT((#837));
 #836=PRESENTATION_STYLE_ASSIGNMENT((#838));
 #837=SURFACE_STYLE_USAGE(.BOTH.,#839);

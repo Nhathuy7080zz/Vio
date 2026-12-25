@@ -38,8 +38,8 @@
   },
   "chassis": {
    "down": "-Z",
-   "triangles": 95782,
-   "volume_mm3": 25047.1,
+   "triangles": 95774,
+   "volume_mm3": 25047.0,
    "bodies": 1
   },
   "battery_tray": {
@@ -56,8 +56,8 @@
   },
   "neck_deck": {
    "down": "-Z",
-   "triangles": 20444,
-   "volume_mm3": 2275.6,
+   "triangles": 20472,
+   "volume_mm3": 2330.5,
    "bodies": 1
   },
   "servo_hood": {
@@ -68,8 +68,14 @@
   },
   "rear_cover": {
    "down": "+Z",
-   "triangles": 26762,
-   "volume_mm3": 11756.1,
+   "triangles": 102798,
+   "volume_mm3": 11702.9,
+   "bodies": 1
+  },
+  "j12_door": {
+   "down": "-Y",
+   "triangles": 20,
+   "volume_mm3": 63.4,
    "bodies": 1
   },
   "speaker_lid": {
@@ -80,8 +86,8 @@
   },
   "head_rear": {
    "down": "+X",
-   "triangles": 22724,
-   "volume_mm3": 6440.4,
+   "triangles": 122864,
+   "volume_mm3": 6364.5,
    "bodies": 1
   },
   "aht_lid": {
@@ -92,8 +98,8 @@
   },
   "head_front": {
    "down": "+X",
-   "triangles": 58576,
-   "volume_mm3": 4395.6,
+   "triangles": 132748,
+   "volume_mm3": 4393.8,
    "bodies": 1
   },
   "face_plate": {

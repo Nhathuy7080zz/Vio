@@ -10,7 +10,7 @@ FILE_DESCRIPTION(
 
 FILE_NAME(
 /* name */ 'aht_lid.step',
-/* time_stamp */ '2026-12-25T14:41:49+07:00',
+/* time_stamp */ '2026-12-25T16:21:42+07:00',
 /* author */ (''),
 /* organization */ (''),
 /* preprocessor_version */ 'ST-DEVELOPER v20.2',
@@ -279,7 +279,7 @@ SOLID_ANGLE_UNIT()
 #228=PRODUCT_DEFINITION_SHAPE('',$,#231);
 #229=SHAPE_REPRESENTATION('',(#143),#221);
 #230=PRODUCT_DEFINITION_CONTEXT('part definition',#235,'design');
-#231=PRODUCT_DEFINITION('2026-12-25-14-41-49-380','aht_lid',#232,#230);
+#231=PRODUCT_DEFINITION('2026-12-25-16-21-42-876','aht_lid',#232,#230);
 #232=PRODUCT_DEFINITION_FORMATION('',$,#237);
 #233=PRODUCT_RELATED_PRODUCT_CATEGORY('aht_lid','aht_lid',(#237));
 #234=APPLICATION_PROTOCOL_DEFINITION('international standard',
@@ -287,7 +287,7 @@ SOLID_ANGLE_UNIT()
 #235=APPLICATION_CONTEXT(
 'Core Data for Automotive Mechanical Design Process');
 #236=PRODUCT_CONTEXT('part definition',#235,'mechanical');
-#237=PRODUCT('2026-12-25-14-41-49-380','aht_lid',$,(#236));
+#237=PRODUCT('2026-12-25-16-21-42-876','aht_lid',$,(#236));
 #238=PRESENTATION_STYLE_ASSIGNMENT((#240));
 #239=PRESENTATION_STYLE_ASSIGNMENT((#241));
 #240=SURFACE_STYLE_USAGE(.BOTH.,#242);

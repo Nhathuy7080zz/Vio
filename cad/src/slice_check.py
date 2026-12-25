@@ -13,6 +13,7 @@ is used to turn print coordinates back into the robot frame from ../step/<part>.
 import argparse, json, os, re, struct, subprocess, sys, tempfile
 from concurrent.futures import ProcessPoolExecutor
 
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")      # one thread per worker: many workers run out of memory otherwise
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage

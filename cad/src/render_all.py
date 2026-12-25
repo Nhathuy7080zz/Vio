@@ -23,8 +23,8 @@ import layout as G
 COLORS = dict(chassis=(62, 66, 76), rear_cover=(74, 79, 90), head_front=(74, 79, 90), head_rear=(74, 79, 90),
               neck_deck=(62, 66, 76), neck_yoke=(66, 70, 80), face_plate=(10, 11, 14), lift_fork=(214, 217, 222),
               ear_cap_left=(232, 180, 62), ear_cap_right=(232, 180, 62), track_left=(30, 30, 33), track_right=(30, 30, 33),
-              speaker_lid=(90, 94, 104), battery_tray=(90, 94, 104), lift_crank=(90, 94, 104), main_board=(24, 120, 70),
-              lcd=(6, 8, 12), camera=(16, 16, 20), tof=(30, 30, 36), ir_led=(52, 40, 70), ir_rx=(40, 24, 28))
+              servo_hood=(74, 79, 90), j12_door=(62, 66, 76), speaker_lid=(90, 94, 104), battery_tray=(90, 94, 104), lift_crank=(90, 94, 104), main_board=(24, 120, 70),
+              lcd=(6, 8, 12), camera=(16, 16, 20), tof=(30, 30, 36), audio=(38, 66, 58), ir_led=(52, 40, 70), ir_rx=(40, 24, 28))
 EYE = (40, 225, 245)
 
 
@@ -234,7 +234,7 @@ def render(items, az, el, cut=None, width=1600, ss=2, shadow=True):
         from PIL import ImageDraw
         dr = ImageDraw.Draw(sh)
         QX, QY = (flat @ r - x0) * scale, (y1 - flat @ u) * scale
-        for qx, qy in zip(QX[::2], QY[::2]):
+        for qx, qy in zip(QX, QY):
             dr.polygon(list(zip(qx.tolist(), qy.tolist())), fill=255)
         sh = np.asarray(sh.filter(ImageFilter.GaussianBlur(ss * 14)), float)[..., None] / 255
         img = np.where(hit[..., None], img, img - 55 * sh)

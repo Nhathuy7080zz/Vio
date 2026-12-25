@@ -401,7 +401,7 @@ def paint(design, body_or_comp, rgb):
 
 
 COLORS = dict(chassis=(58, 62, 70), rear_cover=(68, 72, 82), head_front=(68, 72, 82), head_rear=(68, 72, 82),
-              servo_hood=(68, 72, 82), neck_deck=(58, 62, 70), neck_yoke=(58, 62, 70), face_plate=(12, 12, 16), lift_fork=(205, 208, 214),
+              servo_hood=(68, 72, 82), j12_door=(58, 62, 70), neck_deck=(58, 62, 70), neck_yoke=(58, 62, 70), face_plate=(12, 12, 16), lift_fork=(205, 208, 214),
               ear_cap_left=(214, 170, 70), ear_cap_right=(214, 170, 70), track_left=(28, 28, 30), track_right=(28, 28, 30))
 
 
@@ -495,4 +495,6 @@ def main(parts=None, refs=True, layout=None):
     if refs:
         build_refs(des, L, log)
         flush()
+    with open(logfile, "a") as f:
+        f.write("== done in %.0f s\n" % (time.time() - t0))
     print("total %.1f s, document %r" % (time.time() - t0, doc.name))

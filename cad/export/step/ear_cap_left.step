@@ -10,7 +10,7 @@ FILE_DESCRIPTION(
 
 FILE_NAME(
 /* name */ 'ear_cap_left.step',
-/* time_stamp */ '2026-12-25T14:41:50+07:00',
+/* time_stamp */ '2026-12-25T16:21:44+07:00',
 /* author */ (''),
 /* organization */ (''),
 /* preprocessor_version */ 'ST-DEVELOPER v20.2',
@@ -168,7 +168,7 @@ SOLID_ANGLE_UNIT()
 #117=PRODUCT_DEFINITION_SHAPE('',$,#120);
 #118=SHAPE_REPRESENTATION('',(#69),#110);
 #119=PRODUCT_DEFINITION_CONTEXT('part definition',#124,'design');
-#120=PRODUCT_DEFINITION('2026-12-25-14-41-50-278','ear_cap_left',#121,#119);
+#120=PRODUCT_DEFINITION('2026-12-25-16-21-44-139','ear_cap_left',#121,#119);
 #121=PRODUCT_DEFINITION_FORMATION('',$,#126);
 #122=PRODUCT_RELATED_PRODUCT_CATEGORY('ear_cap_left','ear_cap_left',(#126));
 #123=APPLICATION_PROTOCOL_DEFINITION('international standard',
@@ -176,7 +176,7 @@ SOLID_ANGLE_UNIT()
 #124=APPLICATION_CONTEXT(
 'Core Data for Automotive Mechanical Design Process');
 #125=PRODUCT_CONTEXT('part definition',#124,'mechanical');
-#126=PRODUCT('2026-12-25-14-41-50-278','ear_cap_left',$,(#125));
+#126=PRODUCT('2026-12-25-16-21-44-139','ear_cap_left',$,(#125));
 #127=PRESENTATION_STYLE_ASSIGNMENT((#129));
 #128=PRESENTATION_STYLE_ASSIGNMENT((#130));
 #129=SURFACE_STYLE_USAGE(.BOTH.,#131);

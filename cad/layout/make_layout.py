@@ -105,7 +105,7 @@ bought("head_servo", [box(HX0, HX0 + 22.5, -17.5, 5.2, HP[1] - 5.9, HP[1] + 5.9)
                       box(HX0 - 4.85, HX0 + 27.35, -13.3, -10.8, HP[1] - 5.9, HP[1] + 5.9),
                       ycyl(HP[0], HP[1], -19.8, -17.5, 5.0), ycyl(HP[0], HP[1], -21.8, -19.8, 2.4)], 9.0, color=(40, 120, 220))
 bought("head_horn", [ycyl(HP[0], HP[1], -21.8, -19.6, 3.6), box(HP[0] - 2.4, HP[0] + 2.4, -21.8, -20.0, HP[1], HP[1] + 13)],
-       0.5, group="head", color=(240, 240, 240), holds=["head_servo"])
+       0.5, group="head", color=(38, 38, 42), holds=["head_servo"], note="blackened with a marker: it shows inside the head from the rear left")
 bought("tof", [box(80.2, 84.6, -11.7, 11.7, 24.7, 34.9, rot=dict(axis="y", deg=-4, about=[82.4, 0, 29.8])),
                box(80.4, 82.0, -17.45, 17.45, 30.0, 34.9)], 2.0, color=(120, 40, 160))
 bought("audio", [box(AUX, AUX + 5, -7.6, 19.0, 21.6, 38.2)], 4.0, color=(160, 40, 120))
@@ -219,7 +219,9 @@ cavity = isect(xz([[2, 9.9], [3.9, 8], [85, 8, 4], [85, 60], [2, 60]], -40, 40),
 # fender bulges over both tracks: room for the camera cable fold on the left, the same shape on the right. The rear end
 # leaves the round body corner as a tangent; the underside is a 45 degree slope that stays above the track
 FY = 32.2                                                       # fender |Y|
-FEND_PLAN_OUT = [[3.3, 20], [3.3, 25.36], [16.9, FY, 20], [42.8, FY, 5], [50.25, 22], [50.25, 20]]
+# the first side of the fender is a true tangent of the r 6 rear corner (centre 6, 20) and repeats that arc, so no edge is left where it starts
+FTAN = math.atan2(FY - 20, 16.9 - 6) - math.asin(6 / math.hypot(FY - 20, 16.9 - 6))
+FEND_PLAN_OUT = [[0, 18], [0, FY - 16.9 * math.tan(FTAN), 6], [16.9, FY, 20], [42.8, FY, 5], [50.25, 22], [50.25, 20]]
 FEND_PLAN_IN = [[6.0, 20], [6.0, 24.7], [17.3, 30.4, 18], [41.85, 30.4, 3.2], [48.05, 22], [48.05, 20]]      # 1.8 inside; merges with the shoulder cut
 def fender(sec, plan, s): return isect(yz(mirror_yz(sec, s), 0, 60), xy(mirror(plan, s)))
 CH_FEND_OUT = [[22.0, 27.85], [32.15, 38.0], [22.0, 38.0]]
@@ -349,6 +351,9 @@ CHIN_PLAN = [[70, -23.8], [84.8, -23.8, 2.5], [84.8, 23.8, 2.5], [70, 23.8]]
 P[-1]["add_after"] += [isect(box(79.5, 84.8, -23.8, 23.8, 35.6, 36.8), xy(CHIN_PLAN)), box(AUX + 5.2, 79.6, -23.0, 19.0, 35.6, 36.8)] + \
                       [isect(box(79.5, 84.8, s * 22.6, s * 23.8, 36.7, 38.6), xy(CHIN_PLAN)) for s in (1, -1)] + \
                       [box(AUX + 5.2, 78.9, -23.0, 19.0, 36.7, 38.4)]      # lip in front of the audio module: closes the gap up to the deck
+# upright beside the right servo face: carries the side wall of the cover on, so the servo does not show from the rear right.
+# Ends before the shaft boss (X 62); the slope stays 0.5 under the horn screws, which end at the same Y and swing back to +45
+P[-1]["add_after"] += [xz([[HOOD_X + 0.2, 40.0], [61.6, 40.0], [61.6, 49.4], [58.4, TOP - 1.4], [HOOD_X + 0.2, TOP - 1.4]], HY0, HY0 + 1.2)]
 P[-1]["sub_after"] = [zcyl(DKX, DKY, 36, 39.0, SCL)]
 
 # servo hood: carries the deck on from the edge of the rear cover to X 71, under the head. Its own part, because the rear cover
@@ -378,7 +383,7 @@ FIN = [[43, 40.1], [84.5, 40.1], [84.5, 47.2, 2.5], [75.6, TOP, 6], [44.4, TOP],
 fins = [xz(FIN, s * 27.0, s * 28.2) for s in (1, -1)] + [box(43.0, 46.0, s * 24.0, s * 28.2, 40.1, 45.0) for s in (1, -1)]
 # sloped end wall between hood and neck walls; on the left it stops above the camera cable
 def end_wall(z): return [[41.97, 48.5], [44.4, TOP], [CF - TOP, TOP], [CF - z, z], [CF - 2.0 - z, z], [44.83, 51.67], [43.4, 48.5]]
-hood = [box(43.2, HOOD_X, HY0, HY1, TOP - 1.2, TOP),
+hood = [xz([[43.86, TOP - 1.2], [44.4, TOP], [HOOD_X, TOP], [HOOD_X, TOP - 1.2]], HY0, HY1),       # rear edge in the slant of the end walls: no step on the round body edge
         xz([[43.2, TOP - 1.1], [HOOD_X, TOP - 1.1], [HOOD_X, 42.6], [43.2, 42.6]], HY0, HY0 + 1.2),
         xz([[43.2, TOP - 1.1], [HOOD_X, TOP - 1.1], [HOOD_X, 44.4], [43.2, 44.4]], 5.7, 6.9),
         xz(end_wall(43.2), -27.1, HY0 + 0.1), xz(end_wall(50.6), 22.0, 27.1), xz(end_wall(46.5), 24.2, 27.1)]
@@ -400,14 +405,19 @@ cov_sub2 += [box(45.3, 63, HY0 + 1.2, 5.7, 37, TOP - 1.2), box(44.0, 45.4, HY0 +
              box(44.5, 63, 6.9, 24.0, 37, 50.6), box(44.0, 44.6, 6.9, 24.0, 37, 48.5), box(44.0, 63, 6.9, HY1 - 0.2, 50, TOP - 1.2),
              box(44.0, 63, 5.6, 7.0, 37, 44.4), box(45.3, 63, -24.0, HY0 + 1.3, 37, 40.6), box(HOOD_X, 63, -26.95, HY0 + 1.3, 37, 47)]
 # the camera cable crosses the left side wall behind the neck wall; 1.3 of skin stays over it
-cov_sub2 += [box(44.5, 58.0, 23.0, 24.4, 44.0, 50.6), box(44.5, 47.9, 24.1, 26.95, 44.0, 50.6),
+cov_sub2 += [box(44.5, 58.0, 23.0, 24.4, 44.0, 50.6), box(44.5, 48.0, 24.1, 26.95, 44.0, 50.6),       # to X 47.9 it would touch the end wall in a line
              yz([[21.9, 43.0], [26.95, 43.0], [26.95, FT - 1.9 - 26.95], [21.9, FT - 1.9 - 21.9]], 38.0, 44.6)]
 cov_sub2 += [path(SPK[1:-1], 1.3)]
 printed("rear_cover", [cov_out] + cov_fend_o + [box(43.6, 60.4, s * 24, s * 28.2, 38, 42.8) for s in (1, -1)] + fins,
         [cov_in] + cov_fend_i, color=(105, 108, 116))
 P[-1]["add_after"] = chamber + hood + [box(2.0, 3.6, s * 12.5, s * 16.0, z0, z1) for s in (1, -1) for z0, z1 in ((36.05, 38.2), (37.9, 40))] \
-    + [isect(ycyl(CSX, 41.5, s * 24.2, s * 30.4, 3.4), cov_fend_o[0 if s > 0 else 1]) for s in (1, -1)]
+    + [isect(ycyl(CSX, 41.5, s * 24.2, s * 30.4, 3.4), xz([[0.8, 37], [0.8, 44.1, 3.2], [13.2, TOP - 0.8, 9.2], [30, TOP - 0.8], [30, 37]], -40, 40),
+             fender([[20.0, 38.0], [FY - 0.8, 38.0], [FY - 0.8, FT - 1.13 - FY + 0.8, 3], [23.66, FT - 1.13 - 23.66], [20.0, FT - 1.13 - 23.66]], inset(FEND_PLAN_OUT, 0.8), s))
+       for s in (1, -1)]                                        # 0.8 inside the skin, so nothing shows when the finishing step rounds the fender
 P[-1]["sub_after"] = cov_sub2
+# plate that closes the J12 window flush with the shoulder; the hub of the right lift arm keeps it in
+JW = J12_WINDOW["box"]
+printed("j12_door", [box(JW[0] + 0.1, JW[1] - 0.1, -28.2, -27.0, JW[4] + 0.1, JW[5] - 0.1)], color=(105, 108, 116))
 printed("speaker_lid", [box(18, 43.95, -19, 10.7, 38.9, 40.15)],
         [zcyl(21, -15.8, 38, 41, SCL), zcyl(41.85, 8.78, 38, 41, 0.9)], color=(140, 140, 150))
 
@@ -472,8 +482,8 @@ printed("head_front", [hsolid(0, HS, HF + 1)], front_sub, group="head", color=(1
 join_tongue = [box(68.5, HS + 0.1, s * 19.0, s * 22.85, TZ0, TZ1) for s in (1, -1)] + \
               [xy(mirror([[HS, 19.0], [HS + 3.5, 19.0], [HS + 8.2, 23.7], [HS, 23.7]], s), TZ0, TZ1) for s in (1, -1)]      # 45 degree root: the face is on the bed
 # chin shroud: a curved wall around the head axis, hides the servo at head 0 and clears everything when tilting
-shroud = [arc_band(HP[0], HP[1], SR0, SR1, -12, 7, -20.6, 20.6)] + \
-         [box(HP[0] + SR0 - 0.3, HP[0] + SR1 - 0.2, s * 20.4, s * 21.6, 45.0, HB + 1.0) for s in (1, -1)]
+shroud = [arc_band(HP[0], HP[1], SR0, SR1, -12, 7, -22.1, 22.1)] + \
+         [box(HP[0] + SR0 - 0.3, HP[0] + SR1 - 0.2, s * 20.9, s * 22.1, 45.0, HB + 1.0) for s in (1, -1)]
 P[-1]["add_after"] = join_tongue + shroud + \
                      [isect(box(HF - 9.4, HF - 3.1, s * 15.9, s * 23.7, LZ + 24.8, LZ + 27.6), hsolid(1.0, HS, HF)) for s in (1, -1)] + \
                      [box(HF - 6.0, HF - 4.6, s * 13.6, s * 16.0, LZ + 24.8, LZ + 27.6) for s in (1, -1)]      # LCD guides and front lips
@@ -564,7 +574,7 @@ step("Lift crank into the left boss (before the neck deck), hook the wire",
      mv("lift_crank", (0, -7, 30), (0, -7, 0)))
 step("Neck deck, then neck yoke, two M2x%d through yoke and board, one screw in the deck" % next(q["length"] for q in S if q["name"] == "board_yoke_left"),
      mv("neck_deck", (0, 0, 40)), mv("neck_yoke", (0, 0, 40)), screws=["board_yoke_right", "board_yoke_left", "deck_L"])
-step("Head servo lowered from above, two screws, horn, then the servo hood astride it (drop of glue)", mv("head_servo", (0, 0, 40)), mv("head_horn", (0, -8, 0)), mv("servo_hood", (0, 0, 40)),
+step("Head servo lowered from above, two screws, horn (blackened with a marker), then the servo hood astride it (drop of glue)", mv("head_servo", (0, 0, 40)), mv("head_horn", (0, -8, 0)), mv("servo_hood", (0, 0, 40)),
      screws=["servo_ear_%d" % int(HX0 - 2.65), "servo_ear_%d" % int(HX0 + 25.15)])
 step("Head halves on the bench: AHT20 and its lid into the rear half; face plate, camera, LCD (glue), IR parts into the front half, in this order",
      mv("aht20", (16, 0, 0), into="head_rear"), mv("aht_lid", (16, 0, 0), into="head_rear"), mv("face_plate", (10, 0, 0), into="head_front"),
@@ -581,7 +591,7 @@ A[-1]["bench_screws"] = dict(speaker_lid=["rear_cover", "speaker", "speaker_lid"
 A[-1]["screws"] = ["speaker_lid"]
 step("Plug J8 and J21 (cover off), test; rear cover straight down behind the head, two side screws",
      mv("plug_J8_lcd", (0, 0, 15)), mv("rear_cover speaker speaker_lid", (0, 0, 45)), screws=["cover_L", "cover_R"])
-step("J12 battery plug through the right side window, before the lift fork (to unplug it later, take the right arm off first: screw arm_right)", mv("plug_J12_battery", (0, -14, 0)))
+step("J12 battery plug through the right side window, then press in the window plate, before the lift fork, whose hub keeps it in (to unplug the battery later, take the right arm off first: screw arm_right)", mv("plug_J12_battery", (0, -14, 0)), mv("j12_door", (0, -14, 0)))
 step("Wheels, lift fork (spread the arms over the two journals), tracks",
      mv("wheel_front_left", (0, 12, 0)), mv("wheel_front_right", (0, -12, 0)), mv("wheel_rear_left", (0, 12, 0)), mv("wheel_rear_right", (0, -12, 0)),
      mv("lift_fork", flexible=True), mv("track_left track_right", flexible=True),

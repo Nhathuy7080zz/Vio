@@ -11,7 +11,7 @@ SRC = os.path.dirname(os.path.abspath(__file__))
 CAD = os.path.dirname(SRC)
 
 # direction (in the robot frame) that lies on the print bed
-DOWN = dict(chassis="-Z", rear_cover="+Z", servo_hood="+Z", head_front="+X", head_rear="+X", aht_lid="-X", face_plate="-X", neck_deck="-Z", neck_yoke="-Z",
+DOWN = dict(chassis="-Z", rear_cover="+Z", servo_hood="+Z", head_front="+X", head_rear="+X", aht_lid="-X", j12_door="-Y", face_plate="-X", neck_deck="-Z", neck_yoke="-Z",
             battery_tray="-Z", speaker_lid="-Z", lift_fork="-Z", lift_crank="-Y",
             wheel_front_left="-Y", wheel_rear_left="-Y", wheel_front_right="+Y", wheel_rear_right="+Y",
             track_left="-Y", track_right="+Y", ear_cap_left="-Y", ear_cap_right="+Y")

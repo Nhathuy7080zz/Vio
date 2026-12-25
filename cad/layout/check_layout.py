@@ -153,7 +153,7 @@ REQUIRED = """main_board battery thermistor motor_front_left motor_rear_right li
  mic_gasket speaker w_servo_head w_servo_lift cliff_front_left cliff_front_right cliff_rear_left cliff_rear_right slide_switch dock_screw_left dock_screw_right
  magnet_left magnet_right lcd lcd_plug camera ir_led ir_rx aht20 plug_J2_tof plug_J3_cliff_left plug_J4_cliff_right plug_J5_head
  plug_J8_lcd plug_J12_battery track_left track_right chassis rear_cover speaker_lid neck_deck neck_yoke battery_tray head_front
- head_rear face_plate aht_lid servo_hood lift_fork lift_crank camera_cable wheel_front_left wheel_front_right wheel_rear_left wheel_rear_right""".split()
+ head_rear face_plate aht_lid servo_hood j12_door lift_fork lift_crank camera_cable wheel_front_left wheel_front_right wheel_rear_left wheel_rear_right""".split()
 SEAT = 0.7      # a bought part must be this close to a printed part or the board that holds it
 END = 1.0       # a wire end must be this close to what it connects
 SEAT_VIA = {"head_horn": "head_servo", "lift_horn": "lift_servo", "lcd_plug": "lcd", "thermistor": "battery",

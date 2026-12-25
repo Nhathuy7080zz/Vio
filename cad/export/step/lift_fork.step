@@ -10,7 +10,7 @@ FILE_DESCRIPTION(
 
 FILE_NAME(
 /* name */ 'lift_fork.step',
-/* time_stamp */ '2026-12-25T14:41:50+07:00',
+/* time_stamp */ '2026-12-25T16:21:44+07:00',
 /* author */ (''),
 /* organization */ (''),
 /* preprocessor_version */ 'ST-DEVELOPER v20.2',
@@ -1062,7 +1062,7 @@ SOLID_ANGLE_UNIT()
 #984=PRODUCT_DEFINITION_SHAPE('',$,#987);
 #985=SHAPE_REPRESENTATION('',(#519),#977);
 #986=PRODUCT_DEFINITION_CONTEXT('part definition',#991,'design');
-#987=PRODUCT_DEFINITION('2026-12-25-14-41-50-607','lift_fork',#988,#986);
+#987=PRODUCT_DEFINITION('2026-12-25-16-21-44-492','lift_fork',#988,#986);
 #988=PRODUCT_DEFINITION_FORMATION('',$,#993);
 #989=PRODUCT_RELATED_PRODUCT_CATEGORY('lift_fork','lift_fork',(#993));
 #990=APPLICATION_PROTOCOL_DEFINITION('international standard',
@@ -1070,7 +1070,7 @@ SOLID_ANGLE_UNIT()
 #991=APPLICATION_CONTEXT(
 'Core Data for Automotive Mechanical Design Process');
 #992=PRODUCT_CONTEXT('part definition',#991,'mechanical');
-#993=PRODUCT('2026-12-25-14-41-50-607','lift_fork',$,(#992));
+#993=PRODUCT('2026-12-25-16-21-44-492','lift_fork',$,(#992));
 #994=PRESENTATION_STYLE_ASSIGNMENT((#996));
 #995=PRESENTATION_STYLE_ASSIGNMENT((#997));
 #996=SURFACE_STYLE_USAGE(.BOTH.,#998);

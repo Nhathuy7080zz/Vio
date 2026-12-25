@@ -287,6 +287,10 @@ def servo_hood(k):
     k.round("top rim", end_rim("z", 1), 0.3, "chamfer", False)
 
 
+def j12_door(k):
+    k.round("outer rim", end_rim("y", -1), 0.3, "chamfer", False)
+
+
 def head_front(k):
     k.round("face rim", end_rim("x", 1), 1.8)
     k.round("split seam", head_seam(k, -1), 0.4, "chamfer")
@@ -382,7 +386,7 @@ def hull_head_front(k):
 
 
 HULL = dict(rear_cover=hull_rear_cover, head_rear=hull_head_rear, head_front=hull_head_front)
-TABLE = dict(chassis=chassis, rear_cover=rear_cover, servo_hood=servo_hood, head_front=head_front, head_rear=head_rear, face_plate=face_plate,
+TABLE = dict(chassis=chassis, rear_cover=rear_cover, servo_hood=servo_hood, j12_door=j12_door, head_front=head_front, head_rear=head_rear, face_plate=face_plate,
              lift_fork=lift_fork)
 PREFIX = dict(wheel_=wheel, track_=track, ear_cap=ear_cap)
 
