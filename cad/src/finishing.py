@@ -280,7 +280,7 @@ def rear_cover(k):
     I = k.L["interfaces"]["hull"]
     k.round("groove on the split", level_rim("z", -1, 38.0, outside_plan([I["body_plan_XY_r"], I["fender_plan_XY_r"]])), 0.4, "chamfer", False)
     k.round("lead-in of the rear lips", end_rim("z", -1), 0.4, "chamfer", False)
-    k.round("neck wall tops", side_ledge(1, 26.5), 0.5, "fillet", False)
+    k.round("neck wall tops", side_ledge(1, 26.5), 0.4, "chamfer", False)     # they lie on the print bed: a chamfer prints, a rounding would hang over
 
 
 def servo_hood(k):

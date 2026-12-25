@@ -68,8 +68,8 @@
   },
   "rear_cover": {
    "down": "+Z",
-   "triangles": 102798,
-   "volume_mm3": 11702.9,
+   "triangles": 102462,
+   "volume_mm3": 11709.7,
    "bodies": 1
   },
   "j12_door": {

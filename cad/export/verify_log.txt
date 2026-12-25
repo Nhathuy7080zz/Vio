@@ -11,7 +11,7 @@
   neck_yoke                 1109      1109       0        0   0.00 |  16692  32.2 x 43.6 x 14.8     29     317
   neck_deck                 2330      2330       0        0   0.00 |  20472  35.8 x 47.8 x 16.9    325     826
   servo_hood                 658       663       0        5   0.00 |   1680  13.7 x 40.7 x  7.9    458       0
-  rear_cover               11704     11762     nan      nan   0.00 | 102798  84.5 x 64.4 x 17.9   1498    1283
+  rear_cover               11711     11770     nan      nan   0.00 | 102462  84.5 x 64.4 x 17.9   1502    1284
   j12_door                    63        65       0        1   0.00 |     20   8.7 x  6.2 x  1.2     45       0
   speaker_lid                955       955       0       -0   0.00 |   2900  25.9 x 29.7 x  1.2    764       0
   head_rear                 6365      6536      44      215   0.00 | 122864  42.1 x 51.0 x 17.0    224     840
@@ -25,8 +25,8 @@
   (over45 = mm2 of downward faces steeper than 45 degrees above the bed; flat bridges count too)
 
 == assembly check with the exported parts
-setup 7 s
-pairs done 428 s
+setup 6 s
+pairs done 401 s
 
 == guards (completeness, datums, wire ends, seating, screws, one solid per printed part)
   wire ends: largest gap 0.30 mm (limit 1.0)
@@ -195,8 +195,8 @@ pairs done 428 s
       exc  (2.0, 0.94, [83, -23, 38])  1.0 where the round front corner of the chin pocket runs out
       exc  (2.0, 0.81, [76, 20, 38])  0.87 rim of the deck screw seat
   servo_hood         under 1.2: 0 unexplained, 0 listed exceptions, 0 mm2 of edge specks
-  rear_cover         under 1.2: 0 unexplained, 0 listed exceptions, 4 mm2 of edge specks
-      outer skin 1.2..2.0: 3925 mm2 at [51, 10, 53] 1.2, [51, -15, 53] 1.2, [51, -3, 53] 1.2, [51, 15, 53] 1.2, [51, -9, 53] 1.2, [27, -28, 45] 1.8, [39, 28, 46] 1.34, [51, 3, 53] 1.2
+  rear_cover         under 1.2: 0 unexplained, 0 listed exceptions, 0 mm2 of edge specks
+      outer skin 1.2..2.0: 3902 mm2 at [51, 10, 53] 1.2, [51, -15, 53] 1.2, [51, -3, 53] 1.2, [51, -9, 53] 1.2, [51, 15, 53] 1.2, [39, 28, 46] 1.34, [27, 28, 46] 1.8, [27, -28, 45] 1.8
   j12_door           under 1.2: 0 unexplained, 0 listed exceptions, 0 mm2 of edge specks
   speaker_lid        under 1.2: 0 unexplained, 0 listed exceptions, 1 mm2 of edge specks
   head_rear          under 1.2: 0 unexplained, 0 listed exceptions, 1 mm2 of edge specks
@@ -406,9 +406,9 @@ pairs measured: 10090, keep-out tests: 2515
   head +45 lift-low :   235 g  CoM ( 48.7, -0.1, 29.2)  margin  23.7 mm  tip angle 39.1 deg
 
 PASS
-(588 s)
+(552 s)
 
 == files to publish: 49 files, 431 blocks searched, largest vio_shell.f3d 8.7 MB: no user name, no local path
 
 EXPORTS PASS
-(602 s)
+(564 s)

@@ -10,7 +10,7 @@ FILE_DESCRIPTION(
 
 FILE_NAME(
 /* name */ 'lift_crank.step',
-/* time_stamp */ '2026-12-25T16:21:45+07:00',
+/* time_stamp */ '2026-12-25T17:14:56+07:00',
 /* author */ (''),
 /* organization */ (''),
 /* preprocessor_version */ 'ST-DEVELOPER v20.2',
@@ -477,7 +477,7 @@ SOLID_ANGLE_UNIT()
 #425=PRODUCT_DEFINITION_SHAPE('',$,#428);
 #426=SHAPE_REPRESENTATION('',(#248),#418);
 #427=PRODUCT_DEFINITION_CONTEXT('part definition',#432,'design');
-#428=PRODUCT_DEFINITION('2026-12-25-16-21-44-976','lift_crank',#429,#427);
+#428=PRODUCT_DEFINITION('2026-12-25-17-14-56-859','lift_crank',#429,#427);
 #429=PRODUCT_DEFINITION_FORMATION('',$,#434);
 #430=PRODUCT_RELATED_PRODUCT_CATEGORY('lift_crank','lift_crank',(#434));
 #431=APPLICATION_PROTOCOL_DEFINITION('international standard',
@@ -485,7 +485,7 @@ SOLID_ANGLE_UNIT()
 #432=APPLICATION_CONTEXT(
 'Core Data for Automotive Mechanical Design Process');
 #433=PRODUCT_CONTEXT('part definition',#432,'mechanical');
-#434=PRODUCT('2026-12-25-16-21-44-976','lift_crank',$,(#433));
+#434=PRODUCT('2026-12-25-17-14-56-859','lift_crank',$,(#433));
 #435=PRESENTATION_STYLE_ASSIGNMENT((#437));
 #436=PRESENTATION_STYLE_ASSIGNMENT((#438));
 #437=SURFACE_STYLE_USAGE(.BOTH.,#439);

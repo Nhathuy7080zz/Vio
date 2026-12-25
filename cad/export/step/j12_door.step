@@ -10,7 +10,7 @@ FILE_DESCRIPTION(
 
 FILE_NAME(
 /* name */ 'j12_door.step',
-/* time_stamp */ '2026-12-25T16:21:41+07:00',
+/* time_stamp */ '2026-12-25T17:14:54+07:00',
 /* author */ (''),
 /* organization */ (''),
 /* preprocessor_version */ 'ST-DEVELOPER v20.2',
@@ -336,7 +336,7 @@ SOLID_ANGLE_UNIT()
 #285=PRODUCT_DEFINITION_SHAPE('',$,#288);
 #286=SHAPE_REPRESENTATION('',(#180),#278);
 #287=PRODUCT_DEFINITION_CONTEXT('part definition',#292,'design');
-#288=PRODUCT_DEFINITION('2026-12-25-16-21-41-712','j12_door',#289,#287);
+#288=PRODUCT_DEFINITION('2026-12-25-17-14-54-216','j12_door',#289,#287);
 #289=PRODUCT_DEFINITION_FORMATION('',$,#294);
 #290=PRODUCT_RELATED_PRODUCT_CATEGORY('j12_door','j12_door',(#294));
 #291=APPLICATION_PROTOCOL_DEFINITION('international standard',
@@ -344,7 +344,7 @@ SOLID_ANGLE_UNIT()
 #292=APPLICATION_CONTEXT(
 'Core Data for Automotive Mechanical Design Process');
 #293=PRODUCT_CONTEXT('part definition',#292,'mechanical');
-#294=PRODUCT('2026-12-25-16-21-41-712','j12_door',$,(#293));
+#294=PRODUCT('2026-12-25-17-14-54-216','j12_door',$,(#293));
 #295=PRESENTATION_STYLE_ASSIGNMENT((#297));
 #296=PRESENTATION_STYLE_ASSIGNMENT((#298));
 #297=SURFACE_STYLE_USAGE(.BOTH.,#299);

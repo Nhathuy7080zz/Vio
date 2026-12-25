@@ -15,7 +15,7 @@ Nothing here was tested on real parts. The bought parts are modelled from shop d
 | Servo cover | Deck of the rear cover to X 57.3, then **`servo_hood`** X 57.5..71.2. The head has a tunnel with a sloped roof just above them |
 | Camera cable | Leaves J21 lens side up, **one** flat fold turns it forward and inward, climbs over the lift crank, enters the camera from below, lens side forward, picture upright. 71.7 / 70.6 / 68.3 of 75 (slack 3.3 / 4.4 / 6.7) including 3.5 in J21 |
 | Board | Faces Z 33.0 and 34.6. Right front post and audio module ride on the battery tray, so the front motor can be lowered in |
-| J12 | Window in the right wall, X 46..54.9, Z 34.2..40.6. **With the right lift arm on, the plug moves only 4.4 mm: take the right arm off first** (1 screw, `arm_right`, then spring it off the stub) |
+| J12 | Window in the right wall, X 46..54.9, Z 34.2..40.6, closed by the plate **`j12_door`** (0.1 gap). The hub of the right arm keeps the plate in. **With the right lift arm on, the plug moves only 4.4 mm: take the right arm off first** (1 screw, `arm_right`, then spring it off the stub) |
 | Speaker | Chamber X 18..44, Y -17.8..9.5, about 5.6 cm3 net (estimate), lid with 1 screw, 5 slots |
 | Tracks | Centre rib 2.4 x 1.2 in a 3.2 wheel groove; D flat in driven bores; tread lugs 0.8 high, pitch 6, inside radius 14.5 (`TREAD`, described, not modelled) |
 | Drive, lift | Axles X 25 and 73, lift pivot (56, 43), radius 66, -26 / -2.5 / +20 deg, MG90S with 1.0 wire pushrod |
@@ -34,6 +34,19 @@ Nothing here was tested on real parts. The bought parts are modelled from shop d
 | Nubs on the head corners, plate over the rim, fender notch | Guides cut to the hull, plate smaller, IR parts moved in and down, fender run-out |
 | Print findings | Collars level with the floor, cover flat on its deck, no ribs under the tray, 45 deg undersides on chassis bosses, M2 holes 2.4, crank hole 1.3, M1.6 holes 2.0 |
 
+Small closure changes made during the Fusion build (all numbers in `make_layout.py`, check run again):
+
+| Seen | Change |
+|---|---|
+| Battery plug and wires through the J12 window | New flat plate `j12_door`, pressed in before the lift fork |
+| Servo side from the rear right | Upright on the neck deck beside the servo, X 57.5..61.6, 0.5 under the path of the horn screws |
+| Neck wires at both ends of the chin shroud | Shroud 1.5 wider on each side, \|Y\| 22.1 |
+| White servo horn from the rear left | Horn is blackened with a marker (assembly step 9) |
+| Zero-width face where the fender starts | Fender plan now repeats the r6 corner arc, a true tangent |
+| Cover wall touched itself along a line at (47.9, 25, 50.6), so the STL was not manifold | Cut 0.1 longer |
+| Step where the deck plate under the head starts on the rounded body edge | Plate starts in the slant of the end walls; the space under it starts 0.5 later, so the roof keeps 1.2 there |
+| Cover boss would break through the rounded fender | Boss ends 0.8 inside the skin |
+
 ## Assembly (the order the sweeps check)
 1. Chassis. Glue magnets from inside; dock screws with washers and ring lugs from below.
 2. Motors: lower each one pulled 10 mm to the middle, slide out to its wall, 2 screws from outside.
@@ -43,13 +56,13 @@ Nothing here was tested on real parts. The bought parts are modelled from shop d
 6. Solder wires and servo leads to the board. Plug J2, J3, J4, J5. Lower the board nose up 5 deg and 1.5 forward, slide the tongues in, lay the nose down.
 7. Lift crank into the left boss (**before** the deck), hook the pushrod.
 8. Neck deck, then neck yoke; 2 screws through yoke and board, 1 screw on the deck's left (a yoke tab holds the right).
-9. Head servo from above, 2 screws, the horn, then `servo_hood` astride the servo.
+9. Head servo from above, 2 screws, the horn (blackened with a marker), then `servo_hood` astride the servo.
 10. Bench, rear half: AHT20, glue its lid. Front half: face plate, **camera, then LCD (glue), then IR parts**.
 11. Rear half down onto the yoke: 2 horn screws, pivot screw.
 12. Front half from the front, 2 side screws, glue the ear caps.
 13. Bench: speaker and lid into the rear cover, 1 screw.
 14. Plug J8 and J21, test. Rear cover straight down behind the head, 2 side screws.
-15. J12 through the side window. Wheels, lift fork (spread the arms over the journals), tracks.
+15. J12 through the side window, press in `j12_door` (sand it if it is tight, a dot of glue if it is loose). Wheels, lift fork (spread the arms over the journals), tracks.
 
 ## Screws to buy (not in the BOM)
 | Screw | Qty | Where |
@@ -76,7 +89,7 @@ Trial slices of the layout solids (OrcaSlicer, PETG, 0.2 layers, before the Fusi
 | head_rear | split face | 270 | 3.0, in the AHT20 pocket, reached from the open front |
 | neck_deck, neck_yoke | underside | 325, 29 | 1.5, 1.2, open from below; brim for the yoke |
 
-aht_lid lies flat. All supports can be reached from an open side.
+The exported STL files (after the finishing) slice the same way: 22 parts, none failed, 118 g in all, 20 g of it support. lift_fork touches the bed with only 16 mm2 (hubs hang lower than the arms): print it with a brim. aht_lid and j12_door lie flat. All supports can be reached from an open side.
 
 ## What the check proves
 Head in 25 positions (3 deg or less) and lift in 12 (5 deg or less), every pair that comes near, wires and cable included: no overlap above 0.5 mm3, moving parts keep 0.50, wires and the fixed cable keep 0.50 from what moves past them. The flat cable must stay 0.2 from every part it is not plugged into; contact is a fault. The two lift bearings are running fits. Thread engagement, insertion sweeps in 1 mm steps with driver access, wall thickness by ray casting, wire ends on the handoff holes, cable length, fold and lens side, keep-outs (antenna, USB, ToF, camera, IR, cliff, BOOT, RESET), face plate land, highest point of the head. Closure: visible area of every part that is not printed, from above, behind and in both iso views. Mass about 237 g (estimate), tip margin 21.6 or more.
@@ -91,8 +104,8 @@ Head in 25 positions (3 deg or less) and lift in 12 (5 deg or less), every pair 
 ## Open and weak
 1. **The camera cable is still a model**, with only 3.3 to spare at -22. Check before printing with a paper strip 12.5 x 75: contact side, 3.5 insertion, where the flex leaves the camera block, and about 17 deg of sideways run-out that it must take as a twist over 60 mm.
 2. The LCD board passes the servo ear with 0.57. A servo ear wider than 11.8 or an LCD board longer than 28.4 uses that up: measure both first.
-3. What still shows at head 0: beside the hood on the left a strip of the camera cable (about 10 mm2 from above, 21 from the rear left); from the rear left the white servo horn inside the tunnel (about 20 mm2, blacken it); a 0.2 seam and a slit with a little of the servo and the lower LCD edge; the board through the BOOT and RESET holes; from the front left, yoke and neck wires in the gap between head corner and neck wall (cable 9 mm2, wires 2). Head up, the servo shows from the front.
-4. J12 window is an open hole under the right arm (no door). J5 is reached only with tweezers through the neck deck.
+3. What still shows at head 0: beside the hood on the left a strip of the camera cable (about 10 mm2 from above, 21 from the rear left); from the rear left the blackened servo horn inside the tunnel (about 20 mm2); a 0.2 seam and a slit with a little of the servo and the lower LCD edge; the board through the BOOT and RESET holes; from the front left, yoke and neck wires in the gap between head corner and neck wall (cable 9 mm2, wires 2). Head up, the servo shows from the front.
+4. `j12_door` is held by a light press fit and by the arm hub in front of one corner, nothing else. J5 is reached only with tweezers through the neck deck.
 5. Behind and below, the head has a wide recess for the hood; its lower rear corner is r11.5.
 6. The audio module leaves 1.5 to the board edge for its wires.
 7. Tight static gaps of 0.05..0.15 around wires, tray, deck and magnets.

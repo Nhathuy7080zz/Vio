@@ -1,10 +1,10 @@
-setup 12 s
-pairs done 217 s
+setup 13 s
+pairs done 366 s
 
 == guards (completeness, datums, wire ends, seating, screws, one solid per printed part)
   wire ends: largest gap 0.30 mm (limit 1.0)
   seating: loosest cliff_rear_left 0.20 mm (limit 0.7)
-  ok: 56 required parts, 25 screws
+  ok: 57 required parts, 25 screws
 
 == thread engagement
   ok   motor_fl_a         M1.6x3   into motor_front_left  1.80 mm (need 1.5, metal thread, N20 face plate)
@@ -90,7 +90,7 @@ pairs done 217 s
     ok    driver board_yoke_right
     ok    driver board_yoke_left
     ok    driver deck_L
-  step 9: Head servo lowered from above, two screws, horn, then the servo hood astride it (drop of glue)
+  step 9: Head servo lowered from above, two screws, horn (blackened with a marker), then the servo hood astride it (drop of glue)
     clear head_servo
     clear head_horn
     clear servo_hood
@@ -124,8 +124,9 @@ pairs done 217 s
     clear rear_cover speaker speaker_lid
     ok    driver cover_L
     ok    driver cover_R
-  step 16: J12 battery plug through the right side window, before the lift fork (to unplug it later, take the right arm off first: screw arm_right)
+  step 16: J12 battery plug through the right side window, then press in the window plate, before the lift fork, whose hub keeps it in (to unplug the battery later, take the right arm off first: screw arm_right)
     clear plug_J12_battery
+    clear j12_door
   step 17: Wheels, lift fork (spread the arms over the two journals), tracks
     clear wheel_front_left
     clear wheel_front_right
@@ -143,47 +144,45 @@ pairs done 217 s
   wheel_front_right  under 1.2: 0 unexplained, 0 listed exceptions, 0 mm2 of edge specks
   wheel_rear_left    under 1.2: 0 unexplained, 0 listed exceptions, 0 mm2 of edge specks
   wheel_rear_right   under 1.2: 0 unexplained, 0 listed exceptions, 0 mm2 of edge specks
-  chassis            under 1.2: 0 unexplained, 18 listed exceptions, 0 mm2 of edge specks
+  chassis            under 1.2: 0 unexplained, 17 listed exceptions, 0 mm2 of edge specks
       exc  (28.5, 0.7, [0, 15, 14])  0.7 skin in front of the two magnets, on purpose
       exc  (26.2, 0.7, [1, -14, 14])  0.7 skin in front of the two magnets, on purpose
       exc  (23.8, 1.17, [56, -25, 31])  0.95 behind the J2 plug and its wires: battery-face plugs between board and track
       exc  (23.8, 0.7, [1, 15, 14])  0.7 skin in front of the two magnets, on purpose
       exc  (21.4, 0.7, [0, -15, 14])  0.7 skin in front of the two magnets, on purpose
-      exc  (9.5, 0.95, [51, -23, 30])  0.95 behind the J2 plug and its wires: battery-face plugs between board and track
+      exc  (11.9, 0.95, [51, -23, 30])  0.95 behind the J2 plug and its wires: battery-face plugs between board and track
       exc  (7.1, 0.95, [53, -23, 30])  0.95 behind the J2 plug and its wires: battery-face plugs between board and track
       exc  (4.8, 0.95, [55, -24, 31])  0.95 behind the J2 plug and its wires: battery-face plugs between board and track
       exc  (4.8, 0.7, [0, -15, 12])  0.7 skin in front of the two magnets, on purpose
+      exc  (4.8, 0.6, [22, -23, 15])  0.5 web between axle hole and M1.6 counterbore: N20 hole pattern
       exc  (2.4, 1.17, [52, -25, 32])  0.95 behind the J2 plug and its wires: battery-face plugs between board and track
-      exc  (2.4, 0.95, [56, -24, 30])  0.95 behind the J2 plug and its wires: battery-face plugs between board and track
-      exc  (2.4, 0.95, [54, -24, 30])  0.95 behind the J2 plug and its wires: battery-face plugs between board and track
+      exc  (2.4, 1.0, [13, 18, 36])  1.0 sliver at the board tongue ledge
       exc  (2.4, 0.95, [54, -24, 30])  0.95 behind the J2 plug and its wires: battery-face plugs between board and track
       exc  (2.4, 0.7, [1, 16, 12])  0.7 skin in front of the two magnets, on purpose
       exc  (2.4, 0.7, [1, -15, 11])  0.7 skin in front of the two magnets, on purpose
       exc  (2.4, 0.7, [0, 14, 12])  0.7 skin in front of the two magnets, on purpose
-      exc  (2.4, 0.62, [23, -23, 15])  0.5 web between axle hole and M1.6 counterbore: N20 hole pattern
-      exc  (2.4, 0.51, [71, 23, 15])  0.5 web between axle hole and M1.6 counterbore: N20 hole pattern
-      outer skin 1.2..2.0: 2814 mm2 at [33, 27, 34] 1.24, [39, 26, 33] 1.24, [27, 27, 34] 1.24, [26, -27, 33] 1.24, [21, -27, 33] 1.24, [9, 26, 33] 1.24, [2, -3, 9] 1.34, [21, 28, 34] 1.24
+      exc  (2.4, 0.52, [71, 23, 15])  0.5 web between axle hole and M1.6 counterbore: N20 hole pattern
+      outer skin 1.2..2.0: 2780 mm2 at [33, 27, 34] 1.24, [39, 26, 33] 1.24, [27, 27, 34] 1.24, [26, -27, 33] 1.24, [21, -26, 33] 1.24, [9, 26, 33] 1.24, [21, 28, 34] 1.24, [52, 23, 21] 1.2
   battery_tray       under 1.2: 0 unexplained, 0 listed exceptions, 0 mm2 of edge specks
   neck_yoke          under 1.2: 0 unexplained, 0 listed exceptions, 0 mm2 of edge specks
-  neck_deck          under 1.2: 0 unexplained, 5 listed exceptions, 2 mm2 of edge specks
-      exc  (7.4, 0.85, [78, -9, 39])  0.3 feather edge where the static neck collar leaves the deck edge
-      exc  (6.9, 0.3, [80, 22, 39])  0.3 feather edge where the static neck collar leaves the deck edge
-      exc  (3.9, 0.8, [77, 20, 38])  0.87 rim of the deck screw seat
-      exc  (1.5, 1.1, [78, -13, 39])  0.3 feather edge where the static neck collar leaves the deck edge
-      exc  (1.5, 1.08, [83, -23, 38])  1.0 where the round front corner of the chin pocket runs out
+  neck_deck          under 1.2: 0 unexplained, 3 listed exceptions, 2 mm2 of edge specks
+      exc  (7.4, 0.3, [80, 22, 39])  0.3 feather edge where the static neck collar leaves the deck edge
+      exc  (6.4, 0.85, [79, -9, 39])  0.3 feather edge where the static neck collar leaves the deck edge
+      exc  (2.0, 0.8, [77, 20, 38])  0.87 rim of the deck screw seat
   servo_hood         under 1.2: 0 unexplained, 0 listed exceptions, 0 mm2 of edge specks
   rear_cover         under 1.2: 0 unexplained, 0 listed exceptions, 0 mm2 of edge specks
-      outer skin 1.2..2.0: 4029 mm2 at [33, 28, 46] 1.8, [51, -3, 53] 1.2, [51, -9, 53] 1.2, [51, 15, 53] 1.2, [21, 28, 46] 1.8, [39, 28, 46] 1.34, [33, -28, 46] 1.8, [39, -28, 45] 1.8
+      outer skin 1.2..2.0: 3989 mm2 at [51, -9, 53] 1.2, [51, -3, 53] 1.2, [51, 14, 53] 1.2, [21, 28, 46] 1.8, [27, 28, 46] 1.8, [33, 28, 46] 1.8, [51, -15, 53] 1.2, [39, 28, 46] 1.34
+  j12_door           under 1.2: 0 unexplained, 0 listed exceptions, 0 mm2 of edge specks
   speaker_lid        under 1.2: 0 unexplained, 0 listed exceptions, 0 mm2 of edge specks
   head_rear          under 1.2: 0 unexplained, 0 listed exceptions, 1 mm2 of edge specks
       outer skin 1.2..2.0: 1434 mm2 at [63, 15, 63] 1.2, [63, -15, 63] 1.2, [63, 20, 63] 1.2, [68, 3, 57] 1.2, [68, -3, 58] 1.2, [68, -9, 58] 1.2, [68, 9, 57] 1.2, [68, -15, 57] 1.2
   aht_lid            under 1.2: 0 unexplained, 0 listed exceptions, 0 mm2 of edge specks
   head_front         under 1.2: 0 unexplained, 4 listed exceptions, 0 mm2 of edge specks
-      exc  (17.2, 0.47, [83, 15, 57])  0.25..0.7 webs between the face openings, backed by the face plate
-      exc  (15.2, 0.7, [83, 15, 51])  0.25..0.7 webs between the face openings, backed by the face plate
-      exc  (15.2, 0.7, [83, 9, 51])  0.25..0.7 webs between the face openings, backed by the face plate
-      exc  (13.7, 0.54, [83, 9, 57])  0.25..0.7 webs between the face openings, backed by the face plate
-      outer skin 1.2..2.0: 1688 mm2 at [82, -15, 57] 1.2, [82, 20, 57] 1.2, [82, -21, 57] 1.2, [82, 3, 52] 1.2, [82, -15, 52] 1.2, [82, 20, 75] 1.2, [82, -3, 56] 1.2, [82, -3, 52] 1.2
+      exc  (19.6, 0.52, [83, 15, 57])  0.25..0.7 webs between the face openings, backed by the face plate
+      exc  (19.1, 0.7, [83, 9, 51])  0.25..0.7 webs between the face openings, backed by the face plate
+      exc  (16.7, 0.7, [83, 15, 51])  0.25..0.7 webs between the face openings, backed by the face plate
+      exc  (14.7, 0.6, [83, 9, 57])  0.25..0.7 webs between the face openings, backed by the face plate
+      outer skin 1.2..2.0: 1716 mm2 at [82, -20, 57] 1.2, [82, -9, 52] 1.2, [82, 21, 57] 1.2, [82, -15, 57] 1.2, [82, -3, 56] 1.2, [82, -3, 52] 1.2, [82, 3, 52] 1.2, [83, -3, 45] 1.2
   face_plate         under 1.2: 0 unexplained, 10 listed exceptions, 0 mm2 of edge specks
       exc  (11.3, 0.65, [84, -22, 69])  0.8 rim outside the IR receiver window
       exc  (8.8, 0.65, [84, -22, 70])  0.8 rim outside the IR receiver window
@@ -243,22 +242,24 @@ pairs done 217 s
 
 == head: face plate and hull
   ok   flat land round the face plate after a 1.8 rim fillet: 1.00 mm (need 0.80)
-  ok   head_front outside its hull above Z 50: nothing
-pairs measured: 9927, keep-out tests: 2500
+  ok   head_front beyond its hull above Z 50: 0.00 mm (limit 0.05)
+pairs measured: 10091, keep-out tests: 2515
 
 == interference (> 0.5 mm3), head in 25 positions every 3.0 deg or less, lift in 12 every 5.0 or less
   none
 
 == clearances of moving parts (rigid parts; need >= 0.50 where the two move against each other)
-  ok   neck_yoke              head_rear              head-5               0.50
-  ok   chassis                pushrod                lift+11              0.50
-  ok   rear_cover             ear_cap_left           head-7               0.50
-  ok   chassis                head_rear              head+42              0.50
-  ok   rear_cover             ear_cap_right          head-7               0.50
+  ok   neck_yoke              head_rear              head+33              0.50
+  ok   rear_cover             ear_cap_left           head-2               0.50
+  ok   rear_cover             ear_cap_right          head+19              0.50
+  ok   neck_deck              head_front             head-19              0.50
+  ok   chassis                pushrod                lift+20              0.50
+  ok   neck_deck              head_rear              head+30              0.50
+  ok   chassis                head_rear              head+39              0.50
+  ok   neck_deck              lift_crank             lift-8               0.50
+  ok   rear_cover             head_rear              head+33              0.50
   ok   track_left             chassis                static               0.50
   ok   track_right            chassis                static               0.50
-  ok   rear_cover             head_rear              head+25              0.50
-  ok   neck_deck              lift_crank             lift-12              0.50
   ok   wheel_front_left       chassis                static               0.50
   ok   wheel_front_left       screw_motor_fl_a       static               0.50
   ok   wheel_front_left       screw_motor_fl_b       static               0.50
@@ -267,70 +268,68 @@ pairs measured: 9927, keep-out tests: 2500
   ok   wheel_rear_right       chassis                static               0.50
   ok   wheel_rear_right       screw_motor_rr_a       static               0.50
   ok   wheel_rear_right       screw_motor_rr_b       static               0.50
-  ok   neck_deck              head_front             head-13              0.50
   ok   servo_hood             head_rear              head+45              0.52
   ok   head_servo             lcd                    head-7               0.57
   ok   chassis                head_front             head-22              0.58
-  ok   head_servo             head_rear              head+25              0.60
-  ok   servo_hood             screw_horn_a           head+22              0.60
+  ok   head_servo             head_rear              head+30              0.60
+  ok   j12_door               lift_fork              lift-26              0.60
+  ok   servo_hood             screw_horn_a           head+7               0.60
+  ok   rear_cover             lift_fork              lift-2               0.60
   ok   servo_hood             screw_horn_b           head+45              0.60
-  ok   rear_cover             lift_fork              lift-12              0.60
   ok   head_rear              lift_crank             head+45,lift-8       0.65
+  ok   neck_deck              screw_horn_a           head+45              0.81
   ok   head_horn              rear_cover             head+42              0.90
-  ok   rear_cover             screw_arm_right        lift-12              0.90
+  ok   head_horn              neck_deck              head+42              0.90
+  ok   rear_cover             screw_arm_right        lift+11              0.90
+  ok   neck_deck              screw_horn_b           head+45              0.92
   ok   head_servo             screw_horn_a           head+39              1.02
   ok   track_left             lift_fork              lift-26              1.09
   ok   track_right            lift_fork              lift-26              1.09
   ok   rear_cover             screw_horn_b           head+45              1.10
-  ok   pushrod                main_board             lift-12              1.20
-  ok   rear_cover             lift_crank             lift-12              1.22
+  ok   pushrod                main_board             lift-2               1.20
+  ok   rear_cover             lift_crank             lift+11              1.22
   ok   chassis                ear_cap_right          head+45              1.26
   ok   chassis                ear_cap_left           head+45              1.26
+  ok   head_front             screw_deck_L           head-22              1.27
   ok   head_horn              neck_yoke              head+39              1.30
-  ok   head_front             screw_deck_L           head-22              1.34
   ok   battery_tray           lift_horn              lift-26              1.38
-  ok   rear_cover             head_front             head-7               1.50
-  ok   rear_cover             screw_head_pivot_left  head+22              1.50
-  ok   chassis                lift_horn              lift+20              1.50
-  ok   head_horn              servo_hood             head+39              1.50
-  ok   camera                 neck_deck              head-22              1.57
-  ok   neck_deck              head_rear              head+1               1.70
+  ok   head_horn              servo_hood             head-10              1.50
   fit  chassis                lift_fork              running fit          0.20
   fit  chassis                lift_crank             running fit          0.15
 
 == wires and flat cable against parts that move relative to them (need >= 0.50)
-  ok   camera_cable           lift_crank             head+28,lift-26      0.50
+  ok   camera_cable           lift_crank             head-7,lift-26       0.50
   ok   camera_cable(fixed)    head_rear              head+45              0.66
   ok   w_motor_left           pushrod                lift-26              0.66
-  ok   w_speaker              pushrod                lift-21              0.70
+  ok   w_speaker              pushrod                lift-12              0.70
   ok   w_lcd_head             neck_yoke              head-22              0.84
   ok   w_lcd_head             servo_hood             head+45              1.00
   ok   w_cliff_front_left     pushrod                lift-26              1.09
-  ok   w_speaker              lift_crank             lift-21              1.29
+  ok   w_speaker              lift_crank             lift+6               1.29
   ok   w_aht_head             neck_yoke              head-22              1.34
-  ok   w_ir_led_head          neck_yoke              head-22              1.44
   ok   w_ir_rx_head           neck_yoke              head-22              1.44
+  ok   w_ir_led_head          neck_yoke              head-22              1.44
   ok   w_aht_head             servo_hood             head+45              1.50
-  ok   w_ir_led_head          servo_hood             head+45              1.60
   ok   w_ir_rx_head           servo_hood             head+45              1.60
+  ok   w_ir_led_head          servo_hood             head+45              1.60
   ok   w_lcd_head             neck_deck              head-22              1.76
   ok   w_tof                  track_right            static               1.90
   ok   w_aht_head             neck_deck              head-22              2.26
   ok   w_ir_rx_head           neck_deck              head-22              2.36
   ok   w_ir_led_head          neck_deck              head-22              2.36
-  ok   camera_cable           pushrod                head-19,lift-26      2.68
+  ok   camera_cable           pushrod                head+25,lift-26      2.68
 
 == flat cable against everything it is not plugged into, any pose (need >= 0.20, contact counts as a fault)
-  ok   camera_cable           rear_cover             head-13              0.40
-  ok   camera_cable           chassis                head-2               0.40
+  ok   camera_cable           chassis                head+13              0.40
+  ok   camera_cable           rear_cover             head+7               0.42
   ok   camera_cable           neck_yoke              head-22              0.50
-  ok   camera_cable           lift_crank             head+28,lift-26      0.50
+  ok   camera_cable           lift_crank             head-7,lift-26       0.50
   ok   camera_cable           servo_hood             head+45              0.55
   ok   camera_cable           neck_deck              head-22              0.57
   ok   camera_cable           head_rear              head+45              0.66
   ok   camera_cable           w_lcd_head             head+36              0.84
   ok   camera_cable           head_servo             head+30              1.20
-  ok   camera_cable           w_lcd_neck             head+10              1.28
+  ok   camera_cable           w_lcd_neck             head+33              1.28
   ok   camera_cable           w_aht_head             head+36              1.34
   ok   camera_cable           w_ir_rx_head           head+36              1.44
   ok   camera_cable           w_ir_led_head          head+36              1.44
@@ -357,9 +356,9 @@ pairs measured: 9927, keep-out tests: 2500
        cliff_front_right      chassis                  0.20
        cliff_rear_left        chassis                  0.20
        cliff_rear_right       chassis                  0.20
-       w_switch               chassis                  0.20
        lift_servo             battery_tray             0.20
        audio                  chassis                  0.20
+       w_switch               chassis                  0.20
        head_servo             servo_hood               0.20
        w_servo_lift           rear_cover               0.20
 
@@ -381,9 +380,9 @@ pairs measured: 9927, keep-out tests: 2500
 
 == mass and balance (track contact X 25..73)
   head -22 lift-mid :   237 g  CoM ( 51.4, -0.1, 28.9)  margin  21.6 mm  tip angle 36.8 deg
-  head -22 lift-high:   237 g  CoM ( 51.4, -0.1, 29.2)  margin  21.6 mm  tip angle 36.6 deg
+  head -22 lift-high:   237 g  CoM ( 51.4, -0.1, 29.2)  margin  21.6 mm  tip angle 36.5 deg
   head  +0 lift-low :   237 g  CoM ( 50.6, -0.1, 29.1)  margin  22.4 mm  tip angle 37.6 deg
   head +45 lift-low :   237 g  CoM ( 48.7, -0.1, 29.1)  margin  23.7 mm  tip angle 39.2 deg
 
 PASS
-(399 s)
+(547 s)

@@ -402,7 +402,7 @@ for s in (1, -1):
                  box(59.0, 62, s * 23.5, s * 26.95, 37, 47)]
 # the space under the hood, open to the front: servo bay, cable side, right strip
 cov_sub2 += [box(45.3, 63, HY0 + 1.2, 5.7, 37, TOP - 1.2), box(44.0, 45.4, HY0 + 1.2, 5.7, 42.05, TOP - 1.2), box(44.0, 45.4, -6.8, 5.7, 37, 42.2),
-             box(44.5, 63, 6.9, 24.0, 37, 50.6), box(44.0, 44.6, 6.9, 24.0, 37, 48.5), box(44.0, 63, 6.9, HY1 - 0.2, 50, TOP - 1.2),
+             box(44.5, 63, 6.9, 24.0, 37, 50.6), box(44.0, 44.6, 6.9, 24.0, 37, 48.5), box(44.5, 63, 6.9, HY1 - 0.2, 50, TOP - 1.2),
              box(44.0, 63, 5.6, 7.0, 37, 44.4), box(45.3, 63, -24.0, HY0 + 1.3, 37, 40.6), box(HOOD_X, 63, -26.95, HY0 + 1.3, 37, 47)]
 # the camera cable crosses the left side wall behind the neck wall; 1.3 of skin stays over it
 cov_sub2 += [box(44.5, 58.0, 23.0, 24.4, 44.0, 50.6), box(44.5, 48.0, 24.1, 26.95, 44.0, 50.6),       # to X 47.9 it would touch the end wall in a line

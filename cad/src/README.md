@@ -54,7 +54,7 @@ The outer shape is rounded first, while the hull is still a plain solid; after t
 | Part | Hull | After the cuts |
 |---|---|---|
 | chassis | | 45 degree chamfer round the floor, rounded front rim |
-| rear_cover | r4 on the rear corners of the deck and the fenders | 0.4 groove on the split to the chassis (the only edge there; nothing is rounded at the seam), lead-in of the rear lips, neck wall tops |
+| rear_cover | r4 on the rear corners of the deck and the fenders | 0.4 groove on the split to the chassis (the only edge there; nothing is rounded at the seam), lead-in of the rear lips, 0.4 chamfer on the neck wall tops |
 | head_front | r3 on the corners of the forehead | r1.8 face rim, 0.4 split seam |
 | head_rear | r3.8 round the back | 0.4 split seam, outer outline only |
 | servo_hood, j12_door, face_plate, ear caps | | small chamfer |

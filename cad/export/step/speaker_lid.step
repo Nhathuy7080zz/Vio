@@ -10,7 +10,7 @@ FILE_DESCRIPTION(
 
 FILE_NAME(
 /* name */ 'speaker_lid.step',
-/* time_stamp */ '2026-12-25T16:21:41+07:00',
+/* time_stamp */ '2026-12-25T17:14:54+07:00',
 /* author */ (''),
 /* organization */ (''),
 /* preprocessor_version */ 'ST-DEVELOPER v20.2',
@@ -318,7 +318,7 @@ SOLID_ANGLE_UNIT()
 #267=PRODUCT_DEFINITION_SHAPE('',$,#270);
 #268=SHAPE_REPRESENTATION('',(#166),#260);
 #269=PRODUCT_DEFINITION_CONTEXT('part definition',#274,'design');
-#270=PRODUCT_DEFINITION('2026-12-25-16-21-41-888','speaker_lid',#271,#269);
+#270=PRODUCT_DEFINITION('2026-12-25-17-14-54-344','speaker_lid',#271,#269);
 #271=PRODUCT_DEFINITION_FORMATION('',$,#276);
 #272=PRODUCT_RELATED_PRODUCT_CATEGORY('speaker_lid','speaker_lid',(#276));
 #273=APPLICATION_PROTOCOL_DEFINITION('international standard',
@@ -326,7 +326,7 @@ SOLID_ANGLE_UNIT()
 #274=APPLICATION_CONTEXT(
 'Core Data for Automotive Mechanical Design Process');
 #275=PRODUCT_CONTEXT('part definition',#274,'mechanical');
-#276=PRODUCT('2026-12-25-16-21-41-888','speaker_lid',$,(#275));
+#276=PRODUCT('2026-12-25-17-14-54-344','speaker_lid',$,(#275));
 #277=PRESENTATION_STYLE_ASSIGNMENT((#279));
 #278=PRESENTATION_STYLE_ASSIGNMENT((#280));
 #279=SURFACE_STYLE_USAGE(.BOTH.,#281);

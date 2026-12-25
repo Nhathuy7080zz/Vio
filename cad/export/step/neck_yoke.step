@@ -10,7 +10,7 @@ FILE_DESCRIPTION(
 
 FILE_NAME(
 /* name */ 'neck_yoke.step',
-/* time_stamp */ '2026-12-25T16:21:39+07:00',
+/* time_stamp */ '2026-12-25T17:14:52+07:00',
 /* author */ (''),
 /* organization */ (''),
 /* preprocessor_version */ 'ST-DEVELOPER v20.2',
@@ -1618,7 +1618,7 @@ SOLID_ANGLE_UNIT()
 #1558=PRODUCT_DEFINITION_SHAPE('',$,#1561);
 #1559=SHAPE_REPRESENTATION('',(#945),#1551);
 #1560=PRODUCT_DEFINITION_CONTEXT('part definition',#1565,'design');
-#1561=PRODUCT_DEFINITION('2026-12-25-16-21-39-568','neck_yoke',#1562,#1560);
+#1561=PRODUCT_DEFINITION('2026-12-25-17-14-52-437','neck_yoke',#1562,#1560);
 #1562=PRODUCT_DEFINITION_FORMATION('',$,#1567);
 #1563=PRODUCT_RELATED_PRODUCT_CATEGORY('neck_yoke','neck_yoke',(#1567));
 #1564=APPLICATION_PROTOCOL_DEFINITION('international standard',
@@ -1626,7 +1626,7 @@ SOLID_ANGLE_UNIT()
 #1565=APPLICATION_CONTEXT(
 'Core Data for Automotive Mechanical Design Process');
 #1566=PRODUCT_CONTEXT('part definition',#1565,'mechanical');
-#1567=PRODUCT('2026-12-25-16-21-39-568','neck_yoke',$,(#1566));
+#1567=PRODUCT('2026-12-25-17-14-52-437','neck_yoke',$,(#1566));
 #1568=PRESENTATION_STYLE_ASSIGNMENT((#1570));
 #1569=PRESENTATION_STYLE_ASSIGNMENT((#1571));
 #1570=SURFACE_STYLE_USAGE(.BOTH.,#1572);

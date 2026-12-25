@@ -167,8 +167,8 @@ def cast(o, d, tri, nrm):
     """first hit of each ray: distance and dot(hit normal, ray direction)"""
     e1, e2 = tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]
     best = np.full(len(o), np.inf); face = np.zeros(len(o))
-    for i in range(0, len(o), 200):
-        oo, dd = o[i:i + 200], d[i:i + 200]
+    for i in range(0, len(o), 50):          # 50 rays at a time: more needs over 1 GB per worker on finely meshed parts
+        oo, dd = o[i:i + 50], d[i:i + 50]
         p = np.cross(dd[:, None, :], e2[None, :, :])
         det = np.einsum("rtk,tk->rt", p, e1)
         ok = np.abs(det) > 1e-10
@@ -181,8 +181,8 @@ def cast(o, d, tri, nrm):
         hit = ok & (u >= -1e-7) & (v >= -1e-7) & (u + v <= 1 + 1e-7) & (t > 1e-4)
         t = np.where(hit, t, np.inf)
         j = t.argmin(axis=1)
-        best[i:i + 200] = t[np.arange(len(oo)), j]
-        face[i:i + 200] = np.einsum("rk,rk->r", nrm[j], dd)
+        best[i:i + 50] = t[np.arange(len(oo)), j]
+        face[i:i + 50] = np.einsum("rk,rk->r", nrm[j], dd)
     return best, face
 
 # (part, (x0,x1,y0,y1,z0,z1) of the reported cluster centre, reason)

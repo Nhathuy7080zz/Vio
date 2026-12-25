@@ -93,3 +93,14 @@ rear_cover: 1 body(ies), volume 11704.6 mm3
 rear_cover: 1 body(ies), volume 11702.9 mm3
   (729.2 s)
 == done in 756 s
+== build 16:47:17
+  rear_cover: fillet 'rear corners of the deck and fenders' 4.00 on 18 edges
+  rear_cover: chamfer 'groove on the split' 0.40 on 17 edges
+  rear_cover: chamfer 'lead-in of the rear lips' 0.40 on 8 edges
+  rear_cover: fillet 'neck wall tops' 0.50 on 2 edges
+rear_cover: 1 body(ies), volume 11711.3 mm3
+  (621.4 s)
+== done in 621 s
+== 17:14:42 last step of rear_cover replaced
+  rear_cover: chamfer 'neck wall tops' 0.40 on 2 edges
+rear_cover: 1 body(ies), volume 11709.7 mm3

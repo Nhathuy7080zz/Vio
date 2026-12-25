@@ -143,7 +143,7 @@ def part_job(name):
 def publishable():
     """the repository is public: no file over 50 MB, no user name and no local path in any of them"""
     who = {w for w in (os.environ.get("USERNAME"), os.environ.get("USER"), pathlib.Path.home().name) if w and len(w) > 2}
-    words = [w.lower().encode() for w in who] + [b":\\users\\", b":/users/", b"/home/", b"@gmail."]
+    words = [w.lower().encode() for w in who] + [b":\\users", b":\\\\users", b":/users/", b"/home/", b"@gmail."]     # STEP doubles its backslashes
     words += [w.decode().encode("utf-16-le") for w in words]
     fails, n = [], 0
 
