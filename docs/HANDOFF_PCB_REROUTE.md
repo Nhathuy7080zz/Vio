@@ -8,7 +8,7 @@
 
 **The board file has not changed.** `pcb/Vio.kicad_pcb` is still the audited layout of commit `9dd818f` (DRC 0 errors, 0 unconnected, 0 parity). The re-route exists only as scripts, a rule list and preview pictures. There is no new board to look at in KiCad yet, and nothing here is ready to order.
 
-This handoff, the rules and the scripts are on branch `claude/vio-2b-layout-9f6703` and in the local `main` of the main project folder. GitHub does not have them; `main` there is at `798ca79`.
+This handoff, the rules and the scripts are in `main`, in the main project folder and on GitHub.
 
 | Part of the job | State |
 |---|---|
