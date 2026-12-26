@@ -3,7 +3,7 @@
   "chassis": {
    "down": "-Z",
    "triangles": 11624,
-   "volume_mm3": 26673.8,
+   "volume_mm3": 26667.6,
    "bodies": 1
   },
   "board_tray": {

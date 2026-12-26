@@ -4,7 +4,7 @@ aht_lid             PETG  19.7x18.2x3.2       3m30s         0.59     0.00  -
 battery_lid         PETG  16.1x53.0x4.4       10m26s        2.02     0.00  -
 battery_strip       PETG  11.5x26.0x2.8       3m38s         0.61     0.00  -
 board_tray          PETG  36.6x40.2x8.0       12m26s        2.18     0.31  -
-chassis             PETG  87.0x64.4x38.5      4h16m32s     40.14     7.80  1 islands; 2 holes <1.5; support hard to reach
+chassis             PETG  87.0x64.4x38.5      4h15m33s     40.05     7.71  1 islands; 2 holes <1.5; support hard to reach
 deck_bar            PETG  4.8x39.6x0.8        1m1s          0.20     0.00  -
 disc_left           PETG  18.0x18.0x0.8       1m19s         0.26     0.00  -
 disc_right          PETG  18.0x18.0x0.8       1m19s         0.26     0.00  -
@@ -16,7 +16,7 @@ head_rear           PETG  41.0x51.9x29.5      2h4m49s      19.30     5.30  2 thi
 lift_crank          PETG  13.0x10.2x8.5       4m23s         0.54     0.00  1 holes <1.5; bed contact 74 mm2
 lift_fork           PETG  77.0x64.4x21.4      55m23s        8.45     2.16  bed contact 156 mm2
 lift_pin            PETG  9.2x9.2x3.9         1m52s         0.18     0.00  bed contact 64 mm2
-neck_yoke           PETG  47.8x57.8x37.3      1h50m41s     15.52     4.98  4 islands; bed contact 40 mm2
+neck_yoke           PETG  47.8x57.8x37.3      1h50m35s     15.51     4.97  4 islands; bed contact 40 mm2
 rear_cover          PETG  48.3x64.4x43.9      3h13m2s      31.69     6.36  4 islands; 2 thin spots dropped; bed contact 228 mm2; support hard to reach
 speaker_lid         PETG  24.7x52.0x36.0      56m57s        8.98     1.94  1 flat ceilings >10 mm
 track_left          TPU   75.9x34.0x10.5      32m29s        4.09     0.00  -
@@ -25,7 +25,7 @@ wheel_front_left    PETG  29.9x29.9x10.5      18m34s        3.92     0.00  -
 wheel_front_right   PETG  29.9x29.9x10.5      18m28s        3.97     0.00  -
 wheel_rear_left     PETG  21.9x21.9x10.5      11m53s        2.39     0.00  -
 wheel_rear_right    PETG  21.9x21.9x10.5      11m44s        2.38     0.00  -
-total 159.3 g, of which support 30.2 g (25 parts, 0 failed)
+total 159.2 g, of which support 30.1 g (25 parts, 0 failed)
 
 ## aht_lid (PETG, down tilted, robot frame)
   contact 337 mm2, overhang past 0.3 mm per layer 0 mm2, without support 0.59 g / 3m 30s
@@ -47,19 +47,19 @@ total 159.3 g, of which support 30.2 g (25 parts, 0 failed)
   holes    d 2.39 along print z  [63.4, 18.7, 22.7] .. [63.4, 18.7, 23.7]
 
 ## chassis (PETG, down -Z, robot frame)
-  contact 3117 mm2, overhang past 0.3 mm per layer 861 mm2, without support 32.75 g / 2h 41m 54s
-  supports share 0.73 way_out 0.72  [-2.9, -36.7, 6.0] .. [56.7, 36.9, 42.0]
-  supports share 0.09 way_out 0.72  [1.1, 9.7, 6.0] .. [19.5, 29.3, 42.0]
-  supports share 0.05 way_out 0.74  [65.9, -33.1, 6.0] .. [80.3, -13.9, 37.2]
-  supports share 0.05 way_out 0.48  [77.9, -24.3, 6.0] .. [91.9, 24.5, 29.4]
+  contact 3117 mm2, overhang past 0.3 mm per layer 860 mm2, without support 32.76 g / 2h 41m 33s
+  supports share 0.73 way_out 0.75  [-2.9, -36.7, 6.0] .. [56.7, 36.9, 42.0]
+  supports share 0.09 way_out 0.84  [1.1, 9.7, 6.0] .. [19.5, 29.3, 42.0]
+  supports share 0.05 way_out 0.66  [65.9, -32.7, 6.0] .. [80.3, -13.9, 37.2]
+  supports share 0.05 way_out 0.46  [77.9, -24.3, 6.0] .. [91.9, 24.5, 29.4]
   supports share 0.04 way_out 0.43  [61.1, 16.1, 6.0] .. [78.7, 32.1, 22.8]
   supports share 0.03 way_out 0.90  [36.3, 11.7, 8.0] .. [45.5, 29.7, 39.8]
   islands  0.8 mm2  [38.0, 24.4, 28.8] .. [38.7, 25.6, 29.0]
-  ceilings 30 mm2, widest circle 3.6  [31.1, -23.2, 31.0] .. [42.4, -19.7, 31.0]
+  ceilings 29 mm2, widest circle 3.6  [31.5, -23.2, 31.0] .. [42.4, -19.7, 31.0]
   ceilings 26 mm2, widest circle 1.6  [2.0, -29.8, 34.0] .. [8.5, -13.5, 34.0]
   ceilings 26 mm2, widest circle 1.6  [2.0, 13.5, 34.0] .. [8.5, 29.8, 34.0]
   ceilings 2 mm2, widest circle 0.2  [66.8, 21.2, 11.7] .. [79.2, 21.4, 11.7]
-  thin     22.30 mm3  [31.1, -20.6, 31.0] .. [43.2, -19.7, 41.4]
+  thin     21.66 mm3  [31.5, -20.6, 31.0] .. [43.2, -19.7, 41.4]
   thin     14.78 mm3  [0.0, -18.2, 16.6] .. [0.7, -12.3, 21.8]
   thin     14.78 mm3  [0.0, 12.3, 16.6] .. [0.7, 18.2, 21.8]
   thin     8.17 mm3  [72.4, -21.3, 33.6] .. [78.9, 21.3, 41.0]
@@ -171,7 +171,7 @@ total 159.3 g, of which support 30.2 g (25 parts, 0 failed)
 
 ## neck_yoke (PETG, down +X, robot frame)
   contact 40 mm2, overhang past 0.3 mm per layer 363 mm2, without support 10.61 g / 55m 51s
-  supports share 1.00 way_out 0.82  [45.0, -33.4, 28.5] .. [80.2, 33.4, 77.3]
+  supports share 1.00 way_out 0.93  [45.0, -33.4, 28.5] .. [80.2, 33.4, 78.5]
   islands  46.6 mm2  [77.6, -19.4, 39.8] .. [77.8, 19.4, 41.0]
   islands  13.1 mm2  [74.8, -28.8, 61.0] .. [75.0, -26.1, 66.0]
   islands  13.1 mm2  [74.8, 26.1, 61.0] .. [75.0, 28.8, 66.0]

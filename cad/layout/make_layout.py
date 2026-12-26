@@ -243,7 +243,7 @@ lips += [box(17.5, 27.4, -(HW - 1.9), -(HW - 3.4), 34.0, 36.8), box(20.0, 24.4, 
 UX0, UX1, UZ0, UZ1 = 28.9, 42.4, 32.2, 39.9
 usb = [xz([[UX0 - 1.2, FL(UX0 - 1.2) + 0.2], [43.2, FL(43.2) + 0.2], [43.2, UZ0], [UX0 - 1.2, UZ0]], -23.2, -30.4),
        box(UX0 - 1.2, UX0, -23.2, -30.4, 30, 36.9), box(UX1, UX1 + 1.2, -19.7, -30.4, FL(UX1) + 0.4, 36.2),
-       box(31.1, 43.2, -19.7, -23.4, 31.0, UZ0), box(31.1, 43.2, -19.7, -20.5, 31.0, 36.9)]
+       box(31.5, 43.2, -19.7, -23.4, 31.0, UZ0), box(31.5, 43.2, -19.7, -20.5, 31.0, 36.9)]
 USB_HOLE = box(30.9, 40.4, -19, -21, 34.25, 38.15)                             # the socket itself
 # rear tongues of the board: slot Z 33.0..35.0, 39.5 between the cheeks
 tongues = []
@@ -295,7 +295,7 @@ for x, z, s in ((XF, ZF, 1), (XR, ZR, -1)):                                    #
 cuts += [ycyl(XF, ZF, -17.5, -24.3, 1.25), ycyl(XR, ZR, 17.5, 24.3, 1.25)]
 cuts += [box(x - 3.3, x + 3.3, y - 5.5, y + 5.5, 3.0, 11.05) for _, x, y in CLIFF]
 cuts += [box(SWX - 4.2, SWX + 4.2, SWY - 2.35, SWY + 2.35, 3, 9)]              # switch lever slot, centred on the switch
-cuts += [box(35.8, 59.4, -13.4, 10.4, 7.8, 8.2), box(59.3, 64.1, 3.5, 8.3, 7.8, 8.2)]      # bed of the lift servo: a 12.4 wide body fits under the tray
+cuts += [box(35.8, 59.4, -13.4, 11.2, 7.8, 8.2), box(59.3, 64.1, 3.5, 8.3, 7.8, 8.2)]      # bed of the lift servo: a 12.4 wide body fits under the tray
 cuts += [box(66.6, 79.4, -10.2, -3.4, 7.2, 9), box(75.0, 79.4, -19.7, -3.4, 8.0, 9)]       # encoder board of the front motor, and its way in
 dock_boss = [zcyl(DX, s * DY, 7.9, 9.0, 2.8) for s in (1, -1)]                 # 3 mm of thread for the dock screws
 cuts += [box(20.6, 33.4, 2.5, 9.9, 7.7, 9.2)]                                   # a little air under the encoder of the rear motor

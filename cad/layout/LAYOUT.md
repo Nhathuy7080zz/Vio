@@ -214,4 +214,5 @@ What must match is in the table "Bought parts: what the geometry accepts". Measu
 6. The hooks of the rear cover are noses 1.8 to 3 wide. They only stop the lip from lifting.
 7. The looms fit only with thin wire (about 0.65 outside).
 8. The load of a stretched track on the M3 axles was estimated by hand (TPU data sheets differ by a factor of 6). Print one track first.
-9. The lugs of the tread are described in `TREAD`, not modelled here; Fusion adds them.
+9. Fusion adds the lugs of the tread (described in `TREAD`), a 0.8 chamfer along the floor of the chassis and the small edge treatment listed in `cad/src/README.md`. They are not in `layout.json`.
+10. The two side screws of the neck yoke (M2x8 into the chest) have 3 mm of full thread, but the wall above the first turn runs out to nothing at the rounded edge of the chest; it is 1.0 or more over the inner 2 mm. Cut the thread slowly and tighten lightly; the two M2x12 through the board carry the load.

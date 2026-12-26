@@ -1,6 +1,6 @@
 == printed parts: STEP against the layout model (mm3; added/removed by finishing), STL
   part                    volume    layout   added  removed  dbbox |   tris     print size mm    bed  over45
-  chassis                  26673     26719       0       20   0.00 |  11624  87.0 x 64.4 x 38.5   3052    1674
+  chassis                  26667     26713       0       20   0.00 |  11624  87.0 x 64.4 x 38.5   3052    1673
   board_tray                1473      1473      -0       -0   0.00 |    492  36.6 x 40.2 x  8.0    834     224
   rear_cover               20829     20844       0        3   0.00 |  11260  48.3 x 64.4 x 43.9    210    1462
   battery_lid               2025      2030       0        6   0.03 |   1258  16.1 x 53.0 x  4.4    738       0
@@ -129,7 +129,7 @@ solids ready after 1 s
   head +45 lift-high:   261 g  centre ( 47.1, -0.1, 38.1)  inside by  20.1 mm, tip angle 27.8 deg
 
 guards: PASS
-(28 s)
+(32 s)
 
 #################### static
 solids ready after 1 s
@@ -187,7 +187,7 @@ pairs looked at: 2953, nearer than 1.5: 151
        aht20                  head_rear                0.30
 
 static: PASS
-(27 s)
+(24 s)
 
 #################### fits
 solids ready after 1 s
@@ -200,7 +200,7 @@ solids ready after 1 s
   thermistor         rear_cover         y 0.70
   motor_front_left   chassis            x 0.40; y 0.45; z 0.55
   motor_rear_right   chassis            x 0.80; z 0.40
-  lift_servo         chassis            x 0.40; y 0.50
+  lift_servo         chassis            x 0.40; y 0.80
   tof                chassis            y 0.40; z 0.58
   audio              chassis            x 0.40
   mic_gasket         chassis            y 0.15 listed: soft tube, slightly pressed; z 0.15 listed: soft tube, slightly pressed
@@ -252,7 +252,7 @@ exceptions of the layout used here:
   fit camera|head_front: 0.3 round the lens, 0.4 round the block
 
 fits: PASS
-(35 s)
+(31 s)
 
 #################### head
 solids ready after 1 s
@@ -302,7 +302,7 @@ head in 25 positions, 3.0 deg or less apart; 2093 pairs, 629 pair-poses nearer t
   ok   camera_cable           w_lcd                  head+22              1.33
 
 head: PASS
-(362 s)
+(366 s)
 
 #################### lift
 solids ready after 1 s
@@ -343,7 +343,7 @@ lift in 12 positions, 5.0 deg or less apart, each with the head in 25; 749 pairs
   ok   fork on crank: +0.31 / -0.31 deg, 0.73 mm in all at the front plate (need under 1.0)
 
 lift: PASS
-(305 s)
+(310 s)
 
 #################### assembly1
 solids ready after 1 s
@@ -365,7 +365,7 @@ insertion sweeps (1 mm steps, > 0.5 mm3) and driver access
   step 6: ToF: down behind the chest, forward and down along its slope until the ears rest on the ledges and touch the ribs, glue behind the ears. Mic tube (soft, with tweezers), audio module with a strip of double-sided tape on the plate
     flex  mic_gasket: elastic fit, not swept
   step 7: Solder all wires to the board (motors, lift servo, switch, audio, dock, thermistor on 90 of wire). Plug J2, J3, J4. Board nose up 5 deg and 1.5 forward, slide it back into the tongues, lay the nose down
-    clear main_board plug_J2_tof plug_J3_cliff_left plug_J4_cliff_right (23 s)
+    clear main_board plug_J2_tof plug_J3_cliff_left plug_J4_cliff_right (19 s)
   step 9: Bench, rear half of the head: head servo turned 60 deg forward and 4.9 to the left, spline into its hole, turn the servo back, push it home. Spacer under the ear: its thickness is right when the horn, held on for a trial, ends 2.5 outside the side of the head (|Y| 28.0); ear screw through the hole in the left wall (long driver). Set the servo to its middle first
     clear head_servo (into head_rear)
     ok    driver head_servo_ear
@@ -411,7 +411,7 @@ insertion sweeps (1 mm steps, > 0.5 mm3) and driver access
     flex  track_left track_right: elastic fit, not swept
 
 assembly1: PASS
-(38 s)
+(34 s)
 
 #################### assembly2
 solids ready after 1 s
@@ -484,23 +484,24 @@ insertion sweeps (1 mm steps, > 0.5 mm3) and driver access
   ok   battery straight up out of the finished robot, battery_lid off: free
 
 assembly2: PASS
-(25 s)
+(24 s)
 
 #################### walls
 solids ready after 1 s
 wall thickness by ray casting (area mm2, thinnest mm, where)
-  chassis        under 1.2: 0 unexplained, 10 listed; wedges under 0.4: 0 unexplained, 0 listed; 3 mm2 of edge specks
-      exc  wall    33.2 mm2, thinnest 0.59 at [0.4, 15.0, 19.6]  0.7 of skin in front of the dock magnets: they must be close to the dock, no load
-      exc  wall    32.8 mm2, thinnest 0.61 at [0.3, -15.1, 19.7]  0.7 of skin in front of the dock magnets: they must be close to the dock, no load
-      exc  wall    29.6 mm2, thinnest 0.80 at [39.4, -20.1, 33.5]  blind round the USB socket: the plug must come within 1 mm of the board edge; closes the view, no load
-      exc  wall    17.8 mm2, thinnest 0.80 at [33.4, -20.1, 33.3]  blind round the USB socket: the plug must come within 1 mm of the board edge; closes the view, no load
-      exc  wall    10.4 mm2, thinnest 0.66 at [0.4, -15.0, 17.4]  0.7 of skin in front of the dock magnets: they must be close to the dock, no load
-      exc  wall    10.0 mm2, thinnest 0.66 at [0.4, 15.0, 17.4]  0.7 of skin in front of the dock magnets: they must be close to the dock, no load
-      exc  wall     3.5 mm2, thinnest 0.51 at [26.2, -23.0, 13.0]  web between motor shaft hole and M1.6 screw head: given by the motor, 9.0 between its holes
-      exc  wall     3.2 mm2, thinnest 0.80 at [41.1, -20.1, 36.4]  blind round the USB socket: the plug must come within 1 mm of the board edge; closes the view, no load
-      exc  wall     2.5 mm2, thinnest 0.80 at [42.2, -20.2, 33.9]  blind round the USB socket: the plug must come within 1 mm of the board edge; closes the view, no load
-      exc  wall     2.2 mm2, thinnest 0.80 at [42.3, -20.0, 36.6]  blind round the USB socket: the plug must come within 1 mm of the board edge; closes the view, no load
-      outer skin 1.2..2.0: 3156 mm2 at [27.2, 26.9, 28.4] 1.58, [51.2, 2.9, 6.9] 1.8, [44.9, -9.0, 7.0] 1.8, [39.0, 2.8, 6.9] 1.8, [45.0, -3.0, 6.9] 1.8, [56.7, -3.0, 7.0] 1.8
+  chassis        under 1.2: 0 unexplained, 11 listed; wedges under 0.4: 0 unexplained, 0 listed; 2 mm2 of edge specks
+      exc  wall    34.8 mm2, thinnest 0.62 at [0.4, 15.1, 19.6]  0.7 of skin in front of the dock magnets: they must be close to the dock, no load
+      exc  wall    31.6 mm2, thinnest 0.61 at [0.3, -14.9, 19.7]  0.7 of skin in front of the dock magnets: they must be close to the dock, no load
+      exc  wall    26.5 mm2, thinnest 0.80 at [39.5, -20.1, 33.4]  blind round the USB socket: the plug must come within 1 mm of the board edge; closes the view, no load
+      exc  wall    17.1 mm2, thinnest 0.80 at [33.6, -20.0, 33.3]  blind round the USB socket: the plug must come within 1 mm of the board edge; closes the view, no load
+      exc  wall    10.9 mm2, thinnest 0.65 at [0.4, -15.1, 17.5]  0.7 of skin in front of the dock magnets: they must be close to the dock, no load
+      exc  wall     9.3 mm2, thinnest 0.67 at [0.3, 14.9, 17.4]  0.7 of skin in front of the dock magnets: they must be close to the dock, no load
+      exc  wall     4.8 mm2, thinnest 0.80 at [41.2, -20.2, 36.4]  blind round the USB socket: the plug must come within 1 mm of the board edge; closes the view, no load
+      exc  wall     3.6 mm2, thinnest 0.80 at [42.2, -20.1, 34.1]  blind round the USB socket: the plug must come within 1 mm of the board edge; closes the view, no load
+      exc  wall     2.6 mm2, thinnest 0.51 at [26.7, -22.8, 13.0]  web between motor shaft hole and M1.6 screw head: given by the motor, 9.0 between its holes
+      exc  wall     2.2 mm2, thinnest 0.50 at [75.5, 22.9, 17.0]  web between motor shaft hole and M1.6 screw head: given by the motor, 9.0 between its holes
+      exc  wall     2.0 mm2, thinnest 0.51 at [69.9, 22.7, 17.0]  web between motor shaft hole and M1.6 screw head: given by the motor, 9.0 between its holes
+      outer skin 1.2..2.0: 3211 mm2 at [27.2, 26.9, 28.4] 1.58, [51.2, 2.9, 6.9] 1.8, [44.9, -9.1, 7.0] 1.8, [39.0, 2.8, 6.9] 1.8, [45.0, -3.0, 6.9] 1.8, [51.0, -3.0, 6.9] 1.8
   board_tray     under 1.2: 0 unexplained, 0 listed; wedges under 0.4: 0 unexplained, 0 listed; 0 mm2 of edge specks
   rear_cover     under 1.2: 0 unexplained, 2 listed; wedges under 0.4: 0 unexplained, 0 listed; 0 mm2 of edge specks
       exc  wall    19.7 mm2, thinnest 0.80 at [39.7, -20.2, 38.9]  blind over the USB socket, as in the chassis
@@ -600,7 +601,7 @@ wall thickness by ray casting (area mm2, thinnest mm, where)
       exc  wall     3.9 mm2, thinnest 0.70 at [47.1, -26.8, 35.3]  flange only keeps the pin in
 
 == printing: face on the bed, overhang
-  look chassis          -Z down:   3078 mm2 on the bed,   1683 mm2 steeper than 45 deg above it,   36 mm2 of that out of reach at [[26.7, 20.3, 10.0], [69.1, 20.7, 23.0], [33.8, -22.1, 31.0]]
+  look chassis          -Z down:   3081 mm2 on the bed,   1671 mm2 steeper than 45 deg above it,   31 mm2 of that out of reach at [[27.2, 20.4, 10.0], [33.8, -22.5, 31.0], [69.1, 20.7, 23.0]]
   ok   board_tray       -Z down:    839 mm2 on the bed,    223 mm2 steeper than 45 deg above it,    0 mm2 of that out of reach
   look rear_cover       -Z down:    220 mm2 on the bed,   1482 mm2 steeper than 45 deg above it,  146 mm2 of that out of reach at [[17.3, 8.7, 72.4], [38.6, 28.9, 72.5], [19.4, 9.1, 73.6]]
   ok   battery_lid      -Z down:    718 mm2 on the bed,      0 mm2 steeper than 45 deg above it,    0 mm2 of that out of reach
@@ -629,6 +630,7 @@ wall thickness by ray casting (area mm2, thinnest mm, where)
 exceptions of the layout used here:
   wall chassis: 0.7 of skin in front of the dock magnets: they must be close to the dock, no load
   wall chassis: web between motor shaft hole and M1.6 screw head: given by the motor, 9.0 between its holes
+  wall chassis: web between motor shaft hole and M1.6 screw head: given by the motor, 9.0 between its holes
   wall chassis: blind round the USB socket: the plug must come within 1 mm of the board edge; closes the view, no load
   wall rear_cover: blind over the USB socket, as in the chassis
   wall battery_strip: decoration, glued flat into the lid: 1.0 at its rear edge, narrow ring beside the screw head
@@ -643,7 +645,7 @@ exceptions of the layout used here:
   wall neck_yoke: rim under the heads of the side screws
 
 walls: PASS
-(63 s)
+(62 s)
 
 #################### look1
 solids ready after 1 s
@@ -656,7 +658,7 @@ mm2 of bought parts, board and wires in the normal views
   ok   head +0 left            camera 1.7, ir_led 0.8, w_servo_lift 0.8, pushrod 0.4, main_board 0.4, w_sensors 0.3, w_motor_right 0.2, w_battery 0.2
   ok   head +0 left above      lcd 57.0, camera 15.5, ir_rx 7.7, ir_led 7.2, main_board 0.2
   ok   head +0 right           w_speaker 12.1, camera 1.6, ir_led 0.8, plug_J4_cliff_right 0.4, w_servo_head 0.4, w_thermistor 0.2, w_battery 0.1
-  ok   head +0 right above     lcd 57.0, camera 16.5, ir_led 8.3, ir_rx 6.9, plug_J4_cliff_right 3.0, motor_rear_right 1.4, main_board 0.3
+  ok   head +0 right above     lcd 57.0, camera 16.5, ir_led 8.3, ir_rx 6.9, plug_J4_cliff_right 3.0, motor_rear_right 2.1, main_board 0.3
   ok   head +0 rear left       speaker 19.8
   ok   head +0 rear right      speaker 19.9
   ok   head +0 rear            speaker 93.1, motor_rear_right 1.8
@@ -675,7 +677,7 @@ exceptions of the layout used here:
   visible head_horn: blackened, 1 mm2 in the 0.6 gap beside the head
 
 look1: PASS
-(47 s)
+(44 s)
 
 #################### look2
 solids ready after 1 s
@@ -688,7 +690,7 @@ mm2 of bought parts, board and wires in the normal views
   ok   head+45 left            camera 1.1, w_servo_lift 0.8, ir_led 0.6, pushrod 0.4, main_board 0.4, w_sensors 0.3, w_motor_right 0.2, w_battery 0.2
   ok   head+45 left above      lcd 187.8, camera 26.5, ir_rx 15.3, ir_led 13.8
   ok   head+45 right           w_speaker 12.0, camera 1.9, ir_led 0.6, plug_J4_cliff_right 0.4, w_servo_head 0.4, w_thermistor 0.2, w_battery 0.1
-  ok   head+45 right above     lcd 187.8, camera 26.6, ir_rx 15.3, ir_led 13.8, plug_J4_cliff_right 3.0, motor_rear_right 1.3, main_board 0.3
+  ok   head+45 right above     lcd 187.8, camera 26.6, ir_rx 15.3, ir_led 13.8, plug_J4_cliff_right 3.0, motor_rear_right 2.1, main_board 0.3
   ok   head+45 rear left       speaker 19.8
   ok   head+45 rear right      speaker 20.0
   ok   head+45 rear            speaker 95.6, motor_rear_right 1.8
@@ -710,7 +712,7 @@ exceptions of the layout used here:
   visible head_horn: blackened, 1 mm2 in the 0.6 gap beside the head
 
 look2: PASS
-(68 s)
+(63 s)
 
 #################### look3
 solids ready after 1 s
@@ -723,7 +725,7 @@ mm2 of bought parts, board and wires in the normal views
   ok   head-22 left            w_servo_lift 0.8, pushrod 0.4, main_board 0.4, ir_led 0.3, w_sensors 0.3, w_battery 0.2, w_motor_right 0.1
   ok   head-22 left above      aht20 1.8, w_aht_head 1.2, ir_led 1.0, ir_rx 0.8, camera 0.6, main_board 0.2
   ok   head-22 right           w_speaker 12.0, plug_J4_cliff_right 0.4, w_servo_head 0.4, ir_led 0.3, w_thermistor 0.2, w_battery 0.1
-  ok   head-22 right above     camera 7.0, plug_J4_cliff_right 3.0, ir_led 2.6, aht20 1.9, motor_rear_right 1.4, main_board 0.3
+  ok   head-22 right above     camera 7.0, plug_J4_cliff_right 3.0, ir_led 2.6, motor_rear_right 2.1, aht20 1.9, main_board 0.3
   ok   head-22 rear left       speaker 19.8
   ok   head-22 rear right      speaker 19.8
   ok   head-22 rear            speaker 93.1, motor_rear_right 1.8
@@ -746,7 +748,7 @@ exceptions of the layout used here:
   visible head_horn: blackened, 1 mm2 in the 0.6 gap beside the head
 
 look3: PASS
-(139 s)
+(138 s)
 
 ============================================================
 43 exceptions listed in the layout:
@@ -794,10 +796,10 @@ look3: PASS
   fit      ir_led|face_plate: size from the data sheet
   fit      ir_rx|head_front: size from the shop drawing
 PASS
-(366 s, 4 at a time)
+(374 s, 4 at a time)
 
 
 == files to publish: 56 files, 483 blocks searched, largest vio_shell.f3d 12.6 MB: no user name, no local path
 
 EXPORTS PASS
-(412 s)
+(434 s)

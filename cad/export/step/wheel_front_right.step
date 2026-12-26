@@ -10,14 +10,14 @@ FILE_DESCRIPTION(
 
 FILE_NAME(
 /* name */ 'wheel_front_right.step',
-/* time_stamp */ '2026-12-26T11:31:46+07:00',
+/* time_stamp */ '2026-12-26T12:26:44+07:00',
 /* author */ (''),
 /* organization */ (''),
 /* preprocessor_version */ 'ST-DEVELOPER v20.2',
 /* originating_system */ 'Autodesk Translation Framework v15.17.0.0',
 /* authorisation */ '');
 
-FILE_SCHEMA (('AUTOMOTIVE_DESIGN { 1 0 10303 214 3 1 1 }','FEATURE_BASED_PROCESS_PLANNING'));
+FILE_SCHEMA (('AUTOMOTIVE_DESIGN { 1 0 10303 214 3 1 1 }'));
 ENDSEC;
 
 DATA;
@@ -540,7 +540,7 @@ SOLID_ANGLE_UNIT()
 #488=PRODUCT_DEFINITION_SHAPE('',$,#491);
 #489=SHAPE_REPRESENTATION('',(#273),#481);
 #490=PRODUCT_DEFINITION_CONTEXT('part definition',#495,'design');
-#491=PRODUCT_DEFINITION('2026-12-26-11-31-46-616','wheel_front_right',#492,
+#491=PRODUCT_DEFINITION('2026-12-26-12-26-44-469','wheel_front_right',#492,
 #490);
 #492=PRODUCT_DEFINITION_FORMATION('',$,#497);
 #493=PRODUCT_RELATED_PRODUCT_CATEGORY('wheel_front_right',
@@ -550,7 +550,7 @@ SOLID_ANGLE_UNIT()
 #495=APPLICATION_CONTEXT(
 'Core Data for Automotive Mechanical Design Process');
 #496=PRODUCT_CONTEXT('part definition',#495,'mechanical');
-#497=PRODUCT('2026-12-26-11-31-46-616','wheel_front_right',$,(#496));
+#497=PRODUCT('2026-12-26-12-26-44-469','wheel_front_right',$,(#496));
 #498=PRESENTATION_STYLE_ASSIGNMENT((#500));
 #499=PRESENTATION_STYLE_ASSIGNMENT((#501));
 #500=SURFACE_STYLE_USAGE(.BOTH.,#502);

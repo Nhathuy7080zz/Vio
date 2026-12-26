@@ -10,7 +10,7 @@ FILE_DESCRIPTION(
 
 FILE_NAME(
 /* name */ 'deck_bar.step',
-/* time_stamp */ '2026-12-26T11:31:50+07:00',
+/* time_stamp */ '2026-12-26T12:26:49+07:00',
 /* author */ (''),
 /* organization */ (''),
 /* preprocessor_version */ 'ST-DEVELOPER v20.2',
@@ -577,7 +577,7 @@ SOLID_ANGLE_UNIT()
 #525=PRODUCT_DEFINITION_SHAPE('',$,#528);
 #526=SHAPE_REPRESENTATION('',(#312),#518);
 #527=PRODUCT_DEFINITION_CONTEXT('part definition',#532,'design');
-#528=PRODUCT_DEFINITION('2026-12-26-11-31-50-821','deck_bar',#529,#527);
+#528=PRODUCT_DEFINITION('2026-12-26-12-26-49-536','deck_bar',#529,#527);
 #529=PRODUCT_DEFINITION_FORMATION('',$,#534);
 #530=PRODUCT_RELATED_PRODUCT_CATEGORY('deck_bar','deck_bar',(#534));
 #531=APPLICATION_PROTOCOL_DEFINITION('international standard',
@@ -585,7 +585,7 @@ SOLID_ANGLE_UNIT()
 #532=APPLICATION_CONTEXT(
 'Core Data for Automotive Mechanical Design Process');
 #533=PRODUCT_CONTEXT('part definition',#532,'mechanical');
-#534=PRODUCT('2026-12-26-11-31-50-821','deck_bar',$,(#533));
+#534=PRODUCT('2026-12-26-12-26-49-536','deck_bar',$,(#533));
 #535=PRESENTATION_STYLE_ASSIGNMENT((#537));
 #536=PRESENTATION_STYLE_ASSIGNMENT((#538));
 #537=SURFACE_STYLE_USAGE(.BOTH.,#539);

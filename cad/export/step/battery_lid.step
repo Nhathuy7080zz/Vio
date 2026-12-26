@@ -10,7 +10,7 @@ FILE_DESCRIPTION(
 
 FILE_NAME(
 /* name */ 'battery_lid.step',
-/* time_stamp */ '2026-12-26T11:31:46+07:00',
+/* time_stamp */ '2026-12-26T12:26:43+07:00',
 /* author */ (''),
 /* organization */ (''),
 /* preprocessor_version */ 'ST-DEVELOPER v20.2',
@@ -2077,7 +2077,7 @@ SOLID_ANGLE_UNIT()
 #1869=PRODUCT_DEFINITION_SHAPE('',$,#1872);
 #1870=SHAPE_REPRESENTATION('',(#890),#1862);
 #1871=PRODUCT_DEFINITION_CONTEXT('part definition',#1876,'design');
-#1872=PRODUCT_DEFINITION('2026-12-26-11-31-45-903','battery_lid',#1873,
+#1872=PRODUCT_DEFINITION('2026-12-26-12-26-43-753','battery_lid',#1873,
 #1871);
 #1873=PRODUCT_DEFINITION_FORMATION('',$,#1878);
 #1874=PRODUCT_RELATED_PRODUCT_CATEGORY('battery_lid','battery_lid',(#1878));
@@ -2086,7 +2086,7 @@ SOLID_ANGLE_UNIT()
 #1876=APPLICATION_CONTEXT(
 'Core Data for Automotive Mechanical Design Process');
 #1877=PRODUCT_CONTEXT('part definition',#1876,'mechanical');
-#1878=PRODUCT('2026-12-26-11-31-45-903','battery_lid',$,(#1877));
+#1878=PRODUCT('2026-12-26-12-26-43-753','battery_lid',$,(#1877));
 #1879=PRESENTATION_STYLE_ASSIGNMENT((#1881));
 #1880=PRESENTATION_STYLE_ASSIGNMENT((#1882));
 #1881=SURFACE_STYLE_USAGE(.BOTH.,#1883);

@@ -10,7 +10,7 @@ FILE_DESCRIPTION(
 
 FILE_NAME(
 /* name */ 'board_tray.step',
-/* time_stamp */ '2026-12-26T11:31:45+07:00',
+/* time_stamp */ '2026-12-26T12:26:42+07:00',
 /* author */ (''),
 /* organization */ (''),
 /* preprocessor_version */ 'ST-DEVELOPER v20.2',
@@ -1054,7 +1054,7 @@ SOLID_ANGLE_UNIT()
 #999=PRODUCT_DEFINITION_SHAPE('',$,#1002);
 #1000=SHAPE_REPRESENTATION('',(#630),#992);
 #1001=PRODUCT_DEFINITION_CONTEXT('part definition',#1006,'design');
-#1002=PRODUCT_DEFINITION('2026-12-26-11-31-44-986','board_tray',#1003,#1001);
+#1002=PRODUCT_DEFINITION('2026-12-26-12-26-42-803','board_tray',#1003,#1001);
 #1003=PRODUCT_DEFINITION_FORMATION('',$,#1008);
 #1004=PRODUCT_RELATED_PRODUCT_CATEGORY('board_tray','board_tray',(#1008));
 #1005=APPLICATION_PROTOCOL_DEFINITION('international standard',
@@ -1062,7 +1062,7 @@ SOLID_ANGLE_UNIT()
 #1006=APPLICATION_CONTEXT(
 'Core Data for Automotive Mechanical Design Process');
 #1007=PRODUCT_CONTEXT('part definition',#1006,'mechanical');
-#1008=PRODUCT('2026-12-26-11-31-44-986','board_tray',$,(#1007));
+#1008=PRODUCT('2026-12-26-12-26-42-803','board_tray',$,(#1007));
 #1009=PRESENTATION_STYLE_ASSIGNMENT((#1011));
 #1010=PRESENTATION_STYLE_ASSIGNMENT((#1012));
 #1011=SURFACE_STYLE_USAGE(.BOTH.,#1013);

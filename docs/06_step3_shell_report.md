@@ -2,7 +2,10 @@
 
 Date: 2026-12-26. Nothing has been printed or tried on real parts.
 
-**Status: @@STATUS@@**
+**Status: the design is complete and passes every check on the computer. Measure the parts named under "Open points"
+before printing the parts they sit in.**
+
+Print order: first the small test parts (one track, `lift_crank`, `ear_spacer`), the chassis last.
 
 ## What changed since the first version
 
@@ -27,7 +30,7 @@ speed of 150 mm/s is still reached.
 | Check | Result |
 |---|---|
 | Layout check, 11 parts | Pass (`cad/layout/check_output.txt`) |
-| 25 STEP and 25 STL files, same check on the exported solids | @@VERIFY@@ (`cad/export/verify_log.txt`) |
+| 25 STEP and 25 STL files, same check on the exported solids | Pass (`cad/export/verify_log.txt`) |
 | Head -22..+45 deg and lift -26..+20 deg, all combinations | no overlap; 0.6 mm between head and back at every tilt |
 | Camera cable | 3.8 mm to spare at +45 deg, calculated shape |
 | Antenna | battery 15.3 mm, speaker 13.3 mm away |
@@ -42,12 +45,16 @@ ones were reproduced by measurement and repaired. The worst: both servos had bee
 short, the motors of the chosen shop carry another encoder board, a 52 mm long cell did not fit, and the lever
 of the switch did not pass its slot. `cad/layout/LAYOUT.md` lists what sizes the geometry accepts now.
 
-@@REVIEW@@
+A third reviewer measured the exported STEP files with own tools and own models of the servos, motors, cell
+and board: **pass**, 4 minor findings. The bed of the lift servo and a chassis edge beside plug J4 were
+corrected afterwards and exported again; that last correction was checked by the project's own checks only.
+The other two are notes in `LAYOUT.md`: a floor chamfer that only exists in Fusion, and the thin first turn
+of the two side screws of the neck (cut the thread slowly, tighten lightly).
 
 ## Open points
 
 - **Measure the ToF board (VL53L0X) before printing the chassis.** No drawing of it exists, and its seat is part
-  of the longest print (4 h 17 min).
+  of the longest print (4 h 16 min).
 - Servo, motor and switch sizes come from shop drawings. Measure them in the order given in `LAYOUT.md`.
 - Try the camera cable with a 12.5 x 75 mm paper strip first.
 - The short end of the pushrod snaps into the crank. This was reasoned from the gaps, not simulated.

@@ -108,3 +108,8 @@ board reference at X 7.0..71.0 Y -19.5..19.5 Z 30.0..40.5
 rear_cover: 1 body(ies), volume 20828.9 mm3, 239 timeline items
   (rear_cover 31.0 s)
 == done in 31 s, 53 components, document 'Vio shell' not saved
+== build 12:25:32 into 'Vio shell'
+  chassis: chamfer 'floor edge 45 deg' 0.80 edge by edge: 8 ok, 1 FAILED [[83.3, -23.3, 6.0]]
+chassis: 1 body(ies), volume 26667.6 mm3, 347 timeline items
+  (chassis 69.2 s)
+== done in 69 s, 53 components, document 'Vio shell' not saved

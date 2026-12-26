@@ -10,7 +10,7 @@ FILE_DESCRIPTION(
 
 FILE_NAME(
 /* name */ 'rear_cover.step',
-/* time_stamp */ '2026-12-26T11:31:45+07:00',
+/* time_stamp */ '2026-12-26T12:26:43+07:00',
 /* author */ (''),
 /* organization */ (''),
 /* preprocessor_version */ 'ST-DEVELOPER v20.2',
@@ -9831,7 +9831,7 @@ SOLID_ANGLE_UNIT()
 #9579=PRODUCT_DEFINITION_SHAPE('',$,#9582);
 #9580=SHAPE_REPRESENTATION('',(#5610),#9572);
 #9581=PRODUCT_DEFINITION_CONTEXT('part definition',#9586,'design');
-#9582=PRODUCT_DEFINITION('2026-12-26-11-31-45-489','rear_cover',#9583,#9581);
+#9582=PRODUCT_DEFINITION('2026-12-26-12-26-43-313','rear_cover',#9583,#9581);
 #9583=PRODUCT_DEFINITION_FORMATION('',$,#9588);
 #9584=PRODUCT_RELATED_PRODUCT_CATEGORY('rear_cover','rear_cover',(#9588));
 #9585=APPLICATION_PROTOCOL_DEFINITION('international standard',
@@ -9839,7 +9839,7 @@ SOLID_ANGLE_UNIT()
 #9586=APPLICATION_CONTEXT(
 'Core Data for Automotive Mechanical Design Process');
 #9587=PRODUCT_CONTEXT('part definition',#9586,'mechanical');
-#9588=PRODUCT('2026-12-26-11-31-45-489','rear_cover',$,(#9587));
+#9588=PRODUCT('2026-12-26-12-26-43-313','rear_cover',$,(#9587));
 #9589=PRESENTATION_STYLE_ASSIGNMENT((#9591));
 #9590=PRESENTATION_STYLE_ASSIGNMENT((#9592));
 #9591=SURFACE_STYLE_USAGE(.BOTH.,#9593);

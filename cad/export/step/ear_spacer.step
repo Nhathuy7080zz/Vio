@@ -10,7 +10,7 @@ FILE_DESCRIPTION(
 
 FILE_NAME(
 /* name */ 'ear_spacer.step',
-/* time_stamp */ '2026-12-26T11:31:49+07:00',
+/* time_stamp */ '2026-12-26T12:26:47+07:00',
 /* author */ (''),
 /* organization */ (''),
 /* preprocessor_version */ 'ST-DEVELOPER v20.2',
@@ -215,7 +215,7 @@ SOLID_ANGLE_UNIT()
 #164=PRODUCT_DEFINITION_SHAPE('',$,#167);
 #165=SHAPE_REPRESENTATION('',(#99),#157);
 #166=PRODUCT_DEFINITION_CONTEXT('part definition',#171,'design');
-#167=PRODUCT_DEFINITION('2026-12-26-11-31-49-199','ear_spacer',#168,#166);
+#167=PRODUCT_DEFINITION('2026-12-26-12-26-47-366','ear_spacer',#168,#166);
 #168=PRODUCT_DEFINITION_FORMATION('',$,#173);
 #169=PRODUCT_RELATED_PRODUCT_CATEGORY('ear_spacer','ear_spacer',(#173));
 #170=APPLICATION_PROTOCOL_DEFINITION('international standard',
@@ -223,7 +223,7 @@ SOLID_ANGLE_UNIT()
 #171=APPLICATION_CONTEXT(
 'Core Data for Automotive Mechanical Design Process');
 #172=PRODUCT_CONTEXT('part definition',#171,'mechanical');
-#173=PRODUCT('2026-12-26-11-31-49-199','ear_spacer',$,(#172));
+#173=PRODUCT('2026-12-26-12-26-47-366','ear_spacer',$,(#172));
 #174=PRESENTATION_STYLE_ASSIGNMENT((#176));
 #175=PRESENTATION_STYLE_ASSIGNMENT((#177));
 #176=SURFACE_STYLE_USAGE(.BOTH.,#178);

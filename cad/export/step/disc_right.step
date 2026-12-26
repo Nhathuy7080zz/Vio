@@ -10,7 +10,7 @@ FILE_DESCRIPTION(
 
 FILE_NAME(
 /* name */ 'disc_right.step',
-/* time_stamp */ '2026-12-26T11:31:50+07:00',
+/* time_stamp */ '2026-12-26T12:26:48+07:00',
 /* author */ (''),
 /* organization */ (''),
 /* preprocessor_version */ 'ST-DEVELOPER v20.2',
@@ -213,7 +213,7 @@ SOLID_ANGLE_UNIT()
 #162=PRODUCT_DEFINITION_SHAPE('',$,#165);
 #163=SHAPE_REPRESENTATION('',(#94),#155);
 #164=PRODUCT_DEFINITION_CONTEXT('part definition',#169,'design');
-#165=PRODUCT_DEFINITION('2026-12-26-11-31-50-232','disc_right',#166,#164);
+#165=PRODUCT_DEFINITION('2026-12-26-12-26-48-777','disc_right',#166,#164);
 #166=PRODUCT_DEFINITION_FORMATION('',$,#171);
 #167=PRODUCT_RELATED_PRODUCT_CATEGORY('disc_right','disc_right',(#171));
 #168=APPLICATION_PROTOCOL_DEFINITION('international standard',
@@ -221,7 +221,7 @@ SOLID_ANGLE_UNIT()
 #169=APPLICATION_CONTEXT(
 'Core Data for Automotive Mechanical Design Process');
 #170=PRODUCT_CONTEXT('part definition',#169,'mechanical');
-#171=PRODUCT('2026-12-26-11-31-50-232','disc_right',$,(#170));
+#171=PRODUCT('2026-12-26-12-26-48-777','disc_right',$,(#170));
 #172=PRESENTATION_STYLE_ASSIGNMENT((#174));
 #173=PRESENTATION_STYLE_ASSIGNMENT((#175));
 #174=SURFACE_STYLE_USAGE(.BOTH.,#176);
