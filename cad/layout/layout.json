@@ -6710,7 +6710,7 @@
       {
        "box": [
         27.5,
-        46.0,
+        46.2,
         26.5,
         31,
         72.5,
@@ -7546,7 +7546,7 @@
       {
        "box": [
         27.5,
-        46.0,
+        46.2,
         -31,
         -26.5,
         72.5,
@@ -54439,6 +54439,12 @@
     54
    ],
    "min": 0.95
+  },
+  {
+   "check": "visible",
+   "part": "camera_cable",
+   "why": "deep in the 0.6 gap beside the head once the cheeks are rounded: black tape on the cable",
+   "max": 2.0
   },
   {
    "check": "visible",

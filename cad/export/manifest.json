@@ -1,135 +1,157 @@
 {
  "parts": {
-  "wheel_front_left": {
-   "down": "-Y",
-   "triangles": 11526,
-   "volume_mm3": 4564.6,
-   "bodies": 1
-  },
-  "wheel_front_right": {
-   "down": "+Y",
-   "triangles": 12960,
-   "volume_mm3": 4539.8,
-   "bodies": 1
-  },
-  "wheel_rear_left": {
-   "down": "-Y",
-   "triangles": 12960,
-   "volume_mm3": 4539.8,
-   "bodies": 1
-  },
-  "wheel_rear_right": {
-   "down": "+Y",
-   "triangles": 11526,
-   "volume_mm3": 4564.6,
-   "bodies": 1
-  },
-  "track_left": {
-   "down": "-Y",
-   "triangles": 1608,
-   "volume_mm3": 3828.9,
-   "bodies": 1
-  },
-  "track_right": {
-   "down": "+Y",
-   "triangles": 1608,
-   "volume_mm3": 3828.9,
-   "bodies": 1
-  },
   "chassis": {
    "down": "-Z",
-   "triangles": 95774,
-   "volume_mm3": 25047.0,
+   "triangles": 11624,
+   "volume_mm3": 26673.8,
    "bodies": 1
   },
-  "battery_tray": {
+  "board_tray": {
    "down": "-Z",
-   "triangles": 8878,
-   "volume_mm3": 3044.3,
-   "bodies": 1
-  },
-  "neck_yoke": {
-   "down": "-Z",
-   "triangles": 16692,
-   "volume_mm3": 1109.1,
-   "bodies": 1
-  },
-  "neck_deck": {
-   "down": "-Z",
-   "triangles": 20472,
-   "volume_mm3": 2330.5,
-   "bodies": 1
-  },
-  "servo_hood": {
-   "down": "+Z",
-   "triangles": 1680,
-   "volume_mm3": 658.0,
+   "triangles": 492,
+   "volume_mm3": 1473.0,
    "bodies": 1
   },
   "rear_cover": {
-   "down": "+Z",
-   "triangles": 102462,
-   "volume_mm3": 11709.7,
+   "down": "-Z",
+   "triangles": 11260,
+   "volume_mm3": 20828.9,
    "bodies": 1
   },
-  "j12_door": {
-   "down": "-Y",
-   "triangles": 20,
-   "volume_mm3": 63.4,
+  "battery_lid": {
+   "down": "-Z",
+   "triangles": 1258,
+   "volume_mm3": 2024.7,
+   "bodies": 1
+  },
+  "battery_strip": {
+   "down": "-Z",
+   "triangles": 1560,
+   "volume_mm3": 512.2,
    "bodies": 1
   },
   "speaker_lid": {
    "down": "-Z",
-   "triangles": 2900,
-   "volume_mm3": 954.6,
+   "triangles": 1672,
+   "volume_mm3": 5526.0,
+   "bodies": 1
+  },
+  "wheel_front_left": {
+   "down": "-Y",
+   "triangles": 4524,
+   "volume_mm3": 6002.8,
+   "bodies": 1
+  },
+  "wheel_front_right": {
+   "down": "+Y",
+   "triangles": 4600,
+   "volume_mm3": 5867.9,
+   "bodies": 1
+  },
+  "wheel_rear_left": {
+   "down": "-Y",
+   "triangles": 3956,
+   "volume_mm3": 3016.4,
+   "bodies": 1
+  },
+  "wheel_rear_right": {
+   "down": "+Y",
+   "triangles": 3880,
+   "volume_mm3": 3151.3,
+   "bodies": 1
+  },
+  "track_left": {
+   "down": "-Y",
+   "triangles": 3480,
+   "volume_mm3": 3410.8,
+   "bodies": 1
+  },
+  "track_right": {
+   "down": "+Y",
+   "triangles": 3480,
+   "volume_mm3": 3410.8,
    "bodies": 1
   },
   "head_rear": {
    "down": "+X",
-   "triangles": 122864,
-   "volume_mm3": 6364.5,
+   "triangles": 13188,
+   "volume_mm3": 11152.6,
+   "bodies": 1
+  },
+  "ear_spacer": {
+   "down": "-Y",
+   "triangles": 292,
+   "volume_mm3": 47.8,
    "bodies": 1
   },
   "aht_lid": {
-   "down": "-X",
-   "triangles": 1456,
-   "volume_mm3": 316.6,
+   "down": [
+    0.6157,
+    0,
+    -0.788
+   ],
+   "triangles": 144,
+   "volume_mm3": 454.5,
    "bodies": 1
   },
   "head_front": {
-   "down": "+X",
-   "triangles": 132748,
-   "volume_mm3": 4393.8,
+   "down": "-X",
+   "triangles": 6616,
+   "volume_mm3": 3645.4,
    "bodies": 1
   },
   "face_plate": {
-   "down": "-X",
-   "triangles": 5200,
-   "volume_mm3": 1565.0,
+   "down": "+X",
+   "triangles": 1096,
+   "volume_mm3": 1042.1,
    "bodies": 1
   },
-  "ear_cap_left": {
-   "down": "-Y",
-   "triangles": 2156,
-   "volume_mm3": 184.7,
-   "bodies": 1
-  },
-  "ear_cap_right": {
+  "head_journal": {
    "down": "+Y",
-   "triangles": 2156,
-   "volume_mm3": 184.7,
+   "triangles": 604,
+   "volume_mm3": 264.7,
+   "bodies": 1
+  },
+  "disc_left": {
+   "down": "+Y",
+   "triangles": 702,
+   "volume_mm3": 195.7,
+   "bodies": 1
+  },
+  "disc_right": {
+   "down": "-Y",
+   "triangles": 702,
+   "volume_mm3": 195.7,
+   "bodies": 1
+  },
+  "neck_yoke": {
+   "down": "+X",
+   "triangles": 9132,
+   "volume_mm3": 8573.1,
+   "bodies": 1
+  },
+  "deck_bar": {
+   "down": "+Z",
+   "triangles": 204,
+   "volume_mm3": 148.7,
    "bodies": 1
   },
   "lift_fork": {
    "down": "-Z",
-   "triangles": 77298,
-   "volume_mm3": 4135.1,
+   "triangles": 5652,
+   "volume_mm3": 5338.3,
    "bodies": 1
   },
   "lift_crank": {
    "down": "-Y",
-   "triangles": 6544,
-   "volume_mm3": 397.1,
+   "triangles": 544,
+   "volume_mm3": 442.2,
+   "bodies": 1
+  },
+  "lift_pin": {
+   "down": "+Y",
+   "triangles": 592,
+   "volume_mm3": 142.2,
    "bodies": 1
   }
  },

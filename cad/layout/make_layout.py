@@ -339,7 +339,7 @@ for s in (1, -1):
     # closed rim round the cheek and the arm hub: the skin does not end as an open edge
     cov += [inner(arc_band(PX, PZ, COVER_R - 0.3, 18.0, 126, 231, s * 26.1, s * 31)), inner(xz([[46.6, 50.6], [49.5, 50.6], [46.2, 43.0], [44.0, 42.6]], s * 29.2, s * 31), box(40, 60, -40, 40, RIM, 90)),
             inner(arc_band(LP[0], LP[1], 6.0, 7.8, 128, 200, s * 29.2, s * 31), box(40, 60, -40, 40, RIM, 90))]
-    cov += [inner(box(LX1 + 0.2, 46.0, s * EW0, s * 31, 72.5, 90))]                 # solid shoulder beside the lid
+    cov += [inner(box(LX1 + 0.2, 46.2, s * EW0, s * 31, 72.5, 90))]                 # solid shoulder beside the lid
     cov += [inner(box(LX0 - 1.6, LX1 + 0.3, s * 22.9, s * 31, 74.8, 90))]
     cov += [inner(ycyl(CSX, CSZ, s * 29.1, s * 31, 3.9))]                       # screw boss
 cov += [inner(box(36.4, 40.2, 27.7, 31, 38.4, 39.8)),                              # left tongue

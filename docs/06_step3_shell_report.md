@@ -1,70 +1,72 @@
-# Step 3 report: printable shell
+# Step 3 report: printable shell, Vector style
 
-Date: 2026-12-25. Geometry: commit `6775121`. Nothing has been printed or tried on real parts.
+Date: 2026-12-26. Nothing has been printed or tried on real parts.
 
-**Status: do not print the full set yet.** The model, exports and renders are complete, but an independent
-check of the exported files found two major faults (F1, F2 below). They are not repaired.
+**Status: @@STATUS@@**
+
+## What changed since the first version
+
+The user asked for the look of Anki Vector: the back wraps round the head, and the front wheels are larger
+than the rear wheels.
+
+| Topic | Before | Now |
+|---|---|---|
+| Head servo | in the body | inside the head, turned about its own shaft; one servo ear is cut off |
+| Battery | low in the body | upright in the raised back, comes out upwards through a lid with one screw |
+| Wheels | all equal | front 34 mm, rear 26 mm with track |
+| Lift | parallelogram behind the wheel | bent arms that clear the front wheel, driven by a four-bar link |
+| Printed parts | 22 | 25 (23 and two TPU tracks) |
+
+**For the firmware (Step 4):** the left track is driven by the large front wheel, the right track by the small
+rear wheel. For equal track speed the right motor must turn **1.333 times** as fast as the left one, and the
+encoder counts per mm differ (13.9 left, 18.6 right). Common top speed without load is 232 mm/s; the patrol
+speed of 150 mm/s is still reached.
 
 ## Results
 
 | Check | Result |
 |---|---|
-| 22 STEP and 22 STL files | Pass: one closed solid each, STL watertight |
-| Interference, head -22..+45 deg and lift -26..+20 deg, all combinations | Pass: no overlap, smallest moving gap 0.50 mm |
-| LCD to head servo ear | Pass: 0.56 mm |
-| USB-C, BOOT, RESET, sensors, microphone, antenna | Pass; power switch slot is doubtful (F5) |
-| Assembly and screws | **Fail**: F1 and F2 |
-| Walls under 1.2 mm | **Fail**: thin edges at the chin, fenders and head tunnel, cosmetic only |
-| Trial slice, generic 220 x 220, 0.4 mm nozzle profile | 22 of 22 parts slice, 118.3 g with 20.3 g support |
-| Size | L 117.9 / 124.6 / 120.6 (lift low / middle / high), W 69.8, H 84.0 mm |
-| Balance | About 237 g (estimate), at least 21.6 mm inside the track contact |
+| Layout check, 11 parts | Pass (`cad/layout/check_output.txt`) |
+| 25 STEP and 25 STL files, same check on the exported solids | @@VERIFY@@ (`cad/export/verify_log.txt`) |
+| Head -22..+45 deg and lift -26..+20 deg, all combinations | no overlap; 0.6 mm between head and back at every tilt |
+| Camera cable | 3.8 mm to spare at +45 deg, calculated shape |
+| Antenna | battery 15.3 mm, speaker 13.3 mm away |
+| Trial slice, generic 220 x 220 bed, 0.4 nozzle | 25 of 25 slice; 159 g with 30 g of support, about 17 h |
+| Size | L 113.5 / 121.5 / 118.2 (lift low / middle / high), W 69.8, H 84.0; highest point of the head travel 85.3 |
+| Balance | about 262 g (estimate), at least 20 mm inside the track contact in every pose |
 
-Logs: `cad/export/verify_log.txt`, `cad/export/build_log.txt`, `cad/layout/check_output.txt`.
+## Independent checks
 
-## Faults to repair
+Two reviewers attacked the layout before it was built: 25 findings, 3 of them critical. All critical and major
+ones were reproduced by measurement and repaired. The worst: both servos had been modelled 3.7 to 4.3 mm too
+short, the motors of the chosen shop carry another encoder board, a 52 mm long cell did not fit, and the lever
+of the switch did not pass its slot. `cad/layout/LAYOUT.md` lists what sizes the geometry accepts now.
 
-Major:
+@@REVIEW@@
 
-- **F1, `lift_fork`**: the screw of the left arm goes through the hub and clamps only the crank. The arm can
-  come off sideways, and the bar has about 4.9 mm of free play each way. Repair: a closed web with a 2.4 hole
-  as on the right hub, and a tighter flat. Add a check that each screw head bears on the part it holds.
-- **F2, `chassis`**: the board slot at the rear is 1.70 high. The board is 1.6 +-0.16, and the trial slice
-  gives a slot of exactly 1.60. The project check missed it because the board STEP is 1.52 thick. Repair:
-  slot about 2.0 high (Z 33.0 to 35.0), 39.5 wide, checked with a 1.76 thick board.
+## Open points
 
-Minor:
-
-- F3: the battery has 0.15 mm of play in length and lies 0.10 from steel screw heads. Leave at least 51 mm,
-  keep the screw heads away from the pouch, and add foam and an insulating sheet.
-- F4: tight fits. Servo between the yoke posts 0.10, `neck_deck` 0.10, `aht_lid` 0.10, `speaker_lid` 0.05.
-- F5: the switch slot is 0.55 off centre, and the stroke of the switch is not known.
-- F6: the ToF module has no rear stop, so its 4 deg tilt depends on the glue.
-- F7: the tracks have no tension, and the driven wheels are only a slip fit on their shafts.
-- F8: `j12_door` can be pushed inwards.
-- F9: `lift_fork` touches the bed with 16 mm2. Print it with a brim until it is changed.
-- F10: a strip of camera cable, the servo horn and some wire are visible. With the head up, the servo shows
-  from the front.
+- **Measure the ToF board (VL53L0X) before printing the chassis.** No drawing of it exists, and its seat is part
+  of the longest print (4 h 17 min).
+- Servo, motor and switch sizes come from shop drawings. Measure them in the order given in `LAYOUT.md`.
+- Try the camera cable with a 12.5 x 75 mm paper strip first.
+- The short end of the pushrod snaps into the crank. This was reasoned from the gaps, not simulated.
+- `neck_yoke` touches the bed with only 40 mm2: 8 mm brim and a snap-off bar, see `LAYOUT.md`.
+- BOOT and RESET can only be reached with the rear cover off (2 screws).
+- Fusion refused two small edge chamfers (one floor edge of the chassis, one short piece of the seam groove of
+  `head_rear`). Only the look is affected.
 
 ## Needs the user's approval
 
-1. The head does not have the documented 26 mm front overhang, because the camera cable is 75 mm long.
-2. The IR emitter sits behind the face plate, not on top of the head.
-3. Items outside the BOM: M1.6x3 machine x4; self-tapping M2x4 x2, M2x5 x12, M2x6 x3, M2x12 x4; M3x4 pan head
-   steel x2 with washers and ring lugs; about 45 mm of 1.0 mm steel wire; two 5x2 magnets; a microphone
-   gasket tube; glue. The repair of F1 may change one screw.
-
-## Before printing
-
-- Measure with a caliper: servo ears (limit 11.8), LCD board length (limit 28.4), battery, power switch
-  stroke, IR receiver, camera and cliff sensors.
-- Try the camera cable route with a 12.5 x 75 mm paper strip. The drawn route has 3.3 mm to spare.
-- The right lift arm must come off before the battery plug J12 can be pulled.
-
-Assembly order, screw positions and print directions: `cad/layout/LAYOUT.md`. Rebuild steps: `cad/src/README.md`.
+1. The IR emitter sits behind the face plate, not on top of the head.
+2. Items outside the BOM: screws, 1.0 mm steel wire, two 5 x 2 magnets, an XH 2-pin extension lead with an
+   inline plug pair, foam, tube, tape and glue. Quantities: `LAYOUT.md`, "Screws to buy".
 
 ## Files
 
-- `cad/vio_shell.f3d`: Fusion model
-- `cad/export/step/`: 22 parts and `vio_full_assembly.step` (no wires, screws or camera cable)
-- `cad/export/stl/`: 22 parts in print direction
-- `cad/renders/`: 13 views
+- `cad/vio_shell.f3d`: Fusion model with editable features
+- `cad/export/step/`: 25 parts and `vio_full_assembly.step` (no wires, plugs or screws)
+- `cad/export/stl/`: 25 parts in print direction
+- `cad/renders/`: 18 pictures, overview in `sheet.png`
+- `cad/layout/LAYOUT.md`: assembly, screws, printing, caliper list
+- `cad/src/README.md`: how to rebuild, export and check

@@ -564,7 +564,7 @@ def slot(C, heads):
 def face(C):
     """the plate lies lower than the rim all round it, and inside it"""
     P, H = C.B["face_plate"].tri, F.Rays(C.B["head_front"].tri)
-    x = P[..., 0].max(); front = P[np.all(P[..., 0] > x - 0.02, axis=1)].reshape(-1, 3)
+    x = P[..., 0].max(); front = P.reshape(-1, 3) * (0, 1, 1)          # outline of the whole plate: its front face alone is smaller by the chamfer
     q = front[ConvexHull(front[:, 1:]).vertices]; nxt = np.roll(q, -1, 0)                       # outline of the plate, a point every 0.5 mm
     rim, out = [], []
     for a, b in zip(q, nxt):

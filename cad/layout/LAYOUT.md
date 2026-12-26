@@ -147,7 +147,7 @@ They stand in `exceptions` of `layout.json`; the check prints them all.
 | Fit speaker | 0.1 behind | rests on three pegs, glued |
 | Fit magnets | 0.1 | exact bought size, glued |
 | Cover on chassis, `speaker_lid` in cover | 0.1 to 0.2 | lie on each other and are screwed, 0.2 seams |
-| Seen from outside | up to 4 mm2 each, speaker wire 13 | behind the open USB window: socket, plug corner, black wire. In the 0.6 gap beside the head: corner of the cell (drawn at its largest size) and its lead, up to 3 mm2. Buy black wire, blacken plug J4, black tape on the cell corner |
+| Seen from outside | up to 4 mm2 each, speaker wire 13 | behind the open USB window: socket, plug corner, black wire. In the 0.6 gap beside the head: corner of the cell (drawn at its largest size) and its lead, up to 3 mm2, and up to 2 mm2 of the camera cable. Buy black wire, blacken plug J4, black tape on the cell corner and on the outer face of the camera cable |
 
 ## Head, neck and lift (`parts_head.py`)
 | Item | Value |
@@ -175,7 +175,7 @@ The head is finished on the bench first, because J5 cannot be reached under the 
 - H7. Yoke straight down over the board, the loom of J5 leaves behind the rear edge of its plate, the pushrod leans on the edge of the board. 2 long and 2 side screws.
 - H8. Lever level, crank 0.9 outwards, tip the rod 3 deg towards the board and let its short end snap in. Press in `deck_bar`.
 - H9. Head between the cheeks from behind and above. From outside: horn (head at +11, servo in the middle) with a drop of glue in the slot, journal with its screw, gold discs.
-- H10. From behind: plug J8, camera cable into J21, solder the servo lead. Tilt test with the cover off.
+- H10. Black tape on the outer face of the camera cable where it hangs below the head. From behind: plug J8, camera cable into J21, solder the servo lead. Tilt test with the cover off.
 - H11. After the rear cover: spread the fork over crank and pin, 2 screws.
 
 ### Reasons for the exceptions of the head

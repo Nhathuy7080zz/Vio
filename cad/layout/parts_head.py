@@ -365,7 +365,7 @@ def add(ctx):
            ex("wall", "head_front", "forehead over the LCD board, 0.3 free above the board", box=[67, 71, -17, 17, 79, 83], min=0.95),
            ex("wall", "head_front", "stop in front of the camera, the glued face plate lies on it", box=[72, 74, 6, 19, 46, 57.5], min=0.85),
            ex("wall", "head_front", "between the receiver window and the screw behind the face plate", box=[71, 74, -18, -16, 48, 54], min=0.95),
-           ex("visible", "aht20", "seen through its vents", max=12), ex("visible", "w_aht_head", "seen through the vents", max=3), ex("visible", "head_horn", "blackened, 1 mm2 in the 0.6 gap beside the head", max=1.5),
+           ex("visible", "camera_cable", "deep in the 0.6 gap beside the head once the cheeks are rounded: black tape on the cable", max=2.0), ex("visible", "aht20", "seen through its vents", max=12), ex("visible", "w_aht_head", "seen through the vents", max=3), ex("visible", "head_horn", "blackened, 1 mm2 in the 0.6 gap beside the head", max=1.5),
            ex("wall", "deck_bar", "cover strip, glued in", box=[60, 75, -25, 25, 38, 43], min=0.75), ex("wall", "lift_pin", "flange only keeps the pin in", box=[44, 56, -28, -26, 32, 44], min=0.65),
            ex("wall", "neck_yoke", "rim under the heads of the side screws", box=[74, 80.3, -30, 30, 34, 42], min=0.8),
            ex("fit", "camera|face_plate", "0.3 round the lens: a larger hole would cut the edge of the plate", min=0.25), ex("fit", "camera|head_front", "0.3 round the lens, 0.4 round the block", min=0.25),

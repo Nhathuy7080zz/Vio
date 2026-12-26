@@ -1,0 +1,292 @@
+Generic 220 x 220 printer, 0.4 nozzle, 0.2 layers, 3 walls, 18 % infill. The real printer is not known.
+part                mat   size mm (print)     time             g  support  warnings
+aht_lid             PETG  19.7x18.2x3.2       3m30s         0.59     0.00  -
+battery_lid         PETG  16.1x53.0x4.4       10m26s        2.02     0.00  -
+battery_strip       PETG  11.5x26.0x2.8       3m38s         0.61     0.00  -
+board_tray          PETG  36.6x40.2x8.0       12m26s        2.18     0.31  -
+chassis             PETG  87.0x64.4x38.5      4h16m32s     40.14     7.80  1 islands; 2 holes <1.5; support hard to reach
+deck_bar            PETG  4.8x39.6x0.8        1m1s          0.20     0.00  -
+disc_left           PETG  18.0x18.0x0.8       1m19s         0.26     0.00  -
+disc_right          PETG  18.0x18.0x0.8       1m19s         0.26     0.00  -
+ear_spacer          PETG  5.8x5.6x2.3         1m4s          0.06     0.00  bed contact 21 mm2
+face_plate          PETG  29.4x44.6x1.4       7m22s         1.34     0.00  -
+head_front          PETG  37.2x51.0x7.5       42m15s        5.85     1.32  2 islands; support hard to reach
+head_journal        PETG  12.0x12.0x3.2       2m16s         0.32     0.01  bed contact 97 mm2; support hard to reach
+head_rear           PETG  41.0x51.9x29.5      2h4m49s      19.30     5.30  2 thin spots dropped; support hard to reach
+lift_crank          PETG  13.0x10.2x8.5       4m23s         0.54     0.00  1 holes <1.5; bed contact 74 mm2
+lift_fork           PETG  77.0x64.4x21.4      55m23s        8.45     2.16  bed contact 156 mm2
+lift_pin            PETG  9.2x9.2x3.9         1m52s         0.18     0.00  bed contact 64 mm2
+neck_yoke           PETG  47.8x57.8x37.3      1h50m41s     15.52     4.98  4 islands; bed contact 40 mm2
+rear_cover          PETG  48.3x64.4x43.9      3h13m2s      31.69     6.36  4 islands; 2 thin spots dropped; bed contact 228 mm2; support hard to reach
+speaker_lid         PETG  24.7x52.0x36.0      56m57s        8.98     1.94  1 flat ceilings >10 mm
+track_left          TPU   75.9x34.0x10.5      32m29s        4.09     0.00  -
+track_right         TPU   75.9x34.0x10.5      34m10s        4.09     0.00  -
+wheel_front_left    PETG  29.9x29.9x10.5      18m34s        3.92     0.00  -
+wheel_front_right   PETG  29.9x29.9x10.5      18m28s        3.97     0.00  -
+wheel_rear_left     PETG  21.9x21.9x10.5      11m53s        2.39     0.00  -
+wheel_rear_right    PETG  21.9x21.9x10.5      11m44s        2.38     0.00  -
+total 159.3 g, of which support 30.2 g (25 parts, 0 failed)
+
+## aht_lid (PETG, down tilted, robot frame)
+  contact 337 mm2, overhang past 0.3 mm per layer 0 mm2, without support 0.59 g / 3m 30s
+
+## battery_lid (PETG, down -Z, robot frame)
+  contact 743 mm2, overhang past 0.3 mm per layer 0 mm2, without support 2.02 g / 10m 26s
+  holes    d 2.39 along print z  [37.4, 0.0, 76.3] .. [37.4, 0.0, 77.3]
+
+## battery_strip (PETG, down -Z, robot frame)
+  contact 267 mm2, overhang past 0.3 mm per layer 0 mm2, without support 0.61 g / 3m 38s
+  thin     3.93 mm3  [39.4, -9.5, 78.4] .. [40.2, 9.5, 80.4]
+
+## board_tray (PETG, down -Z, robot frame)
+  contact 834 mm2, overhang past 0.3 mm per layer 214 mm2, without support 1.87 g / 9m 42s
+  supports share 1.00 way_out 1.00  [58.3, -10.8, 20.4] .. [75.5, 24.4, 22.6]
+  ceilings 224 mm2, widest circle 8.8  [61.0, -8.8, 22.7] .. [72.2, 21.1, 22.7]
+  holes    d 2.39 along print z  [38.0, -16.6, 20.5] .. [38.0, -16.6, 21.5]
+  holes    d 2.39 along print z  [38.1, 18.7, 20.5] .. [38.1, 18.7, 21.5]
+  holes    d 2.39 along print z  [63.4, 18.7, 22.7] .. [63.4, 18.7, 23.7]
+
+## chassis (PETG, down -Z, robot frame)
+  contact 3117 mm2, overhang past 0.3 mm per layer 861 mm2, without support 32.75 g / 2h 41m 54s
+  supports share 0.73 way_out 0.72  [-2.9, -36.7, 6.0] .. [56.7, 36.9, 42.0]
+  supports share 0.09 way_out 0.72  [1.1, 9.7, 6.0] .. [19.5, 29.3, 42.0]
+  supports share 0.05 way_out 0.74  [65.9, -33.1, 6.0] .. [80.3, -13.9, 37.2]
+  supports share 0.05 way_out 0.48  [77.9, -24.3, 6.0] .. [91.9, 24.5, 29.4]
+  supports share 0.04 way_out 0.43  [61.1, 16.1, 6.0] .. [78.7, 32.1, 22.8]
+  supports share 0.03 way_out 0.90  [36.3, 11.7, 8.0] .. [45.5, 29.7, 39.8]
+  islands  0.8 mm2  [38.0, 24.4, 28.8] .. [38.7, 25.6, 29.0]
+  ceilings 30 mm2, widest circle 3.6  [31.1, -23.2, 31.0] .. [42.4, -19.7, 31.0]
+  ceilings 26 mm2, widest circle 1.6  [2.0, -29.8, 34.0] .. [8.5, -13.5, 34.0]
+  ceilings 26 mm2, widest circle 1.6  [2.0, 13.5, 34.0] .. [8.5, 29.8, 34.0]
+  ceilings 2 mm2, widest circle 0.2  [66.8, 21.2, 11.7] .. [79.2, 21.4, 11.7]
+  thin     22.30 mm3  [31.1, -20.6, 31.0] .. [43.2, -19.7, 41.4]
+  thin     14.78 mm3  [0.0, -18.2, 16.6] .. [0.7, -12.3, 21.8]
+  thin     14.78 mm3  [0.0, 12.3, 16.6] .. [0.7, 18.2, 21.8]
+  thin     8.17 mm3  [72.4, -21.3, 33.6] .. [78.9, 21.3, 41.0]
+  thin     1.07 mm3  [23.6, -23.4, 11.0] .. [25.7, -22.2, 15.0]
+  thin     1.07 mm3  [28.3, -23.4, 11.0] .. [30.4, -22.2, 15.0]
+  thin     1.07 mm3  [69.6, 22.2, 15.0] .. [71.7, 23.4, 19.0]
+  thin     1.07 mm3  [74.3, 22.2, 15.0] .. [76.4, 23.4, 19.0]
+  holes    d 2.01 along print x  [85.5, 17.0, 25.6] .. [86.9, 17.0, 25.6]
+  holes    d 1.66 along print y  [15.6, -28.9, 41.5] .. [15.6, -24.7, 41.5]
+  holes    d 2.48 along print y  [73.0, -24.1, 17.0] .. [73.0, -19.5, 17.0]
+  holes    d 1.66 along print y  [77.0, -22.5, 38.0] .. [77.0, -19.7, 38.0]
+  holes    d 2.01 along print y  [22.5, -22.3, 13.0] .. [22.5, -21.3, 13.0]
+  holes    d 2.01 along print y  [31.5, -22.3, 13.0] .. [31.5, -21.3, 13.0]
+  holes    d 2.48 along print y  [27.0, 19.5, 13.0] .. [27.0, 23.9, 13.0]
+  holes    d 1.66 along print y  [77.0, 19.7, 38.0] .. [77.0, 22.5, 38.0]
+  holes    d 2.01 along print y  [68.5, 21.3, 17.0] .. [68.5, 22.3, 17.0]
+  holes    d 2.01 along print y  [77.5, 21.3, 17.0] .. [77.5, 22.3, 17.0]
+  holes    d 1.66 along print y  [15.6, 24.5, 41.5] .. [15.6, 28.7, 41.5]
+  holes    d 2.48 along print z  [16.0, -5.5, 6.1] .. [16.0, -5.5, 8.9]
+  holes    d 1.39 along print z  [13.5, -3.2, 6.1] .. [13.5, -3.2, 7.9]
+  holes    d 1.39 along print z  [13.5, 3.2, 6.1] .. [13.5, 3.2, 7.9]
+  holes    d 2.48 along print z  [16.0, 5.5, 6.1] .. [16.0, 5.5, 8.9]
+  holes    d 1.66 along print z  [38.0, -16.6, 16.5] .. [38.0, -16.6, 20.3]
+  holes    d 1.66 along print z  [38.1, 18.7, 16.5] .. [38.1, 18.7, 20.3]
+  holes    d 1.66 along print z  [63.4, 18.7, 19.5] .. [63.4, 18.7, 22.5]
+  holes    d 1.68 along print z  [68.4, -16.9, 26.3] .. [68.4, -16.9, 32.9]
+  holes    d 1.68 along print z  [68.6, 16.8, 26.3] .. [68.6, 16.8, 32.9]
+
+## deck_bar (PETG, down +Z, robot frame)
+  contact 176 mm2, overhang past 0.3 mm per layer 0 mm2, without support 0.2 g / 1m 1s
+
+## disc_left (PETG, down +Y, robot frame)
+  contact 243 mm2, overhang past 0.3 mm per layer 0 mm2, without support 0.26 g / 1m 19s
+
+## disc_right (PETG, down -Y, robot frame)
+  contact 243 mm2, overhang past 0.3 mm per layer 0 mm2, without support 0.26 g / 1m 19s
+
+## ear_spacer (PETG, down -Y, robot frame)
+  contact 21 mm2, overhang past 0.3 mm per layer 0 mm2, without support 0.06 g / 1m 4s
+  holes    d 2.40 along print z  [61.2, -16.9, 55.2] .. [61.2, -14.9, 55.2]
+
+## face_plate (PETG, down +X, robot frame)
+  contact 733 mm2, overhang past 0.3 mm per layer 0 mm2, without support 1.34 g / 7m 22s
+  thin     0.88 mm3  [73.8, 11.3, 48.0] .. [74.6, 14.5, 49.1]
+
+## head_front (PETG, down -X, robot frame)
+  contact 441 mm2, overhang past 0.3 mm per layer 445 mm2, without support 4.53 g / 28m 12s
+  supports share 1.00 way_out 0.38  [68.0, -23.2, 46.0] .. [72.6, 23.6, 80.0]
+  islands  51.3 mm2  [69.6, -7.6, 52.6] .. [69.8, 7.6, 56.0]
+  islands  5.3 mm2  [69.6, 17.5, 50.1] .. [69.8, 18.7, 54.5]
+  ceilings 178 mm2, widest circle 5.8  [72.0, -23.3, 52.7] .. [72.0, 16.3, 78.4]
+  ceilings 177 mm2, widest circle 5.2  [72.0, -23.0, 47.7] .. [72.0, 23.3, 65.9]
+  ceilings 64 mm2, widest circle 4.4  [69.7, -16.3, 76.0] .. [69.7, 16.3, 80.3]
+  ceilings 51 mm2, widest circle 3.6  [69.7, -7.6, 52.6] .. [69.7, 7.6, 56.0]
+  ceilings 12 mm2, widest circle 1.0  [71.4, 5.6, 46.7] .. [71.4, 19.6, 47.5]
+  thin     11.94 mm3  [74.4, -21.8, 47.0] .. [75.4, 21.8, 49.3]
+  thin     5.15 mm3  [74.8, -21.1, 76.4] .. [75.4, 21.1, 78.1]
+  thin     4.86 mm3  [74.8, -23.2, 49.4] .. [75.4, -21.6, 75.6]
+  thin     4.86 mm3  [74.8, 21.6, 49.4] .. [75.4, 23.2, 75.6]
+  holes    d 2.39 along print z  [68.1, -19.3, 74.7] .. [71.3, -19.3, 74.7]
+  holes    d 2.39 along print z  [68.1, -19.3, 51.3] .. [71.3, -19.3, 51.3]
+  holes    d 2.39 along print z  [68.1, 19.3, 74.7] .. [71.3, 19.3, 74.7]
+  holes    d 2.39 along print z  [68.1, 19.6, 62.5] .. [71.3, 19.6, 62.5]
+
+## head_journal (PETG, down +Y, robot frame)
+  contact 97 mm2, overhang past 0.3 mm per layer 7 mm2, without support 0.31 g / 2m 8s
+  supports share 1.00 way_out 0.30  [56.9, 26.6, 61.4] .. [61.3, 28.0, 65.8]
+  holes    d 2.39 along print z  [59.0, 24.8, 63.5] .. [59.0, 26.2, 63.5]
+
+## head_rear (PETG, down +X, robot frame)
+  contact 392 mm2, overhang past 0.3 mm per layer 532 mm2, without support 14.06 g / 1h 3m 34s
+  supports share 1.00 way_out 0.21  [40.6, -30.0, 44.9] .. [68.0, 30.8, 84.1]
+  ceilings 121 mm2, widest circle 3.8  [40.5, -21.4, 61.7] .. [40.6, 21.3, 65.4]
+  ceilings 24 mm2, widest circle 2.0  [56.6, 8.2, 81.9] .. [56.8, 20.4, 83.9]
+  ceilings 11 mm2, widest circle 1.0  [55.0, 5.6, 44.6] .. [55.0, 19.6, 45.4]
+  ceilings 7 mm2, widest circle 0.4  [67.5, -16.3, 80.1] .. [67.5, 16.3, 80.3]
+  ceilings 4 mm2, widest circle 0.4  [46.9, 1.4, 49.5] .. [46.9, 22.0, 49.8]
+  lost     0.40 mm3  [40.2, 23.5, 50.2] .. [44.6, 24.0, 58.1]
+  lost     0.20 mm3  [39.6, 23.6, 58.2] .. [40.2, 24.1, 60.6]
+  thin     4.55 mm3  [46.2, 7.2, 69.2] .. [60.6, 23.4, 80.5]
+  thin     4.30 mm3  [39.4, 22.6, 49.5] .. [45.2, 24.4, 62.8]
+  thin     3.05 mm3  [45.6, 6.2, 68.8] .. [61.6, 22.7, 81.5]
+  thin     1.78 mm3  [54.0, 8.0, 83.0] .. [55.4, 21.0, 83.7]
+  thin     1.76 mm3  [51.8, 8.0, 80.6] .. [53.2, 20.6, 81.3]
+  thin     1.30 mm3  [54.2, 8.0, 81.4] .. [55.6, 20.6, 81.9]
+  thin     1.05 mm3  [51.4, 8.0, 82.5] .. [52.8, 20.6, 83.0]
+  thin     0.73 mm3  [49.2, -23.5, 68.7] .. [50.8, -14.9, 69.4]
+  holes    d 1.69 along print y  [61.2, -23.4, 55.2] .. [61.2, -17.2, 55.2]
+  holes    d 1.66 along print y  [59.0, 21.2, 63.5] .. [59.0, 24.6, 63.5]
+  holes    d 1.66 along print z  [63.5, -19.3, 51.3] .. [67.9, -19.3, 51.3]
+  holes    d 1.66 along print z  [63.5, -19.3, 74.7] .. [67.9, -19.3, 74.7]
+  holes    d 1.66 along print z  [63.5, 19.3, 74.7] .. [67.9, 19.3, 74.7]
+  holes    d 1.66 along print z  [63.5, 19.6, 62.5] .. [67.9, 19.6, 62.5]
+
+## lift_crank (PETG, down -Y, robot frame)
+  contact 74 mm2, overhang past 0.3 mm per layer 0 mm2, without support 0.54 g / 4m 23s
+  holes    d 1.23 along print z  [43.1, 22.0, 34.2] .. [43.1, 23.8, 34.2]
+  holes    d 1.69 along print z  [50.0, 23.2, 38.3] .. [50.0, 30.2, 38.3]
+
+## lift_fork (PETG, down -Z, robot frame)
+  contact 156 mm2, overhang past 0.3 mm per layer 139 mm2, without support 6.51 g / 30m 48s
+  supports share 1.00 way_out 0.93  [45.7, -36.7, 33.8] .. [124.5, 36.9, 48.8]
+  holes    d 2.39 along print y  [50.0, -32.1, 38.3] .. [50.0, -31.1, 38.3]
+  holes    d 2.39 along print y  [50.0, 31.1, 38.3] .. [50.0, 32.1, 38.3]
+
+## lift_pin (PETG, down +Y, robot frame)
+  contact 64 mm2, overhang past 0.3 mm per layer 0 mm2, without support 0.18 g / 1m 52s
+  holes    d 1.67 along print z  [50.0, -30.2, 38.3] .. [50.0, -26.6, 38.3]
+
+## neck_yoke (PETG, down +X, robot frame)
+  contact 40 mm2, overhang past 0.3 mm per layer 363 mm2, without support 10.61 g / 55m 51s
+  supports share 1.00 way_out 0.82  [45.0, -33.4, 28.5] .. [80.2, 33.4, 77.3]
+  islands  46.6 mm2  [77.6, -19.4, 39.8] .. [77.8, 19.4, 41.0]
+  islands  13.1 mm2  [74.8, -28.8, 61.0] .. [75.0, -26.1, 66.0]
+  islands  13.1 mm2  [74.8, 26.1, 61.0] .. [75.0, 28.8, 66.0]
+  islands  0.2 mm2  [55.0, -28.1, 63.3] .. [55.2, -26.1, 63.4]
+  ceilings 82 mm2, widest circle 2.7  [58.4, -26.1, 41.0] .. [58.4, 26.1, 46.8]
+  ceilings 47 mm2, widest circle 1.2  [77.9, -19.4, 39.8] .. [77.9, 19.4, 41.0]
+  ceilings 35 mm2, widest circle 1.4  [71.2, -14.9, 38.6] .. [71.2, 14.6, 39.8]
+  ceilings 32 mm2, widest circle 3.2  [50.4, 9.4, 41.0] .. [50.4, 24.0, 44.1]
+  ceilings 30 mm2, widest circle 0.8  [65.9, -18.8, 40.2] .. [65.9, 18.8, 41.0]
+  ceilings 26 mm2, widest circle 2.4  [74.6, -28.4, 48.5] .. [75.1, -26.1, 59.6]
+  ceilings 26 mm2, widest circle 2.4  [74.6, 26.1, 48.5] .. [75.1, 28.4, 59.6]
+  thin     1.65 mm3  [46.6, -28.0, 67.4] .. [70.6, -26.1, 79.6]
+  thin     0.93 mm3  [45.6, -28.9, 59.3] .. [55.2, -26.1, 72.6]
+  thin     0.70 mm3  [47.4, 26.1, 74.6] .. [70.6, 26.3, 79.6]
+  thin     0.69 mm3  [57.0, 23.5, 35.0] .. [80.2, 23.8, 35.2]
+  thin     0.68 mm3  [47.6, -26.3, 31.8] .. [70.6, -26.1, 34.9]
+  thin     0.68 mm3  [47.6, 26.1, 31.8] .. [70.6, 26.3, 34.9]
+  thin     0.46 mm3  [50.6, -28.9, 68.2] .. [66.0, -28.7, 72.9]
+  thin     0.44 mm3  [65.6, -23.9, 35.0] .. [80.2, -23.5, 35.2]
+  holes    d 2.39 along print x  [68.5, 16.8, 34.7] .. [68.5, 16.8, 38.3]
+  holes    d 2.40 along print x  [68.4, -17.0, 34.7] .. [68.4, -17.0, 38.3]
+  holes    d 2.40 along print y  [77.0, -27.2, 38.0] .. [77.0, -23.6, 38.0]
+  holes    d 2.40 along print y  [77.0, 23.6, 38.0] .. [77.0, 27.0, 38.0]
+
+## rear_cover (PETG, down -Z, robot frame)
+  contact 228 mm2, overhang past 0.3 mm per layer 709 mm2, without support 25.59 g / 2h 4m 13s
+  supports share 1.00 way_out 0.31  [1.1, -36.7, 37.0] .. [51.5, 36.9, 76.0]
+  islands  53.7 mm2  [27.5, -7.0, 41.2] .. [36.5, 28.0, 41.4]
+  islands  20.9 mm2  [20.6, -23.4, 41.4] .. [25.5, -18.7, 41.6]
+  islands  20.9 mm2  [20.6, 18.7, 41.4] .. [25.5, 23.4, 41.6]
+  islands  5.1 mm2  [11.3, -12.8, 49.4] .. [11.5, 12.8, 49.6]
+  ceilings 110 mm2, widest circle 6.6  [28.6, -32.2, 39.9] .. [43.2, -20.5, 39.9]
+  ceilings 54 mm2, widest circle 1.8  [27.5, -7.0, 41.1] .. [36.5, 28.0, 41.1]
+  ceilings 44 mm2, widest circle 2.4  [4.3, -9.2, 60.8] .. [6.7, 9.2, 60.8]
+  ceilings 40 mm2, widest circle 2.2  [35.3, -28.0, 52.0] .. [37.3, -7.0, 52.0]
+  ceilings 40 mm2, widest circle 2.6  [6.8, -8.1, 64.4] .. [9.3, 8.1, 64.4]
+  ceilings 36 mm2, widest circle 2.8  [9.5, -6.9, 68.0] .. [12.1, 6.9, 68.0]
+  ceilings 35 mm2, widest circle 2.2  [2.4, -8.1, 57.2] .. [4.6, 8.1, 57.2]
+  ceilings 29 mm2, widest circle 2.8  [29.0, -29.8, 72.5] .. [43.4, -26.5, 72.5]
+  lost     0.57 mm3  [29.0, -27.2, 77.2] .. [39.0, -26.7, 78.6]
+  lost     0.48 mm3  [29.0, 26.7, 77.2] .. [38.8, 27.2, 78.6]
+  thin     12.70 mm3  [25.1, -27.5, 76.8] .. [42.3, 27.5, 80.2]
+  thin     9.15 mm3  [11.9, -11.8, 51.0] .. [20.9, 11.8, 73.0]
+  thin     9.08 mm3  [36.7, -20.5, 37.0] .. [42.3, -19.7, 41.2]
+  thin     6.58 mm3  [10.8, -12.8, 49.4] .. [21.2, 12.8, 74.2]
+  thin     2.48 mm3  [42.2, 26.1, 37.0] .. [48.0, 29.4, 79.2]
+  thin     2.36 mm3  [42.4, -29.4, 41.2] .. [48.0, -26.1, 79.2]
+  thin     0.94 mm3  [28.7, -26.7, 41.2] .. [29.0, -26.5, 72.4]
+  thin     0.90 mm3  [42.4, -32.2, 51.2] .. [48.0, -28.8, 78.0]
+  holes    d 2.39 along print y  [15.6, -30.5, 41.5] .. [15.6, -29.3, 41.5]
+  holes    d 2.39 along print y  [15.6, 29.1, 41.5] .. [15.6, 30.3, 41.5]
+  holes    d 1.66 along print z  [22.8, -21.0, 41.3] .. [22.8, -21.0, 46.3]
+  holes    d 1.66 along print z  [22.8, 21.0, 41.3] .. [22.8, 21.0, 46.3]
+  holes    d 1.66 along print z  [37.4, 0.0, 72.5] .. [37.4, 0.0, 75.9]
+
+## speaker_lid (PETG, down -Z, robot frame)
+  contact 577 mm2, overhang past 0.3 mm per layer 468 mm2, without support 7.14 g / 35m 57s
+  supports share 1.00 way_out 0.93  [7.4, -19.3, 39.9] .. [25.8, 20.3, 71.9]
+  ceilings 368 mm2, widest circle 14.0  [11.9, -13.4, 49.0] .. [25.7, 13.4, 49.0]
+  ceilings 76 mm2, widest circle 3.0  [22.9, -13.3, 72.0] .. [25.7, 13.3, 72.0]
+  ceilings 2 mm2, widest circle 0.2  [36.4, -25.7, 41.0] .. [36.5, -7.3, 41.0]
+  thin     2.78 mm3  [12.9, -10.6, 51.3] .. [19.8, 10.6, 68.1]
+  thin     2.65 mm3  [15.4, -10.6, 53.7] .. [22.4, 10.6, 70.7]
+  thin     1.04 mm3  [25.8, -26.0, 39.9] .. [26.0, -25.8, 74.5]
+  thin     1.04 mm3  [25.8, 25.8, 39.9] .. [26.0, 26.0, 74.5]
+  thin     1.00 mm3  [27.2, -26.0, 41.1] .. [27.4, -25.8, 74.5]
+  thin     1.00 mm3  [27.2, 25.8, 41.1] .. [27.4, 26.0, 74.5]
+  thin     0.70 mm3  [12.1, -16.0, 49.5] .. [21.7, -14.6, 72.9]
+  thin     0.70 mm3  [12.1, 14.6, 49.5] .. [21.7, 16.0, 72.9]
+  holes    d 2.40 along print z  [22.9, -21.0, 40.0] .. [22.9, -21.0, 41.0]
+  holes    d 2.40 along print z  [22.9, 21.0, 40.0] .. [22.9, 21.0, 41.0]
+  holes    d 1.89 along print z  [22.8, 8.0, 49.0] .. [22.8, 8.0, 50.2]
+
+## track_left (TPU, down -Y, robot frame)
+  contact 252 mm2, overhang past 0.3 mm per layer 0 mm2, without support 4.09 g / 32m 29s
+  ceilings 35 mm2, widest circle 0.4  [16.0, 27.8, 2.0] .. [87.9, 27.8, 32.0]
+  ceilings 34 mm2, widest circle 0.4  [16.2, 28.0, 2.2] .. [87.7, 28.0, 31.8]
+  ceilings 34 mm2, widest circle 0.4  [16.4, 28.2, 2.4] .. [87.5, 28.2, 31.6]
+  ceilings 34 mm2, widest circle 0.4  [16.6, 28.3, 2.6] .. [87.3, 28.3, 31.4]
+  ceilings 34 mm2, widest circle 0.4  [16.8, 28.5, 2.8] .. [87.1, 28.5, 31.2]
+  ceilings 33 mm2, widest circle 0.4  [17.0, 28.7, 3.0] .. [86.9, 28.7, 31.0]
+  thin     0.92 mm3  [15.0, 24.4, 17.7] .. [15.4, 34.8, 18.3]
+  thin     0.91 mm3  [87.8, 24.4, 9.2] .. [88.2, 34.8, 9.8]
+  thin     0.82 mm3  [19.9, 24.4, 23.6] .. [20.5, 34.8, 24.0]
+  thin     0.82 mm3  [23.6, 24.4, 0.4] .. [23.9, 34.8, 1.0]
+  thin     0.82 mm3  [88.9, 24.4, 21.0] .. [89.5, 34.8, 21.3]
+  thin     0.82 mm3  [18.4, 24.4, 3.1] .. [18.8, 34.8, 3.8]
+  thin     0.81 mm3  [77.5, 24.4, 0.7] .. [78.2, 34.8, 1.2]
+  thin     0.81 mm3  [15.7, 24.4, 19.4] .. [16.3, 34.8, 19.8]
+
+## track_right (TPU, down +Y, robot frame)
+  contact 252 mm2, overhang past 0.3 mm per layer 0 mm2, without support 4.09 g / 34m 10s
+  ceilings 35 mm2, widest circle 0.4  [16.0, -27.8, 2.0] .. [87.9, -27.8, 32.0]
+  ceilings 34 mm2, widest circle 0.4  [16.2, -28.0, 2.2] .. [87.7, -28.0, 31.8]
+  ceilings 34 mm2, widest circle 0.4  [16.4, -28.2, 2.4] .. [87.5, -28.2, 31.6]
+  ceilings 34 mm2, widest circle 0.4  [16.6, -28.3, 2.6] .. [87.3, -28.3, 31.4]
+  ceilings 34 mm2, widest circle 0.4  [16.8, -28.5, 2.8] .. [87.1, -28.5, 31.2]
+  ceilings 33 mm2, widest circle 0.4  [17.0, -28.7, 3.0] .. [86.9, -28.7, 31.0]
+  thin     0.92 mm3  [23.6, -34.8, 0.4] .. [23.9, -24.4, 1.0]
+  thin     0.82 mm3  [18.4, -34.8, 3.1] .. [18.8, -24.4, 3.8]
+  thin     0.81 mm3  [19.7, -34.8, 2.1] .. [20.3, -24.4, 2.5]
+  thin     0.81 mm3  [77.5, -34.8, 0.7] .. [78.2, -24.4, 1.2]
+  thin     0.80 mm3  [25.1, -34.8, 0.1] .. [25.8, -24.4, 0.6]
+  thin     0.72 mm3  [15.7, -34.8, 19.4] .. [16.5, -24.4, 19.8]
+  thin     0.72 mm3  [19.9, -34.8, 23.6] .. [20.4, -24.4, 24.0]
+  thin     0.72 mm3  [18.5, -34.8, 22.3] .. [18.9, -24.4, 22.9]
+
+## wheel_front_left (PETG, down -Y, robot frame)
+  contact 658 mm2, overhang past 0.3 mm per layer 4 mm2, without support 3.92 g / 18m 34s
+
+## wheel_front_right (PETG, down +Y, robot frame)
+  contact 656 mm2, overhang past 0.3 mm per layer 0 mm2, without support 3.97 g / 18m 28s
+
+## wheel_rear_left (PETG, down -Y, robot frame)
+  contact 341 mm2, overhang past 0.3 mm per layer 0 mm2, without support 2.39 g / 11m 53s
+
+## wheel_rear_right (PETG, down +Y, robot frame)
+  contact 343 mm2, overhang past 0.3 mm per layer 4 mm2, without support 2.38 g / 11m 44s
