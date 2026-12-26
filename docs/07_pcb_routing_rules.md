@@ -30,13 +30,14 @@ Checks: **DRC** is `kicad-cli pcb drc` with `pcb/Vio.kicad_pro` and `pcb/Vio.kic
 | 6 | F.Cu runs mostly horizontal, B.Cu mostly vertical. | SCAA | Style statistics |
 | 7 | No signal on In1 or In2. In2 is one ground plane without cuts. In1 is the +3V3 plane with power areas in straight bands. | DLJ, SCAA | Style 6 |
 | 8 | Bus lines of one group run side by side with 0.35 mm pitch (0.2 mm gap). | SCAA | View |
+| 20 | A fast signal on F.Cu does not cross the edge of a power area on In1. If it has to, the crossing is listed in the report. | SCAA, TDX | View of F.Cu over In1 |
 | 9 | USB D+ and D- are a pair: 0.23 mm wide, 0.15 mm apart, vias side by side, ground on the next layer all the way. | SCAA, TDX | DRC, view |
 
 ## Vias
 
 | # | Rule | Source | Check |
 |---|---|---|---|
-| 10 | No via inside or touching an SMD pad. | Request | Style 5 |
+| 10 | No via inside or touching an SMD pad. Thermal vias in exposed pads are allowed. Under U1 the thermal vias still go between the sub-pads, so that they do not draw solder away. | Request | Style 5 |
 | 11 | Vias stand in rows and columns. | Request | Style statistics |
 | 12 | Every ground and +3V3 pad has its own via next to it. | SCAA, DLJ | DRC, router |
 | 13 | A power path that changes layer has at least one 0.3 mm via per ampere. | TDX | Resistance solver |
@@ -47,7 +48,9 @@ Checks: **DRC** is `kicad-cli pcb drc` with `pcb/Vio.kicad_pro` and `pcb/Vio.kic
 |---|---|---|---|
 | 14 | Battery, 5 V, 3.3 V and motor supply run in copper areas with straight edges and 45 degree corners, not in tracks. | DLJ, TDX | View |
 | 15 | Switch nodes stay on B.Cu, short, and away from the feedback pins. | TDX | `rules.py` |
-| 16 | No unconnected copper. | DLJ | DRC, zone setting |
+| 16 | No unconnected copper, and no open connection on a power net. | DLJ | DRC, `open_power.py` |
+| 21 | Converter loops are short: diode, inductor and capacitors within 5 mm of the converter pins. | TDX | `rules.py` |
+| 22 | A decoupling capacitor sits next to its pin, the smallest value closest, with its own ground via. | SCAA, TDX | View |
 
 ## Silkscreen
 
@@ -55,4 +58,4 @@ Checks: **DRC** is `kicad-cli pcb drc` with `pcb/Vio.kicad_pro` and `pcb/Vio.kic
 |---|---|---|---|
 | 17 | References are 0.8 mm high with a 0.15 mm stroke. They read from the bottom or from the right. | Request | `check_silk.py` |
 | 18 | No text on a pad, on a via, on a part body or on another text. | DLJ, request | `check_silk.py`, DRC |
-| 19 | Pin 1 and polarity marks stay visible next to the part. | DLJ | View |
+| 19 | Pin 1 and polarity marks and all port labels stay visible next to the part. | DLJ, request | View |
