@@ -1,5 +1,9 @@
 # Handoff: clean re-route of the main PCB (paused on 2026-12-26)
 
+> **Outdated plan.** After this handoff was written, the user announced changes to parts and architecture, so the PCB will be partly redone in a new session. Take the new parts, placement and pin map from there first.
+>
+> Still useful: `docs/07_pcb_routing_rules.md`, `pcb/tools/check_routing.py`, `open_power.py`, the router and the traps in section 10. Tied to the old placement: all coordinates in `power.py`, the net groups and widths in `export9.py`, the fault list in section 5 and the questions in section 7.
+
 ## 1. Where it stands
 
 **The board file has not changed.** `pcb/Vio.kicad_pcb` is still the audited layout of commit `9dd818f` (DRC 0 errors, 0 unconnected, 0 parity). The re-route exists only as scripts, a rule list and preview pictures. There is no new board to look at in KiCad yet, and nothing here is ready to order.
