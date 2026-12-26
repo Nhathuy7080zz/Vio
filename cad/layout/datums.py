@@ -9,7 +9,7 @@ FX = 75.5                             # face plane X at tilt 0
 HW = 25.5                             # half width of the head
 HEAD = [-22.0, 0.0, 45.0]
 SERVO_DEG = 105.0                     # head servo: direction of the body seen from the shaft (0 = +X, 90 = up)
-LIP_DEG = 128.0                       # the back ends here on the barrel (side view angle)
+LIP_DEG = 131.5                       # the back ends here on the barrel (side view angle)
 # ---------------------------------------------------------------- layers beside the head, |Y|
 CK0, CK1 = 26.1, 28.9                 # cheeks: side walls of the neck, carry head pivot and lift pivot
 AR0, AR1 = 29.5, 32.2                 # lift arms
@@ -18,7 +18,7 @@ CK_R, COVER_R = 16.1, 16.4            # cheek disc about the head pivot; edge of
 DISC_R = 9.0                          # gold disc, ends at |Y| 29.0
 # ---------------------------------------------------------------- hull of the back
 HULL = [[0, 24], [0, 55, 30], [16, 77.0, 30], [46, 81.2], [70, 84.4], [70, 24]]      # side view, before cuts
-HULL_RSIDE, HULL_RPLAN = 9.5, 17.0    # rounding of the long upper edges; rear corners in plan
+HULL_RSIDE = HULL_RPLAN = 11.0          # one radius for the long upper edges and the rear corners: a single smooth surface without a crease
 SPLIT_Z = 37.0                        # chassis / rear cover for X 0..45
 # ---------------------------------------------------------------- board, battery, speaker
 BZ0, BZ1 = 33.0, 34.6                 # board battery face / upper face

@@ -98,6 +98,8 @@ MGZ = 19.2                            # magnets: lowest place on the flat part o
 CLF, CLR = 80.8, 16.0                 # cliff sensors X
 CHX = 57.0                            # the chest is open on top from here on
 CHZ = DECK_Z0 - 0.2                   # its walls end here, the neck plate closes it
+CHR = 72.4                            # in front of this the chest is rounded up to its top, |Y| > TNG is chassis, the middle a tongue of the neck plate
+TNG = 19.6
 SWX = 48.35                           # slide switch: middle of the body
 TOFX, TOFZ = 81.7, 28.0               # middle of the ToF module (0.7 back and 1.8 down: it must fit behind the rounded chest)
 TREAD = dict(lug_height=0.8, lug_pitch=6.0, lug_width=2.5, lugs_inside_tread_radius=True, rib_width=2.4, rib_height=1.2, groove_width=3.2, groove_depth=1.55)
@@ -137,7 +139,7 @@ bought("speaker", [spk_cyl(0, -4.3, 10.0)], 4.0, color=(30, 30, 30))
 CLIFF = (("cliff_front_left", CLF, 15.0), ("cliff_front_right", CLF, -15.0), ("cliff_rear_left", CLR, 15.0), ("cliff_rear_right", CLR, -15.0))
 for nm, x, y in CLIFF: bought(nm, [box(x - 2.9, x + 2.9, y - 5.1, y + 5.1, 4.0, 11.0)], 0.8, color=(10, 10, 10))
 bought("slide_switch", [box(SWX - 6.35, SWX + 6.35, -17.9, -11.2, 8.0, 14.4), box(SWX - 4.85, SWX + 4.85, -15.2, -13.9, 14.4, 19.2),
-                        box(SWX - 1.5, SWX + 1.5, -15.8, -13.3, 3.0, 8.0)], 1.5, color=(200, 60, 40))
+                        box(SWX - 1.5, SWX + 1.5, -15.8, -13.3, 3.0, 8.0)], 1.5, color=(34, 34, 37))
 for nm, s in (("dock_screw_left", 1), ("dock_screw_right", -1)):
     bought(nm, [zcyl(DX, s * DY, 3.0, 5.0, 2.75), zcyl(DX, s * DY, 5.0, 6.0, 3.0), box(13.0, DX, s * 2.4, s * (DY + 1.2), 5.5, 6.0),
                 zcyl(DX, s * DY, 6.0, 9.0, 1.25)], 0.8, um=True, color=(200, 200, 205),
@@ -185,7 +187,7 @@ def plan(d, z0=-20.0, z1=130.0):
     w = HW - d; return rprism("XY", [[d, -w, HULL_RPLAN - d], [95, -w], [95, w], [d, w, HULL_RPLAN - d]], z0, z1, 0.05)
 def hull(d=0.0):
     """the whole back, d inside its outer skin"""
-    return isect(rprism("XZ", hull_profile(d), -(HW - d), HW - d, HULL_RSIDE - d, only=[[-1, 60, 20, 100]]), plan(d))
+    return rprism("XZ", hull_profile(d), -(HW - d), HW - d, HULL_RSIDE - d, only=[[-1, 60, 20, 100]])
 def hull_z(x, d=0.0):
     """height of the top line of the back at x, d inside the skin"""
     q = [p for p in round_poly(hull_profile(d), 64)]
@@ -207,7 +209,8 @@ CHEEK_FREE = [[42.2, 36.2], [42.2, 37.2], [47.5, 51.4], [60, 60], [95, 60], [95,
 
 # chest: rounded front of the chassis; its upper end is the neck plate of HEAD
 CHEST_R = 4.5
-CHEST_OUT = rprism("XZ", [[30, -20], [87, -20], [87, 34, 9], [78.96, DECK_Z1, 7], [30, DECK_Z1]], -TO, TO, CHEST_R)
+CHEST_PTS = [[30, -20], [87, -20], [87, 34, 9], [78.96, DECK_Z1, 7], [30, DECK_Z1]]
+CHEST_OUT = rprism("XZ", CHEST_PTS, -TO, TO, CHEST_R)
 SLOPE = (DECK_Z1 - 34) / (87 - 78.96)
 CHEST_IN = rprism("XZ", [[40, -20], [85, -20], [85, 33.09, 7], [85 - (60 - 33.09) / SLOPE, 60], [40, 60]], -TI, TI, 4.0)
 FLOOR = [[0, 13.5, 6], [7.5, 6, 6], [87, 6, 3], [87, 60], [0, 60]]
@@ -215,8 +218,8 @@ def tub_plan(d): return rprism("XY", [[d, -(TO - d), 7 - d], [60, -(TO - d)], [6
 
 fender_side = [[-1, FL(-1)], [FENDX, FL(FENDX)], [FENDX, RIM], [-1, RIM]]
 tub = [isect(tub_plan(0), xz(FLOOR, -40, 40), box(-1, 60, -30, 30, 0, RIM)),
-       isect(CHEST_OUT, xz(FLOOR, -40, 40), xz([[55, 0], [90, 0], [90, 50], [78.2, 50], [78.2, CHZ], [55, CHZ]], -30, 30)),      # its front rises to the full outline, the neck plate ends behind the crest
-       isect(xz([[55, 30], [81.8, 30], [81.8, 38.53], [80.56, CHZ], [55, CHZ]], -TO, TO), box(50, 81.8, -30, 30, 0, 50))]                                          # straight walls under the neck plate
+       isect(CHEST_OUT, xz(FLOOR, -40, 40), xz([[55, 0], [90, 0], [90, 50], [CHR, 50], [CHR, CHZ], [55, CHZ]], -30, 30)),      # rounded from CHR on; a tongue of the neck plate closes its middle
+       box(55, CHR, -TO, TO, 30, CHZ)]                                          # straight walls under the neck plate
 fenders = isect(plan(0), xz(fender_side, -40, 40))
 
 # ================================================================ chassis
@@ -224,12 +227,12 @@ def cav_fender(d, z1, x1=42.4): return isect(plan(d), xz([[-1, FL(-1) + 1.6], [x
 cavity = [isect(tub_plan(2.0), xz([[2, 14.33], [8.33, 8], [100, 8], [100, 60], [2, 60]], -40, 40)),
           isect(CHEST_IN, box(44, 90, -30, 30, 8, 60)), cav_fender(SKIN, 60)]
 # inner lip that centres the rear cover: both rear corners, and the right side in front of the cover screw. Not behind the antenna
-def rim_lip(s, d0, d1, z0, z1, y0=13.5, x1=11.3):
+def rim_lip(s, d0, d1, z0, z1, y0=13.5, x1=8.5):
     r = [HULL_RPLAN - d for d in (d0, d1)]; t = [math.pi / 2 * i / 10 for i in range(11)]; c = (HULL_RPLAN, HW - HULL_RPLAN)
     a = [[d0, y0]] + [[c[0] - r[0] * math.cos(q), c[1] + r[0] * math.sin(q)] for q in t]
     b = [[d1, y0]] + [[c[0] - r[1] * math.cos(q), c[1] + r[1] * math.sin(q)] for q in t]
     return isect(xy(mirror(a + b[::-1], s), z0, z1), box(-1, x1, -40, 40, z0, z1))
-lips = [rim_lip(s, *q) for s in (1, -1) for q in ((1.9, 3.4, 34.0, 36.8), (2.2, 3.4, 36.7, 38.8))]
+lips = [rim_lip(s, *q) for s in (1, -1) for q in ((1.9, 3.4, 34.0, 36.8), (2.2, 3.4, 36.7, 38.8))]      # they end at X 8.5: the cover still has to slide
 lips += [box(17.5, 27.4, -(HW - 1.9), -(HW - 3.4), 34.0, 36.8), box(20.0, 24.4, -(HW - 2.2), -(HW - 3.4), 36.7, 38.2)]
 # USB socket: a tidy tunnel from the skin to the board edge; its roof belongs to the rear cover
 UX0, UX1, UZ0, UZ1 = 28.9, 42.4, 32.2, 39.9
@@ -260,11 +263,11 @@ cover_post = [xz([[CP0, FL(CP0) + 0.5], [CP1, FL(CP1) + 0.5], [CP1, z], [CP0, z]
 # front hold-down of the rear cover: noses that its tongues slide under during the last 3 mm
 hooks = [xz([[40.4, FL(40.4) + 1], [41.9, FL(41.9) + 1], [41.9, 41.4], [38.4, 41.4], [38.4, 40.0], [40.4, 40.0]], 27.1, 29.0),
          xz([[42.6, 30], [44.9, 30], [44.9, 42.7], [40.5, 42.7], [40.5, 41.4], [42.6, 41.4]], -20.4, -23.4)]
-YSX, YSZ = 79.0, 38.0                                                          # screws of the neck yoke, along Y through the cheek foot into the chest wall
+YSX, YSZ = 77.0, 38.0                                                          # screws of the neck yoke, along Y through the cheek foot into the chest wall
 hub_fill = [xz([[42.0, FL(42.0) + 0.1], [47.3, FL(47.3) + 0.1], [47.3, 36.2], [42.0, 36.2]], s * 23.0, s * 29.1) for s in (1, -1)]      # closes the gap up to the foot of the cheek, under the arm hub
 hub_fill += [xz([[47.2, FL(47.2) + 0.1], [56.0, FL(56) + 0.1], [56.0, 35.0], [47.2, 35.0]], s * 24.5, s * 25.8) for s in (1, -1)]      # curtain behind the foot: hides the board
 hub_fill += [xz([[38.0, FL(38) - 0.75], [47.3, FL(47.3) - 0.75], [47.3, FL(47.3) + 0.3], [38.0, FL(38) + 0.3]], 24.4, 25.6)]      # and the pushrod
-yoke_boss = [isect(CHEST_OUT, wedge(76.2, 81.8, s, 19.4, 35.2, CHZ, 23.3)) for s in (1, -1)]
+yoke_boss = [isect(CHEST_OUT, wedge(CHR, 80.0, s, TNG, 35.2, 45, 23.3)) for s in (1, -1)]      # thick upper edge of the chest, holds these screws
 # audio module: its left edge stands in a groove of the wall, the rest is glued to the upright plate of board_tray
 audio_rib = [wedge(AUX - 1.6, AUX - 0.4, 1, 17.2, 27.4, 31.0, 21.6), wedge(AUX + 5.4, AUX + 6.6, 1, 17.8, 30.1, 34.4, 21.6)]
 # ToF: its ears lie on ledges and are pushed forward against ribs of the front wall; the slope of the ribs sets the 4 degrees
@@ -290,7 +293,7 @@ cuts += [zcyl(DX, s * DY, 5, 9.2, 1.25) for s in (1, -1)] + [zcyl(LEAD0[0], s * 
 cuts += [xcyl(s * 15, MGZ, 0.7, 4.0, 2.6) for s in (1, -1)]
 TWZ = TOFZ - 1.6                                                               # ToF window
 cuts += [yz([[-4.2, TWZ - 3.2, 1.6], [4.2, TWZ - 3.2, 1.6], [4.2, TWZ + 3.2, 1.6], [-4.2, TWZ + 3.2, 1.6]], 84.0, 90), xcyl(*MIC, AUX + 5.3, 85.5, 2.35), xcyl(*MIC, 85, 88, 1.0)]
-cuts += [box(70.0, 77.9, -19.39, 19.39, 38.75, 41)]                                # room over the upper edge of the audio module
+cuts += [box(70.0, 77.9, -19.39, 19.39, 38.75, 41), box(70, 78.2, -TNG, TNG, CHZ, 50)]      # room over the upper edge of the audio module; the tongue of the neck plate
 cuts += [zcyl(68.51, 16.79, 26.2, 34, 0.85), zcyl(68.39, -16.98, 26.2, 34, 0.85)]
 cuts += [zcyl(x, y, z - 5.2, z, 0.85) for x, y, z in TRAY]
 cuts += [ycyl(CSX, CSZ, s * 23.8, s * 30, 0.85) for s in (1, -1)]
@@ -327,7 +330,7 @@ for s in (1, -1):
     cov += [inner(arc_band(PX, PZ, COVER_R - 0.3, 18.0, 126, 231, s * 26.1, s * 31)), inner(xz([[46.6, 50.6], [49.5, 50.6], [46.2, 43.0], [44.0, 42.6]], s * 29.2, s * 31), box(40, 60, -40, 40, RIM, 90)),
             inner(arc_band(LP[0], LP[1], 6.0, 7.8, 128, 200, s * 29.2, s * 31), box(40, 60, -40, 40, RIM, 90))]
     cov += [inner(box(LX1 + 0.2, 46.0, s * EW0, s * 31, 72.5, 90))]                 # solid shoulder beside the lid
-    cov += [inner(box(LX0 - 1.6, LX1 + 0.3, s * 24.6, s * 31, 74.8, 90))]
+    cov += [inner(box(LX0 - 1.6, LX1 + 0.3, s * 22.9, s * 31, 74.8, 90))]
     cov += [inner(ycyl(CSX, CSZ, s * 29.1, s * 31, 3.9))]                       # screw boss
 cov += [inner(box(36.4, 40.2, 27.7, 31, 38.4, 39.8)),                              # left tongue
         inner(box(UX0 - 0.3, 43.3, -26.9, -31, UZ1, UZ1 + 1.2)), box(36.7, 42.3, -19.7, -27.0, UZ1, UZ1 + 1.2),      # roof of the USB tunnel; its front edge is the right tongue
@@ -344,7 +347,7 @@ cov += [inner(xz([spk(-11.4, 0.5), lo, [lo[0] - 20, lo[1] - 20], [lo[0] - 20, lo
         inner(front_half, xz([[dx1 + 3, dz1 - 3], [dx1 - 20, dz1 + 20], [dx1 - 20, dz1 + 18.3], [dx1 + 3, dz1 - 4.7]], -DW - 0.1, DW + 0.1))]
 
 # battery lid: drops into a pocket on the top of the back; dark strip, one screw deep in the strip
-BLX0, BLX1, BLY = 26.1, 42.2, 26.9
+BLX0, BLX1, BLY = 26.1, 42.2, 26.5
 LSX = 37.4                                                                     # its screw
 def lid_plan(g): return [[BLX0 - g, -BLY - g, 4 + g], [BLX1 + g, -BLY - g, 4 + g], [BLX1 + g, BLY + g, 4 + g], [BLX0 - g, BLY + g, 4 + g]]
 STRIP = [28.7, 40.2, 13.0]
@@ -355,7 +358,7 @@ def lid_side(g):
     """side view of the lid (g = gap round it): flat underside, slope at the front parallel to the head socket"""
     x = lambda z: 40.2 + (z - LIDZ) * 2.0 / 2.3 + 1.325 * g
     return [[BLX0 - 1, LIDZ - g / 2], [x(LIDZ - g / 2), LIDZ - g / 2], [BLX1 + g, LIDZ + (BLX1 + g - x(LIDZ)) * 1.15], [BLX1 + g, 100], [BLX0 - 1, 100]]
-LSZ = round(STZ - 0.15, 2)                                                     # seat of the screw head: deep in the strip
+LSZ = round(hull_z(LSX) - 1.45, 2)                                             # seat of the screw head: on the strip, its top just under the surface
 GRZ = 60.0                                                                     # speaker grille: 5 slots on the rear slope
 grille = [yz([[-10 + abs(i) * 1.2, GRZ + i * 3.6 - 0.8, 0.75], [10 - abs(i) * 1.2, GRZ + i * 3.6 - 0.8, 0.75], [10 - abs(i) * 1.2, GRZ + i * 3.6 + 0.8, 0.75], [-10 + abs(i) * 1.2, GRZ + i * 3.6 + 0.8, 0.75]], -5, 13.5) for i in (-2, -1, 0, 1, 2)]
 cov_cut = [ycyl(PX, PZ, -26.1, 26.1, RS), xz([[PX, PZ], LIP, [140, 140], [140, 30], [PX, 30]], -26.2, 26.2)] + front_cut(1) + front_cut(-1) + [q for s in (1, -1) for q in (xz(CHEEK_FREE, s * 25.8, s * 29.2), ycyl(LP[0], LP[1], s * 25.8, s * 29.2, BEAR_R))]
@@ -366,8 +369,8 @@ cov_cut += [box(UX0, UX1, -28, -40, 30, UZ1), USB_HOLE] + grille
 for s in (1, -1): cov_cut += [zcyl(SLX, s * SLY, 40, 46.5, 0.85), ycyl(CSX, CSZ, s * 28, s * 40, SCL), ycyl(CSX, CSZ, s * 30.5, s * 40, 2.15)]
 printed("rear_cover", [isect(hull(), box(-1, 80, -40, 40, RIM, 100))], [hull(SKIN)], color=C["body"], add_after=cov, sub_after=cov_cut)
 
-printed("battery_lid", [isect(hull(), xy(lid_plan(0), 70, 100), xz(lid_side(0), -40, 40))], [xy(strip_plan(0.2), STZ - 0.1, 100), zcyl(LSX, 0, 60, 90, SCL), zcyl(LSX, 0, LSZ, 90, 2.15)], color=C["body"])
-printed("battery_strip", [isect(hull(), xy(strip_plan(0), STZ, 100))], [zcyl(LSX, 0, 70, 90, 2.15)], color=C["strip"], note="glued into the lid: the dark touch bar; the black screw head sits deep in it")
+printed("battery_lid", [isect(hull(), xy(lid_plan(0), 70, 100), xz(lid_side(0), -40, 40))], [xy(strip_plan(0.2), STZ - 0.1, 100), zcyl(LSX, 0, 60, 90, SCL)], color=C["body"])
+printed("battery_strip", [isect(hull(), xy(strip_plan(0), STZ, 100))], [zcyl(LSX, 0, 70, 90, SCL), zcyl(LSX, 0, LSZ, 90, 2.15)], color=C["strip"], note="glued into the lid: the dark touch bar; the black screw head lies flush in it")
 
 # ---------------------------------------------------------------- speaker lid: rear wall and floor of the battery bay, with the sealed chamber on its back
 CUZ0, CUZ1, CUY = 49.0, 73.4, 16.0
@@ -375,7 +378,7 @@ def on_front(z, d): return [spk((z - SC[1] - d * math.sin(SK)) / math.cos(SK), d
 LTOP = round(hull_z(LX0, SKIN) - 0.3, 2)
 behind = xz([spk(-40, -4.4), spk(40, -4.4), spk(40, -40), spk(-40, -40)], -30, 30)
 pegs = [isect(xcyl(8.3 * math.cos(math.radians(a)), spk(8.3 * math.sin(math.radians(a)), 0)[1] - 1.6, 5, LX0 + 0.1, 1.4), behind) for a in (90, 210, 330)]
-printed("speaker_lid", [yz([[-26.0, UZ1], [26.0, UZ1], [26.0, LTOP - 2.4], [22.8, LTOP], [-22.8, LTOP], [-26.0, LTOP - 2.4]], LX0, LX1), box(LX0, CX1 + 2.6, -26.0, 1.5, UZ1, UZ1 + 1.2), box(LX0, 35.5, 1.4, 26.0, UZ1, UZ1 + 1.2)]
+printed("speaker_lid", [yz([[-26.0, UZ1], [26.0, UZ1], [26.0, 74.5], [22.7, 74.5], [21.0, LTOP], [-21.0, LTOP], [-22.7, 74.5], [-26.0, 74.5]], LX0, LX1), box(LX0, CX1 + 2.6, -26.0, 1.5, UZ1, UZ1 + 1.2), box(LX0, 35.5, 1.4, 26.0, UZ1, UZ1 + 1.2)]
         + [box(BX1, CX1 + 2.7, -17.3, -25.7, UZ1 + 1.1, 43.0)]                      # threshold in the corner opening: the cell does not show from the front
         + [box(SLX - 2.5, LX0 + 0.5, s * (SLY - 2.4), s * (SLY + 2.4), UZ1, UZ1 + 1.2) for s in (1, -1)]
         + [isect(xz([[LX0 + 0.1, CUZ0], on_front(CUZ0, 0), on_front(CUZ1, 0), [LX0 + 0.1, CUZ1]], -40, 40), yz([[-CUY, CUZ0, 3], [CUY, CUZ0, 3], [CUY, CUZ1, 3], [-CUY, CUZ1, 3]], 0, 40))],
@@ -413,7 +416,7 @@ for x, y, z in TRAY: screw(f"tray_{int(x)}_{'L' if y > 0 else 'R'}", (x, y, z), 
 for s, q in ((1, "L"), (-1, "R")):
     screw("speaker_lid_" + q, (SLX, s * SLY, UZ1), (0, 0, 1), 5, "M2", ["rear_cover", "speaker_lid"])
     screw("cover_" + q, (CSX, s * 30.5, CSZ), (0, -s, 0), 5, "M2", ["chassis", "rear_cover"])
-screw("battery_lid", (LSX, 0, LSZ), (0, 0, -1), 5, "M2", ["rear_cover", "battery_strip", "battery_lid"])
+screw("battery_lid", (LSX, 0, LSZ), (0, 0, -1), 6, "M2", ["rear_cover", "battery_lid", "battery_strip"])
 
 # ================================================================ exceptions of my parts (repeated in LAYOUT.md)
 exc("wall", "chassis", "0.7 of skin in front of the dock magnets: they must be close to the dock, no load", [-0.1, 2, -18, 18, 16, 22.5], 0.6)
@@ -431,12 +434,10 @@ exc("fit", "speaker|speaker_lid", "rests on three pegs, glued all round", min=0.
 for q in ("left", "right"): exc("fit", "magnet_%s|chassis" % q, "bought size 5 x 2 is exact, glued", min=0.1)
 
 exc("fit", "chassis|neck_yoke", "length: seam behind the crest of the chest, kept at 0.2; the yoke is screwed", min=0.09)
-exc("wall", "chassis", "above the pilot hole of the neck yoke screw; the neck plate lies on it", [75.5, 82.5, -23, 23, 38.8, 39.7], 0.7)
 for q, why in (("main_board", "the USB socket itself, seen through its opening"), ("w_speaker", "black wire behind the USB socket, only without a USB plug"), ("plug_J4_cliff_right", "corner of the plug behind the USB opening, only without a USB plug: black marker"),
-               ("battery", "corner of the cell in the 2 mm shadow gap over the neck plate: black tape"), ("plug_J12_battery", "corner of the plug beside the neck plate: black marker"),
-               ("w_battery", "black wire in the 2 mm shadow gap over the neck plate"), ("w_thermistor", "black wire in the 2 mm shadow gap over the neck plate"),
+               ("battery", "corner of the cell deep in the 0.6 gap beside the head: black tape"), ("w_battery", "black wire deep in the 0.6 gap beside the head"),
                ("w_servo_lift", "black wire, 0.4 slit under the fender, exactly from the left")):
-    EXC.append(dict(check="visible", part=q, max=14 if q == "w_speaker" else 4, why=why))
+    EXC.append(dict(check="visible", part=q, max=14 if q == "w_speaker" else 4 if q in ("main_board", "plug_J4_cliff_right") else 2.5, why=why))
 
 # ================================================================ head and lift (owner HEAD)
 R = {}
@@ -448,7 +449,7 @@ if not ARGS.no_head:
     try:
         import parts_head
         ctx = SimpleNamespace(**{k: globals()[k] for k in ("box cyl xcyl ycyl zcyl path xz yz xy isect rprism arc_band inset mirror mirror_yz sym wedge part bought printed wire plug screw keep exc mv mkstep "
-                                                           "G D P S K C CHEST_OUT CHEEK_FREE FL TI TO SCL hull hull_z").split()})
+                                                           "G D P S K C CHEST_OUT CHEST_PTS CHEST_R CHR TNG CHEEK_FREE FL TI TO SCL hull hull_z").split()})
         R = parts_head.add(ctx) or {}
     except Exception:
         for q, n in zip((P, S, K, EXC), mark): del q[n:]
@@ -516,7 +517,7 @@ def rg(a, b): return "%g..%g" % tuple(round(v, 2) for v in sorted((a, b)))
 printed_names = [p["name"] for p in P if p["kind"] == "printed"]
 INTERFACES = dict(
     print_parts=[n + ("" if not n.startswith("wheel_") else " (driven, D bore)" if n[6:] in DRIVEN else " (idler)") for n in printed_names] + ["track_left (TPU)", "track_right (TPU)"],
-    split_planes=["chassis/rear_cover: Z=%g for X 0..%g" % (RIM, FENDX), "chassis/neck plate: Z=%g for X %g..80 (the chest is open on top)" % (CHZ, CHX),
+    split_planes=["chassis/rear_cover: Z=%g for X 0..%g" % (RIM, FENDX), "chassis/neck plate: Z=%g for X %g..78 (the chest is open on top; from X %g on only for |Y| < %g)" % (CHZ, CHX, CHR, TNG),
                   "speaker_lid: rear wall and floor of the battery bay, X %s, Z %s, two screws from below" % (rg(LX0, CX1 + 2.6), rg(UZ1, LTOP)),
                   "battery_lid: on top, X %s, |Y| < %g, one screw at (%g, 0)" % (rg(BLX0, BLX1), BLY, LSX)],
     print_faces=dict(chassis="floor (Z 6)", board_tray="underside (Z 20.4)", rear_cover="split face (Z %g)" % RIM, battery_lid="flat underside", battery_strip="flat underside",
@@ -528,7 +529,7 @@ INTERFACES = dict(
               cover_edge="r %g about the head axis from %g deg, then r %g about the lift pivot" % (COVER_R, LIP_DEG, HUBR), socket_r=RS),
     track=dict(tread=TREAD, thickness=TT, path_length=round(PATH_LEN, 1), print_length=round(PATH_LEN * 0.975, 1), print_scale=0.975, note="print the loop 2.5 % shorter: it is stretched on"),
     bosses=dict(board_posts="dia 4.9 up to Z 33, left (68.51,16.79), right (68.39,-16.98), both on the chassis, pilot 1.7, 8.5 deep",
-                neck_yoke="inside the chest walls at (X %g, Z %g), |Y| 19.4..23.4, pilot 1.7 along Y" % (YSX, YSZ), rear_cover="chassis posts at (X %g, Z %g), |Y| 24.5..28.9, pilot 1.7" % (CSX, CSZ),
+                neck_yoke="inside the chest walls at (X %g, Z %g), |Y| 19.6..23.4, pilot 1.7 along Y" % (YSX, YSZ), rear_cover="chassis posts at (X %g, Z %g), |Y| 24.5..28.9, pilot 1.7" % (CSX, CSZ),
                 cover_hooks="chassis noses at X 38.4..40.4, |Y| 27.1..29, Z 40..41.4 (left) and X 40.5..42.6, |Y| 20.4..23.4, Z 41.4..42.7 (right)",
                 speaker_lid="rear_cover at (%g, +-%g), pilot 1.7 up from Z 41.3" % (SLX, SLY), battery_lid="rear_cover at (%g, 0), pilot 1.7 down" % LSX),
     screws={q["name"]: "%sx%g at (%s) into %s, clamps %s" % (q["size"], q["length"], ", ".join("%g" % round(c, 2) for c in q["seat"]), q["thread"], q["bears"]) for q in S},

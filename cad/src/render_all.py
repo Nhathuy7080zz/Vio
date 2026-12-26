@@ -102,7 +102,7 @@ class Scene:
                 M = F.matrix(self.L, m["group"], head, ang)
                 V, N = self.base[n]
                 V, N = F.move(V, M), N @ M[:3, :3].T
-            col = EYE if n == "eyes" else SCREW if m["kind"] == "screw" else METAL if n == "pushrod" else CABLE if m["kind"] == "ribbon" else color_of(n, m.get("color"))
+            col = EYE if n == "eyes" else m.get("color") or SCREW if m["kind"] == "screw" else METAL if n == "pushrod" else CABLE if m["kind"] == "ribbon" else color_of(n, m.get("color"))
             out[n] = (m["group"], col, V, N)
         return out
 

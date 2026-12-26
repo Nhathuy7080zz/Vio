@@ -204,7 +204,7 @@ def add(ctx):
             add_after=col + rests + rails + cam_fence + led_tube + cam_ring,
             sub_after=windows + [chin_relief(HS - 1, FLOOR - 0.6)] + [xcyl(yy, zz, 60, 80, SCL) for yy, zz in JOIN] + [xcyl(yy, zz, 71.8, 80, 2.1) for yy, zz in JOIN], print_down="-X", **H)
     printed("face_plate", [yz(rect(0.2), XP, PLATE["x1"])],
-            [xcyl(CY, CZ, 70, 80, 3.8), xcyl(-CY, RXZ, 70, 80, 3.8), xcyl(LEDY, LEDZ, 70, 80, 2.7), box(70, 80, -13.0, 13.0, LZ0 + 6.0, LZ0 + 22.0),
+            [xcyl(CY, CZ, 70, 80, 3.8), xcyl(-CY, RXZ, 70, 80, 3.2), xcyl(LEDY, LEDZ, 70, 80, 2.7), box(70, 80, -13.0, 13.0, LZ0 + 6.0, LZ0 + 22.0),
              box(70, XP + 0.6, CY - 5.7, CY + 5.7, 40, CZ + 2.2), box(70, XP + 0.4, -CY - 3.4, -CY + 3.4, RXZ - 3.9, RXZ + 3.9)], color=BLACK, print_down="+X", **H)
     for i, (yy, zz) in enumerate(JOIN):
         screw(f"head_join_{i + 1}", (71.8, yy, zz), (-1, 0, 0), 8, "M2", ["head_front", "head_rear"], thread="head_rear", bears="head_front", group="head")
@@ -219,16 +219,24 @@ def add(ctx):
 
     # ------------------------------------------------------------ neck yoke
     zt = lambda x: D.belt_top(x) + 2.0
-    foot = [[43.2, 36.5], [47.6, 36.5], [47.6, zt(47.6)], [24.76 + (32.0 - D.belt_top(24.76)) / (D.belt_top(25.76) - D.belt_top(24.76)), 34.0], [67.5, 34.0], [71.0, 35.0], [83.5, 35.0], [83.5, 42.0, 3], [77.5, 46.0, 10], polar(D.CK_R, -14), [PX, PZ], [48.4, 52.0], [47.9, 50.0, 2]]
+    XT = 80.2                                                                    # front of the feet: 2 behind the slope of the chest, on the bed when printed
+    foot = [[43.2, 36.5], [47.6, 36.5], [47.6, zt(47.6)], [24.76 + (32.0 - D.belt_top(24.76)) / (D.belt_top(25.76) - D.belt_top(24.76)), 34.0], [67.5, 34.0], [71.0, 35.0], [XT, 35.0], [XT, 39.8, 4.5], [75.2, 45.8, 10], polar(D.CK_R, -14), [PX, PZ], [48.4, 52.0], [47.9, 50.0, 2]]
     Z0, Z1 = D.DECK_Z0, D.DECK_Z1
     BS = [(68.39, -16.98), (68.51, 16.79)]                                       # board screws
-    CS = (79.0, 38.0)                                                            # screws into the chest wall, behind the lift arms
-    beam = lambda s, x0: xy([[x0, s * 23.65], [79.6, s * 23.65], [81.6, s * 23.4], [83.5, s * 22.9], [83.5, s * 26.3], [x0, s * 26.3]], 35.0, 40.7)
-    # ribs at X 57 and 52.5: they close the view under the head on cable and wires
+    CS = (77.0, 38.0)                                                            # screws into the chest wall, behind the lift arms
+    beam = lambda s, x0: box(x0, 72.7, s * 23.65, s * 26.3, 35.0, 40.7)
+    # in front a shoulder nestles against the rounded edge of the chest (seam 0.2), 1.2 behind its slope and parallel to it
+    nest = [xz([[72.65, 35.0], [XT, 35.0], [XT, 38.39, 1.5], [77.2, Z1, 3], [72.65, Z1]], s * 22.3, s * 26.3) for s in (1, -1)]
+    chest = rprism("XZ", ctx.inset(ctx.CHEST_PTS, -0.2), -ctx.TO - 0.2, ctx.TO + 0.2, ctx.CHEST_R + 0.2)
+    # fillets between plate and cheeks: they follow the rounded edge of the barrel and close the corners beside the chin
+    ring = rprism("XZ", [polar(21.15 / math.cos(30 * RAD), 60 * i + 30) + [21.15] for i in range(6)], -HW - 0.65, HW + 0.65, R_EDGE + 0.65)
+    fillets = [box(54.7, 58.4, s * 20.0, s * 26.3, 40.5, 49.5) for s in (1, -1)]
+    # the arc round the left bearing closes the slit to the chassis (the board would show); the rib from X 54.7 to 58.4 follows the barrel; with the bar at X 49 (over the crank) it closes the view under the head on cable and wires
     yoke = [xz(foot, s * D.CK0, s * D.CK1) for s in (1, -1)] + [hole(s, D.CK_R, D.CK0, D.CK1) for s in (1, -1)] + [ycyl(LX, LZ, s * D.CK0, s * D.CK1, 6.1) for s in (1, -1)] \
-        + [box(57.0, 77.8, -26.3, 26.3, Z0, Z1), beam(1, 57.0), beam(-1, 65.6)] \
-        + [box(65.6, 71.2, -20.9, 20.9, 38.6, Z0 + 0.1), box(57.0, 58.4, -26.3, 26.3, Z0, 42.35),
-           box(52.5, 57.1, 0, 20.6, Z0, Z1), box(52.5, 53.7, 0, 20.6, Z0, 43.2)] \
+        + [box(57.0, ctx.CHR - 0.2, -26.3, 26.3, Z0, Z1), box(72.0, 77.9, 0.2 - ctx.TNG, ctx.TNG - 0.2, Z0, Z1), beam(1, 57.0), beam(-1, 65.6)] + [box(72.0, 72.8, s * 22.3, s * 26.3, Z0, Z1) for s in (1, -1)] \
+        + [box(65.6, 71.2, -20.9, 20.9, 38.6, Z0 + 0.1), xz([[54.7, 41.0], [57.1, 40.5], [58.4, 40.5], [58.4, 42.35], [57.0, 42.5], [55.9, 42.67], [54.7, 42.88]], -26.3, 26.3),
+           box(54.5, 57.1, 0, 21.3, Z0, 41.1), box(49.0, 54.6, 9.4, 16.4, Z0, Z1), box(49.0, 50.4, 9.4, 16.4, Z0, 44.15), box(49.0, 50.4, 16.3, 24.0, 42.9, 44.15),
+           ctx.arc_band(LX, LZ, 5.2, 7.0, 178, 226, 24.8, 26.3)] \
         + [zcyl(a, b, 34.65, Z0 + 0.1, 2.45) for a, b in BS] + [zcyl(a, b, 37.4, Z0 + 0.1, 3.4) for a, b in BS]
     arm = lambda s, w, l, a, b: around(-l, l, s * a, s * b, -w, w, HORN_DEG)
     ysub = [hole(1, 6.15, 25, 30)] + [hole(s, 9.2, 28.05, 30) for s in (1, -1)] + [hole(-1, 3.9, 25, 30), arm(-1, 2.6, HORN_L + 0.3, 25, 30)] \
@@ -236,8 +244,8 @@ def add(ctx):
         + [zcyl(a, b, 30, 45, SCL) for a, b in BS] + [zcyl(a, b, 38.6, 45, 2.1) for a, b in BS] + [xy([[65.9, -20.0, 1.2], [71.1, -20.0, 1.2], [71.1, 20.0, 1.2], [65.9, 20.0, 1.2]], 40.2, 45)] \
         + [ycyl(*CS, s * 20, s * 30, SCL) for s in (1, -1)] + [ycyl(*CS, s * 27.5, s * 30, 2.1) for s in (1, -1)] \
         + [isect(ycyl(PX, PZ, -26.4, -25, 5.4), box(0, 100, -30, 0, 0, 100)), around(0, 20, -26.4, -25, -2.9, 2.9, 135.0)]                  # shallow way in for the spline
-    printed("neck_yoke", yoke, ysub, color=BODY, print_down="+X")
-    printed("deck_bar", [xy([[66.1, -19.8, 1], [70.9, -19.8, 1], [70.9, 19.8, 1], [66.1, 19.8, 1]], 40.2, 41.0)], color=BLACK, print_down="+Z", connects=["neck_yoke"])
+    printed("neck_yoke", nest + fillets, [chest, ring], add_after=yoke, sub_after=ysub, color=BODY, print_down="+X")
+    printed("deck_bar", [xy([[66.1, -19.8, 1], [70.9, -19.8, 1], [70.9, 19.8, 1], [66.1, 19.8, 1]], 40.2, 41.0)], color=BODY, print_down="+Z", connects=["neck_yoke"])
     screw("yoke_board_right", (*BS[0], 38.6), (0, 0, -1), 12, "M2", ["neck_yoke", "main_board", "chassis"], thread="chassis", bears="neck_yoke")
     screw("yoke_board_left", (*BS[1], 38.6), (0, 0, -1), 12, "M2", ["neck_yoke", "main_board", "chassis"], thread="chassis", bears="neck_yoke")
     for s, nm in ((1, "left"), (-1, "right")): screw("yoke_chest_" + nm, (CS[0], s * 27.5, CS[1]), (0, -s, 0), 8, "M2", ["neck_yoke", "chassis"], thread="chassis", bears="neck_yoke")
@@ -270,6 +278,7 @@ def add(ctx):
     printed("lift_pin", [ycyl(LX, LZ, -26.5, -27.2, 4.6), ycyl(LX, LZ, -27.1, -29.0, PIN_R), square(-1, SQ[-1], SQ[-1] - 0.34, 29.0, 30.7)], [ycyl(LX, LZ, -26, -32, PIL)], color=DARK, print_down="+Y", **L)
     screw("arm_left", (LX, D.AR1, LZ), (0, -1, 0), 8, "M2", ["lift_fork", "lift_crank"], thread="lift_crank", bears="lift_fork", group="lift")
     screw("arm_right", (LX, -D.AR1, LZ), (0, 1, 0), 5, "M2", ["lift_fork", "lift_pin"], thread="lift_pin", bears="lift_fork", group="lift")
+    for q in ctx.S[-2:]: q["color"] = GOLD                                                         # yellow zinc: the gold dot at the hub
     lk = dict(type="four-bar, 1.0 mm steel wire Z-bent", horn_pivot=list(D.HORN), crank_pivot=[LX, LZ], horn_length=D.R_HORN, crank_length=D.R_CRANK,
               crank_angle_minus_arm_angle_deg=CRANK_OFF, horn_angle_at_mid_deg=D.HORN_AT_MID, mid_arm_deg=D.LIFT["mid"], rod_plane_y=ROD_Y, rod_dia=1.0, rod_end_axis="Y")
     pin = lambda p, r, deg: (p[0] + r * math.cos(deg * RAD), p[1] + r * math.sin(deg * RAD))
@@ -311,7 +320,7 @@ def add(ctx):
     # ------------------------------------------------------------ assembly
     HEADSET = "head_rear head_front face_plate head_servo aht20 aht_lid lcd lcd_plug camera ir_led ir_rx"
     s1 = mkstep("Bench: lift pin into the right cheek of the yoke, crank into the left one, both from inside",
-                mv("lift_pin", (0, 12, 0), into="neck_yoke"), mv("lift_crank", (0, -14, 0), into="neck_yoke lift_pin"))
+                mv("lift_pin", (0, 12, 0), into="neck_yoke"), mv("lift_crank", (0, -5.2, -25), (0, -5.2, 0), into="neck_yoke lift_pin"))
     s2 = mkstep("Hook the long end of the pushrod into the lift horn. Yoke straight down over the board, 2 long screws through the board, 2 side screws into the chest",
                 mv("neck_yoke lift_pin lift_crank", (0, 0, 40)), screws=["yoke_board_left", "yoke_board_right", "yoke_chest_left", "yoke_chest_right"])
     s3 = mkstep("Crank: lever level with its hole above the board, push it 0.5 outwards, tip the upper end of the pushrod (bent end only 1.7 long) towards the board and let it snap into the hole; afterwards the rod cannot leave the gap between horn and lever. Press the bar over the board screws", mv("deck_bar", (0, 0, 12)))
@@ -351,7 +360,7 @@ def add(ctx):
            ex("wall", "head_front", "between the receiver window and the screw behind the face plate", box=[71, 74, -18, -16, 48, 54], min=0.95),
            ex("visible", "aht20", "seen through its vents", max=12), ex("visible", "w_aht_head", "seen through the vents", max=3), ex("visible", "head_horn", "blackened, 1 mm2 in the 0.6 gap beside the head", max=1.5),
            ex("wall", "deck_bar", "cover strip, glued in", box=[60, 75, -25, 25, 38, 43], min=0.75), ex("wall", "lift_pin", "flange only keeps the pin in", box=[44, 56, -28, -26, 32, 44], min=0.65),
-           ex("wall", "head_rear", "post of the servo ear beside the servo body", box=[58, 64, -24, -17, 52, 60], min=1.1), ex("wall", "neck_yoke", "rim under the heads of the side screws", box=[76, 82, -30, 30, 34, 37], min=0.8),
+           ex("wall", "head_rear", "post of the servo ear beside the servo body", box=[58, 64, -24, -17, 52, 60], min=1.1), ex("wall", "neck_yoke", "rim under the heads of the side screws", box=[74, 80.3, -30, 30, 34, 42], min=0.8),
            ex("fit", "camera|face_plate", "0.3 round the lens: a larger hole would cut the edge of the plate", min=0.25), ex("fit", "camera|head_front", "0.3 round the lens, 0.4 round the block", min=0.25),
            ex("fit", "ir_led|head_front", "size from the data sheet", min=0.2), ex("fit", "ir_led|face_plate", "size from the data sheet", min=0.2), ex("fit", "ir_rx|head_front", "size from the shop drawing", min=0.25)]
     return dict(joints=joints, exceptions=EXC, steps_early=[s1, s2, s3], steps_neck=[s4, s5, s6, s7, s8, s9, s9b, s10], steps_final=[s11],

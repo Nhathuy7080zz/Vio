@@ -253,7 +253,7 @@ def build_static(L):
 
 def metas_of(L):
     out = [dict(p) for p in L["parts"]]
-    out += [dict(name="screw_" + s["name"], kind="screw", group=s["group"], holds=s["into"], add=[]) for s in L["screws"]]
+    out += [dict(name="screw_" + s["name"], kind="screw", group=s["group"], holds=s["into"], add=[], color=s.get("color")) for s in L["screws"]]
     out.append(dict(name="pushrod", kind="bought", group="pushrod", holds=["lift_horn", "lift_crank"], mass_g=0.3))
     return out
 
