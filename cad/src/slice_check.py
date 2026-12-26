@@ -18,6 +18,9 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from printbed import turner
+
 ORCA = r"C:/Program Files/OrcaSlicer/orca-slicer.exe"
 LH, RES = 0.2, 0.1                       # layer height, raster pixel (mm)
 PAD = 1.5                                # raster margin (mm)
@@ -377,14 +380,11 @@ def to_robot(stl_dir, name, down, a):
         return None
     try:
         from build123d import import_step
-        bb = import_step(step).bounding_box()
+        pts = [(v.X, v.Y, v.Z) for q in import_step(step).solids() for v in q.tessellate(0.05, 0.2)[0]]
     except Exception:
         return None
-    turn = {"-Z": lambda x, y, z: (x, y, z), "+Z": lambda x, y, z: (x, -y, -z),
-            "-X": lambda x, y, z: (-z, y, x), "+X": lambda x, y, z: (z, y, -x),
-            "-Y": lambda x, y, z: (x, -z, y), "+Y": lambda x, y, z: (x, z, -y)}[down]
-    c = np.array([turn(x, y, z) for x in (bb.min.X, bb.max.X) for y in (bb.min.Y, bb.max.Y)
-                  for z in (bb.min.Z, bb.max.Z)])
+    turn = turner(down)
+    c = np.array([turn(*p) for p in pts])
     off = np.array(a["lo"]) - c.min(0)
     back = np.array([turn(*e) for e in np.eye(3)])       # rows: print image of each robot axis
 
@@ -448,7 +448,7 @@ def warnings_of(a):
 
 
 def details(a):
-    print("\n## %s (%s, down %s, %s frame)" % (a["name"], a["material"], a["down"], a["frame"]))
+    print("\n## %s (%s, down %s, %s frame)" % (a["name"], a["material"], a["down"] if isinstance(a["down"], str) else "tilted", a["frame"]))
     print("  contact %.0f mm2, overhang past 0.3 mm per layer %.0f mm2, without support %s g / %s"
           % (a["contact"], a["overhang"], a["grams_nosupport"], a["time_nosupport"]))
     for key, fmt in (("supports", lambda i: "share %.2f way_out %.2f" % (i["share"], i["way_out"])),

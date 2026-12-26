@@ -1,6 +1,6 @@
 """Build every solid of layout.json with build123d. build(layout, head_deg, lift_name) -> {name: (meta, shape)}"""
 import json, math, pathlib, functools
-from build123d import (Vertex, Solid, Face, Wire, Vector, Plane, Axis, Compound, Location, extrude, import_step)
+from build123d import (Vertex, Solid, Face, Wire, Vector, Plane, Axis, Compound, Location, Edge, extrude, fillet, import_step)
 
 HERE = pathlib.Path(__file__).parent
 
@@ -52,17 +52,12 @@ def fuse(shapes):
     return a.fuse(*shapes[1:]) if len(shapes) > 1 else a
 
 def ribbon_widths(pts, fold):
-    """unit width direction of each segment: along X before the crease at point `fold`, after it horizontal and
-    square to the segment (a vertical segment keeps the width of the one before it)"""
+    """unit width direction of each segment: along X before the crease at point `fold`; after it the Y axis made square to
+    the segment (the cable is wound round axes along Y, whatever its heading)"""
     out = []
     for i in range(len(pts) - 1):
-        d = V(pts[i + 1]) - V(pts[i])
-        if i < fold: w = Vector(1, 0, 0)
-        elif math.hypot(d.X, d.Y) < 0.05: w = out[-1]
-        else:
-            w = Vector(-d.Y, d.X, 0).normalized()
-            if w.Y < 0: w = -w
-        out.append(w)
+        d = (V(pts[i + 1]) - V(pts[i])).normalized()
+        out.append(Vector(1, 0, 0) if i < fold else (Vector(0, 1, 0) - d * d.Y).normalized())
     return out
 
 def ribbon_segments(pts, width, t, fold):
@@ -84,10 +79,33 @@ def ribbon_segments(pts, width, t, fold):
     k = 60 / math.hypot(1, slope); u, v = (k, k * slope), (k * slope, -k)
     side = [(c.X - u[0], c.Y - u[1], -50), (c.X + u[0], c.Y + u[1], -50), (c.X + u[0] + v[0], c.Y + u[1] + v[1], -50), (c.X - u[0] + v[0], c.Y - u[1] + v[1], -50)]
     keep = Solid.extrude(poly_face(side), Vector(0, 0, 200))
-    for i in (fold - 1, fold, fold + 1): out[i] = as_shape(out[i].intersect(keep))
+    for i in range(len(pts) - 1):
+        if i < fold or math.dist(pts[i], pts[fold]) < width: out[i] = as_shape(out[i].intersect(keep))
     tri = [(a[0], a[1], c.Z - 0.4), (b[0], a[1], c.Z - 0.4), (b[0], b[1], c.Z - 0.4)]
     out.append(Solid.extrude(poly_face(tri), Vector(0, 0, 0.8)))
     return out
+
+def rounded_prism(q):
+    """extruded outline with true arcs whose two end faces (across the extrusion) have edges rounded with radius r.
+    q = {plane, pts [[u, v, fillet_r?]], frm, to, r}. Optional "only": [[u0, u1, v0, v1]], edges whose middle lies in one of these boxes"""
+    a, b = min(q["frm"], q["to"]), max(q["frm"], q["to"])
+    at = dict(XZ=lambda u, v: Vector(u, a, v), YZ=lambda u, v: Vector(a, u, v), XY=lambda u, v: Vector(u, v, a))[q["plane"]]
+    d = Vector(*dict(XZ=(0, 1, 0), YZ=(1, 0, 0), XY=(0, 0, 1))[q["plane"]])
+    pts, E, T = q["pts"], [], []
+    for i, p in enumerate(pts):
+        c = round_poly([pts[i - 1][:2], p, pts[(i + 1) % len(pts)][:2]], 2)
+        c = [x for x in c if math.dist(x, pts[i - 1][:2]) > 1e-6 and math.dist(x, pts[(i + 1) % len(pts)][:2]) > 1e-6] if len(p) > 2 and p[2] > 0 else [tuple(p[:2])]
+        T.append(c)
+    for i, c in enumerate(T):
+        if len(c) == 3: E.append(Edge.make_three_point_arc(at(*c[0]), at(*c[1]), at(*c[2])))
+        nx = T[(i + 1) % len(T)][0]
+        if math.dist(c[-1], nx) > 1e-4: E.append(Edge.make_line(at(*c[-1]), at(*nx)))
+    s = Solid.extrude(Face(Wire(E)), d * (b - a))
+    k = dict(XZ="Y", YZ="X", XY="Z")[q["plane"]]; uv = dict(XZ="XZ", YZ="YZ", XY="XY")[q["plane"]]
+    def end(e):
+        m = e.center()
+        return min(abs(getattr(m, k) - a), abs(getattr(m, k) - b)) < 1e-4 and ("only" not in q or any(w[0] <= getattr(m, uv[0]) <= w[1] and w[2] <= getattr(m, uv[1]) <= w[3] for w in q["only"]))
+    return as_shape(fillet([e for e in s.edges() if end(e)], q["r"]))
 
 def prim(p):
     if "box" in p:
@@ -115,6 +133,8 @@ def prim(p):
         elif pl == "YZ": pts3, d = [(a, u, v) for u, v in uv], (1, 0, 0)
         else: pts3, d = [(u, v, a) for u, v in uv], (0, 0, 1)
         return Solid.extrude(poly_face(pts3), V(d) * (b - a))
+    if "rprism" in p:
+        return rounded_prism(p["rprism"])
     if "isect" in p:
         s = prim(p["isect"][0])
         for q in p["isect"][1:]:
@@ -180,17 +200,43 @@ def rot_pt(p, pivot, deg):
     x, z = p[0] - pivot[0], p[2] - pivot[1]
     return [pivot[0] + c * x - s * z, p[1], pivot[1] + s * x + c * z]
 
+def flex_points(p, head_deg):
+    """centre line of a flexible part (group "flex": camera cable, looms) at this tilt, between the solved poses (flex.py)"""
+    H, Q = p["poses"]["head_deg"], p["poses"]["pts"]
+    i = max(0, min(len(H) - 2, sum(h <= head_deg for h in H) - 1)); t = (head_deg - H[i]) / (H[i + 1] - H[i])
+    return [[a + (b - a) * t for a, b in zip(u, v)] for u, v in zip(Q[i], Q[i + 1])]
+
 def cable_points(L, head_deg):
-    q = next(p for p in L["parts"] if p["name"] == "camera_cable")["add"][0]["ribbon"]
-    hp = (L["joints"]["head"]["axis_point"][0], L["joints"]["head"]["axis_point"][2])
-    pts = [rot_pt(p[:3], hp, head_deg) if p[3] else p[:3] for p in q["pts"]]
-    return pts, q["width"], q["t"], q["fold"]
+    p = next(p for p in L["parts"] if p["name"] == "camera_cable"); q = p["add"][0]["ribbon"]
+    return flex_points(p, head_deg), q["width"], q["t"], q["fold"]
+
+def cable_taut(L, head_deg):
+    """shortest length of cable that still reaches (insertion, crease, bend at the camera included)"""
+    T = next(p for p in L["parts"] if p["name"] == "camera_cable")["taut_length"]
+    i = max(0, min(len(T) - 2, sum(h <= head_deg for h, _ in T) - 1)); (h0, a), (h1, b) = T[i], T[i + 1]
+    return a + (b - a) * (head_deg - h0) / (h1 - h0)
+
+@functools.lru_cache(maxsize=4096)
+def _horn(ch, cv, hh, hv, rc, rh, off, mid, hmid, arm):
+    e = lambda x, z, r, a: (x + r * math.cos(math.radians(a)), z + r * math.sin(math.radians(a)))
+    rod = math.dist(e(ch, cv, rc, off + mid), e(hh, hv, rh, hmid)); h = hmid
+    n = max(1, math.ceil(abs(arm - mid) / 2))
+    for k in range(1, n + 1):                                  # follow the arm from the middle, so that the solution stays on its branch
+        q = e(ch, cv, rc, off + mid + (arm - mid) * k / n)
+        for _ in range(30):
+            f = math.dist(e(hh, hv, rh, h), q) - rod
+            if abs(f) < 1e-9: break
+            h -= max(-5, min(5, f * 0.02 / (math.dist(e(hh, hv, rh, h + .01), q) - math.dist(e(hh, hv, rh, h - .01), q))))
+    return h
+
+def horn_angle(k, arm_deg):
+    """angle of the lift horn for an arm angle, general four-bar; k = joints.lift.linkage"""
+    return _horn(*k["crank_pivot"], *k["horn_pivot"], k["crank_length"], k["horn_length"], k["crank_angle_minus_arm_angle_deg"], k["mid_arm_deg"], k["horn_angle_at_mid_deg"], arm_deg)
 
 def rod_shape(L, lift_deg):
-    k = L["joints"]["lift"]["linkage"]
-    a = math.radians(lift_deg + k["crank_angle_minus_arm_angle_deg"]); y = k["rod_plane_y"]
-    end = lambda o: (o[0] + k["crank_length"] * math.cos(a), y, o[1] + k["crank_length"] * math.sin(a))
-    p, q = end(k["horn_pivot"]), end(k["crank_pivot"])
+    k = L["joints"]["lift"]["linkage"]; y = k["rod_plane_y"]
+    end = lambda o, r, a: (o[0] + r * math.cos(math.radians(a)), y, o[1] + r * math.sin(math.radians(a)))
+    p = end(k["horn_pivot"], k["horn_length"], horn_angle(k, lift_deg)); q = end(k["crank_pivot"], k["crank_length"], lift_deg + k["crank_angle_minus_arm_angle_deg"])
     return Compound([cylinder(p, q, k["rod_dia"] / 2)]), p, q
 
 def build_static(L):
@@ -217,11 +263,13 @@ def pose_part(L, base, m, head_deg, lift):
     a = L["poses"]["lift"].get(lift, lift) if isinstance(lift, str) else lift
     if m["kind"] == "ribbon":
         return Compound(ribbon_segments(*cable_points(L, head_deg)))
+    if "poses" in m: return prim(dict(path=[flex_points(m, head_deg), m["poses"]["r"]]))
     if n == "pushrod": return rod_shape(L, a)[0]
     axis = lambda j: (L["joints"][j]["axis_point"][0], L["joints"][j]["axis_point"][2])
     if g == "head": return rot_y(base[n], axis("head"), head_deg)
     if g == "lift": return rot_y(base[n], axis("lift"), a)
-    if g == "pushrod": return rot_y(base[n], L["joints"]["lift"]["linkage"]["horn_pivot"], a)      # horn: modelled at arm angle 0
+    if g == "pushrod":                                          # horn: modelled at arm angle 0
+        k = L["joints"]["lift"]["linkage"]; return rot_y(base[n], k["horn_pivot"], horn_angle(k, a) - horn_angle(k, 0.0))
     return base[n]
 
 def pose(L, base, head_deg, lift):

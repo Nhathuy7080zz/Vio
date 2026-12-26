@@ -1,11 +1,22 @@
 """Finishing of each printed part. Runs inside Fusion (loaded by fusion_lib.py).
 Edges are picked by geometry (faces, direction, position, convexity), never by index.
 Every feature that fails is logged with the word FAILED."""
-import math
+import math, os, types
 import adsk.core, adsk.fusion
 
 MM = 0.1
 AXIS = dict(x=0, y=1, z=2)
+
+
+def shared_numbers():
+    g = {"__name__": "datums"}
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "layout", "datums.py")
+    with open(path) as f:
+        exec(compile(f.read(), path, "exec"), g)
+    return types.SimpleNamespace(**g)
+
+
+D = shared_numbers()
 
 
 def vi(v):
@@ -78,11 +89,6 @@ def end_rim(axis, sign):
     return pick
 
 
-def near(pick, axis, at, tol=0.3):
-    """only those edges of another pick whose midpoint lies at one coordinate"""
-    return lambda bodies: [e for e in pick(bodies) if abs(arr(midpoint(e))[AXIS[axis]] - at) < tol]
-
-
 def flat(pts, n=16):
     """[[u, v, r?]] -> polygon points, rounded corners as short chords"""
     out = []
@@ -132,34 +138,48 @@ def level_rim(axis, sign, at, keep):
     return pick
 
 
-def outside_plan(plans):
-    """on or beyond the outer walls, outline given by plan polygons mirrored in Y"""
-    polys = [flat(p) for p in plans]
-    return lambda m: min(edge_dist(p, (m[0], y)) for p in polys for y in (m[1], -m[1])) > -0.1
+def outside_plan(points):
+    """on or beyond the outer wall, whose plan outline is given as [[x, y, r?]]"""
+    poly = flat(points)
+    return lambda m: edge_dist(poly, (m[0], m[1])) > -0.1
 
 
-def head_seam(k, sign):
-    """split plane of the head, outer outline only (the tunnel opens the wall, so its inner edges are in the same loop)"""
-    H = k.L["interfaces"]["hull"]
-    poly, (at, floor) = flat(H["head_section_YZ_r"]), H["head_side_XZ_r"][1][:2]
-    return level_rim("x", sign, at, lambda m: abs(edge_dist(poly, m[1:])) < 0.1 or abs(m[2] - floor) < 0.1)
-
-
-def side_ledge(axis_sign_z, min_abs_y):
-    """outermost lengthwise edge of the flat faces (normal +-Z) of protrusions beyond min_abs_y"""
+def flank(y, keep=lambda m: True):
+    """convex edges round the flat side faces that lie at |Y| = y and look outwards"""
     def pick(bodies):
         out = []
-        for f in planar_faces(bodies, "z", axis_sign_z):
-            bb = f.boundingBox
-            ymax = max(abs(bb.minPoint.y), abs(bb.maxPoint.y)) / MM
-            if ymax < min_abs_y:
-                continue
-            for e in f.edges:
-                a, b = arr(e.startVertex.geometry), arr(e.endVertex.geometry)
-                if abs(abs(a[1]) - ymax) < 0.05 and abs(abs(b[1]) - ymax) < 0.05 and abs(a[0] - b[0]) > 0.5 and convexity(e) > 0:
+        for s in (1, -1):
+            for f in planar_faces(bodies, "y", s):
+                if abs(arr(f.pointOnFace)[1] - s * y) > 0.02:
+                    continue
+                for lp in f.loops:
+                    if lp.isOuter:
+                        out += [e for e in lp.edges if convexity(e) > 0 and keep(arr(midpoint(e)))]
+        return out
+    return pick
+
+
+def brim(up=0.6, side=0.25):
+    """convex edges between a surface that looks up and a wall that stands: the visible rim of a lid"""
+    def pick(bodies):
+        out = []
+        for b in bodies:
+            for e in b.edges:
+                if e.faces.count != 2 or convexity(e) <= 0:
+                    continue
+                n = [f.evaluator.getNormalAtPoint(midpoint(e))[1].z for f in e.faces]
+                if max(n) > up and abs(min(n, key=abs)) < side:
                     out.append(e)
         return out
     return pick
+
+
+def on_head(m):
+    """depth of a point under the skin of the head barrel (rounded edges included)"""
+    r = math.hypot(m[0] - D.PX, m[2] - D.PZ)
+    e = 4.5
+    a, b = abs(m[1]) - (D.HW - e), r - (D.RB - e)
+    return e - math.hypot(a, b) if a > 0 and b > 0 else min(D.HW - abs(m[1]), D.RB - r)
 
 
 def where(pred):
@@ -167,14 +187,6 @@ def where(pred):
     def pick(bodies):
         return [e for b in bodies for e in b.edges if pred(arr(midpoint(e)), e) and convexity(e) > 0]
     return pick
-
-
-def straight_along(e, axis, min_len=3.0):
-    if e.geometry.curveType != adsk.core.Curve3DTypes.Line3DCurveType:
-        return False
-    a, b = arr(e.startVertex.geometry), arr(e.endVertex.geometry)
-    d = [abs(b[i] - a[i]) for i in range(3)]
-    return d[AXIS[axis]] > min_len and d[AXIS[axis]] > 0.99 * math.sqrt(sum(x * x for x in d))
 
 
 class Ctx:
@@ -203,8 +215,9 @@ class Ctx:
             feat.deleteMe()
             raise RuntimeError(msg)
 
-    def round(self, label, pick, size, kind="fillet", chain=True):
-        """try the whole set, then smaller sizes, then edge by edge; report what did not work"""
+    def round(self, label, pick, size, kind="fillet", chain=True, whole=False):
+        """try the whole set, then smaller sizes, then edge by edge; report what did not work.
+        whole=True: a visible outline is rounded all round (if need be with a chamfer of 0.7 x the size) or not at all"""
         edges = pick(self.bodies)
         if not edges:
             self.log.append("  %s: %s '%s' FAILED, no edge matched" % (self.name, kind, label))
@@ -219,6 +232,17 @@ class Ctx:
                 return
             except Exception:
                 self.refresh()
+        if whole:
+            for k2, f, ch in (("fillet", 1.0, True), ("fillet", 0.65, True), ("chamfer", 0.7, False), ("chamfer", 0.7, True), ("chamfer", 0.4, False)):
+                try:
+                    self._apply(k2, pick(self.bodies), size * f, ch)
+                    self.refresh()
+                    self.log.append("  %s: %s '%s' %.2f on %d edges (instead of %s %.2f)" % (self.name, k2, label, size * f, len(points), kind, size))
+                    return
+                except Exception:
+                    self.refresh()
+            self.log.append("  %s: %s '%s' %.2f FAILED, edges left as they are" % (self.name, kind, label, size))
+            return
         done, bad = 0, []
         for p in points:
             for f in (1.0, 0.5, 0.25):
@@ -270,125 +294,115 @@ class Ctx:
 
 
 # ------------------------------------------------------------------ one entry per printed part
+# The layout already has the big roundings (rprism). Here: edges that a hand or the eye finds, and first layers.
 def chassis(k):
-    k.round("floor edge 45 deg", end_rim("z", -1), 1.2, "chamfer", False)    # no tangent chain: it climbs the rounded chin
-    k.round("front rim", near(end_rim("x", 1), "z", 40.0), 0.6)
+    k.round("floor edge 45 deg", end_rim("z", -1), 0.8, "chamfer", False)
 
 
 def rear_cover(k):
-    # nothing is rounded at the split: cover and chassis read as one surface with a 0.4 groove
-    I = k.L["interfaces"]["hull"]
-    k.round("groove on the split", level_rim("z", -1, 38.0, outside_plan([I["body_plan_XY_r"], I["fender_plan_XY_r"]])), 0.4, "chamfer", False)
-    k.round("lead-in of the rear lips", end_rim("z", -1), 0.4, "chamfer", False)
-    k.round("neck wall tops", side_ledge(1, 26.5), 0.4, "chamfer", False)     # they lie on the print bed: a chamfer prints, a rounding would hang over
+    # nothing is rounded at the split: cover and chassis read as one surface with a fine groove
+    w, r = D.HULL_W, D.HULL_RPLAN
+    k.round("groove on the split", level_rim("z", -1, D.SPLIT_Z, outside_plan([[0, -w, r], [120, -w], [120, w], [0, w, r]])), 0.35, "chamfer", False)
 
 
-def servo_hood(k):
-    k.round("top rim", end_rim("z", 1), 0.3, "chamfer", False)
+def battery_lid(k):
+    hb = [(b.boundingBox.minPoint, b.boundingBox.maxPoint) for b in k.bodies]
+    x0, x1, w = min(q[0].x for q in hb) / MM, max(q[1].x for q in hb) / MM, max(q[1].y for q in hb) / MM
+    pick = brim()                                           # outer rim only, not the pocket of the strip
+    k.round("visible rim", lambda bodies: [e for e in pick(bodies) for m in [arr(midpoint(e))] if min(m[0] - x0, x1 - m[0], w - abs(m[1])) < 1.2], 0.25, "chamfer", False, whole=True)
 
 
-def j12_door(k):
-    k.round("outer rim", end_rim("y", -1), 0.3, "chamfer", False)
+def battery_strip(k):
+    k.round("visible rim", brim(), 0.3, "chamfer", False)
 
 
-def head_front(k):
-    k.round("face rim", end_rim("x", 1), 1.8)
-    k.round("split seam", head_seam(k, -1), 0.4, "chamfer")
+def head_split(k):
+    """X of the plane between the head halves: the largest flat face across X that is not the face"""
+    best = {}
+    for s in (1, -1):
+        for f in planar_faces(k.bodies, "x", s):
+            x = round(arr(f.pointOnFace)[0], 2)
+            if x < D.FX - 4:
+                best[(x, s)] = best.get((x, s), 0) + f.area
+    return max(best, key=best.get)
 
 
-def head_rear(k):
-    k.round("split seam", head_seam(k, 1), 0.4, "chamfer")
+def head_half(k):
+    at, s = head_split(k)
+    k.round("split seam at X %.1f" % at, level_rim("x", s, at, lambda m: on_head(m) < 0.15), 0.3, "chamfer", False)
 
 
 def face_plate(k):
-    k.round("face edge", end_rim("x", 1), 0.6, "chamfer", False)
+    k.round("face edge", end_rim("x", 1), 0.4, "chamfer", False)
 
 
-def lift_fork(k):
-    ax = k.L["joints"]["lift"]["axis_point"]
-    far = lambda e: math.hypot(arr(midpoint(e))[0] - ax[0], arr(midpoint(e))[2] - ax[2]) > 6.0
-    k.round("arm edges", where(lambda m, e: straight_along(e, "x", 8.0) and far(e)), 1.2)
+def neck_yoke(k):
+    k.round("outer edges of the cheeks", flank(D.CK1), 0.5, chain=False, whole=True)
+
+
+def disc(k):
+    k.round("rim", end_rim("y", 1 if k.name.endswith("left") else -1), 0.3, "chamfer", False)
+
+
+def deck_bar(k):
+    k.round("rim", end_rim("z", 1), 0.25, "chamfer", False)
 
 
 def wheel(k):
-    name, j = k.name, k.L["joints"]["wheels"]
-    x, z = j["front_axle"] if "front" in name else j["rear_axle"]
-    s = 1 if name.endswith("left") else -1
-    y0, y1 = j["track_y_abs"]
-    cyl = lambda a, b, r: dict(cyl=[[x, s * a, z], [x, s * b, z], r])
-    face = extent(k.bodies, "y", s) * s
-    ring = []
-    for q in (cyl(face - 1.4, face + 1, 9.6),):
-        ring.append(q)
-    k.round("tyre seat edges", where(lambda m, e: math.hypot(m[0] - x, m[2] - z) > 11.5), 0.6, "chamfer", False)
-    groove = k.b.prim(ring[0])[0]
-    hub = k.b.prim(cyl(face - 2.0, face + 1.5, 5.0))[0]
-    k.b.combine(groove, [hub], "cut")
-    targets = [b for b in k.b.bodies() if b.name != groove.name]
-    k.bodies = k.b.cut(targets, [groove], k.log)
-    k.log.append("  %s: hub ring recess 1.4 deep on the outer face" % name)
-    if "d_bore" not in j and name.split("wheel_")[1] in j["driven"]:    # else the layout already has the D
-        # D flat in the round bore, 1.05 above the axis (3 mm N20 shaft, flat to be checked with calipers)
-        k.add("D flat in the motor bore", [dict(box=[x - 1.2, x + 1.2] + sorted([s * (y0 + 0.0), s * 31.4]) + [z + 1.05, z + 1.75])])
+    j = k.L["joints"]["wheels"]
+    x, z = j["front_axle"] if "front" in k.name else j["rear_axle"]
+    s = 1 if k.name.endswith("left") else -1
+    r = max(math.hypot(m[0] - x, m[2] - z) for m in (arr(midpoint(e)) for b in k.bodies for e in b.edges))
+    face = extent(k.bodies, "y", s)
+    at = lambda m: math.hypot(m[0] - x, m[2] - z)
+    k.round("tyre seat edges", where(lambda m, e: at(m) > r - 0.05 and abs(abs(m[1]) - (D.TY0 + D.TY1) / 2) > 4.0), 0.5, "chamfer", False)
+    k.round("rim and hub", where(lambda m, e: 2.6 < at(m) < r - 1.0 and abs(m[1] - face) < 0.6), 0.4, chain=False)
+
+
+def track_walk(k):
+    """(length of the outer face of the track, function: distance -> (x, z, angle of the outward normal from +Z towards +X))"""
+    j = k.L["joints"]["wheels"]
+    (xf, rf), (xr, rr) = j["front_axle"], j["rear_axle"]      # the outer radius is the height of the axle
+    a = math.atan2(rf - rr, xf - xr) + math.asin((rf - rr) / math.hypot(xf - xr, rf - rr))       # slope of the upper run
+    run = xf - xr                                              # both straight runs touch the same two circles: same length
+    legs = [("line", run, (xr - rr * math.sin(a), rr + rr * math.cos(a)), -a), ("arc", rf * (math.pi + a), (xf, rf), rf, -a),
+            ("line", run, (xf, 0.0), math.pi), ("arc", rr * (math.pi - a), (xr, rr), rr, math.pi)]
+
+    def at(d):
+        for leg in legs:
+            if d <= leg[1]:
+                break
+            d -= leg[1]
+        if leg[0] == "line":
+            n = leg[3]
+            return leg[2][0] + d * math.cos(n), leg[2][1] - d * math.sin(n), n
+        n = leg[4] + d / leg[3]
+        return leg[2][0] + leg[3] * math.sin(n), leg[2][1] + leg[3] * math.cos(n), n
+    return sum(leg[1] for leg in legs), at
 
 
 def track(k):
-    j = k.L["joints"]["wheels"]
-    (xf, z), (xr, _), R = j["front_axle"], j["rear_axle"], j["tread_radius"]
+    j, t = k.L["joints"]["wheels"], k.L["interfaces"]["track"]["tread"]
     s = 1 if k.name.endswith("left") else -1
     y0, y1 = sorted([s * (j["track_y_abs"][0] - 1), s * (j["track_y_abs"][1] + 1)])
     for side in (1, -1):
-        k.round("side edge %+d" % side, end_rim("y", side), 0.5, "chamfer")
-    span, depth, width = xf - xr, 0.8, 1.6
-    per = 2 * span + 2 * math.pi * R
-    n = int(per / 4.2)
+        k.round("side edge %+d" % side, end_rim("y", side), 0.4, "chamfer")
+    per, at = track_walk(k)
+    n = int(round(per / t["lug_pitch"]))
+    width, depth = per / n - t["lug_width"], t["lug_height"]
     quads = []
     for i in range(n):
-        d = (i + 0.5) * per / n
-        if d < span:
-            cx, cz, a = xr + d, z + R, 0.0
-        elif d < span + math.pi * R:
-            a = (d - span) / R
-            cx, cz = xf + R * math.sin(a), z + R * math.cos(a)
-        elif d < 2 * span + math.pi * R:
-            cx, cz, a = xf - (d - span - math.pi * R), z - R, math.pi
-        else:
-            a = math.pi + (d - 2 * span - math.pi * R) / R
-            cx, cz = xr + R * math.sin(a), z + R * math.cos(a)
+        cx, cz, a = at((i + 0.5) * per / n)
         quads.append([(cx + u * math.cos(a) + w * math.sin(a), cz - u * math.sin(a) + w * math.cos(a))
-                      for u, w in ((-width / 2, -depth), (width / 2, -depth), (width / 2, depth), (-width / 2, depth))])
-    k.groove_cut("tread grooves %.1f wide, %.1f deep" % (width, depth), quads, y0, y1)
+                      for u, w in ((-width / 2, -depth), (width / 2, -depth), (width / 2 + 0.5, depth), (-width / 2 - 0.5, depth))])
+    k.groove_cut("%d lugs %.1f wide, %.1f high, inside the outer radius" % (n, t["lug_width"], depth), quads, y0, y1)
 
 
-def ear_cap(k):
-    s = 1 if k.name.endswith("left") else -1
-    k.round("rim", end_rim("y", s), 0.25, "chamfer")
-
-
-# ------------------------------------------------------------------ outer shape, rounded before anything is cut into it
-def creases(pred):
-    """convex edges between the side, front and plan outlines of a hull: not on a split plane, longer than 0.1"""
-    return where(lambda m, e: e.length > 0.01 and pred(m, e))
-
-
-def hull_rear_cover(k):
-    k.round("rear corners of the deck and fenders", creases(lambda m, e: m[0] < 20 and m[2] > 41 and not straight_along(e, "z")), 4.0, chain=False)
-
-
-def hull_head_rear(k):
-    at = k.L["interfaces"]["hull"]["head_side_XZ_r"][1][0]
-    k.round("back of the head", creases(lambda m, e: m[0] < at - 0.1), 3.8, chain=False)
-
-
-def hull_head_front(k):
-    H = k.L["interfaces"]["hull"]["head_side_XZ_r"]
-    k.round("corners of the forehead", creases(lambda m, e: H[1][0] + 0.1 < m[0] < H[2][0] - 0.1), 3.0, chain=False)
-
-
-HULL = dict(rear_cover=hull_rear_cover, head_rear=hull_head_rear, head_front=hull_head_front)
-TABLE = dict(chassis=chassis, rear_cover=rear_cover, servo_hood=servo_hood, j12_door=j12_door, head_front=head_front, head_rear=head_rear, face_plate=face_plate,
-             lift_fork=lift_fork)
-PREFIX = dict(wheel_=wheel, track_=track, ear_cap=ear_cap)
+# outer shape, rounded before anything is cut into it: done by the rounded prisms of the layout now
+HULL = {}
+TABLE = dict(chassis=chassis, rear_cover=rear_cover, battery_lid=battery_lid, battery_strip=battery_strip, head_front=head_half, head_rear=head_half,
+             face_plate=face_plate, neck_yoke=neck_yoke, deck_bar=deck_bar)
+PREFIX = dict(wheel_=wheel, track_=track, disc_=disc)
 
 
 def finish(builder, L, name, bodies, log, table=None):

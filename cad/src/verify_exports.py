@@ -1,56 +1,38 @@
 """Host Python. Checks the exported STEP/STL of the printed parts.
 
-  python verify_exports.py [--layout path/layout.json] [--jobs N]
+  python verify_exports.py [--layout path/layout.json] [--jobs N] [--export dir]
 
 1. each STEP is one closed valid solid; volume and bounding box against the layout version
 2. each STL is closed, manifold, one body, in mm, fits a 220 bed; area overhanging more than 45 degrees
-3. exact interference and clearances of the exported parts, bought parts and board in all poses,
-   with the rules of cad/layout/check_layout.py (the exported solids replace its modelled ones)
+3. the whole check of cad/layout/check_layout.py with the exported solids in place of the modelled ones
 4. no exported file over 50 MB, no user name or local path in any of them
-Writes cad/export/verify_log.txt. Exit code 1 on any failure.
+Writes <export>/verify_log.txt (default cad/export). Exit code 1 on any failure.
 """
 import os
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 os.environ.setdefault("OMP_NUM_THREADS", "1")
-import io, sys, json, time, pathlib, contextlib, zipfile
+import io, sys, time, pathlib, contextlib, subprocess, tempfile, zipfile
 from multiprocessing import Pool
 
 sys.dont_write_bytecode = True                  # cad/layout is read only for us
 SRC = pathlib.Path(__file__).resolve().parent
 CAD = SRC.parent
 sys.path.insert(0, str(CAD / "layout"))
-EXPORT = CAD / "export"
+_args = sys.argv[1:]
+_opt = lambda k, d=None: _args[_args.index(k) + 1] if k in _args else d
+if "--export" in _args:
+    os.environ["VIO_EXPORT_DIR"] = str(pathlib.Path(_opt("--export")).resolve() / "step")
+if "--layout" in _args:
+    os.environ["VIO_LAYOUT"] = str(pathlib.Path(_opt("--layout")).resolve())
 
 import numpy as np
 from build123d import import_step
+sys.path.insert(1, str(SRC))
 import layout as G
-import check_layout as C
+import fastgeo as F
+from printbed import TRACKS, turner
 
-_model_part = G.build_part
-_load = G.load
-
-
-def load():
-    path = os.environ.get("VIO_LAYOUT")
-    return json.loads(pathlib.Path(path).read_text()) if path else _load()
-
-
-def exported(name):
-    f = EXPORT / "step" / f"{name}.step"
-    return import_step(str(f)) if f.exists() else None
-
-
-def build_part(p):
-    if p["kind"] == "printed" or p["name"].startswith("track_"):
-        s = exported(p["name"])
-        if s is not None:
-            return G.Compound(list(s.solids()))
-    return _model_part(p)
-
-
-# module level, so that spawned workers get the same substitution
-G.load = load
-G.build_part = build_part
+EXPORT = F.EXPORT.parent
 
 
 def volume(x):
@@ -59,6 +41,24 @@ def volume(x):
     if isinstance(x, list):
         return sum(volume(i) for i in x)
     return sum(s.volume for s in x.solids())
+
+
+def differences(a, b, n=400000, skin=0.08):
+    """(mm3 only in a, mm3 only in b) by random points, for shapes whose boolean fails because nearly every face coincides.
+    A point counts when its neighbours 0.08 away in all six directions agree: meshes of round faces differ by less"""
+    ra, rb = F.Rays(F.triangles(F.ready(a))), F.Rays(F.triangles(F.ready(b)))
+    lo, hi = np.minimum(ra.tri.min((0, 1)), rb.tri.min((0, 1))), np.maximum(ra.tri.max((0, 1)), rb.tri.max((0, 1)))
+    p = np.random.default_rng(1).random((n, 3)) * (hi - lo) + lo
+    cell = float(np.prod(hi - lo)) / n
+    ia, ib = ra.inside(p), rb.inside(p)
+    out = []
+    for r, s, m in ((ra, rb, ia & ~ib), (rb, ra, ib & ~ia)):
+        q = p[m]
+        for d in np.concatenate([np.eye(3), -np.eye(3)]) * skin:
+            if len(q):
+                q = q[r.inside(q + d) & ~s.inside(q + d)]
+        out.append(len(q) * cell)
+    return out
 
 
 def stl_report(path, step_dims):
@@ -101,7 +101,7 @@ def stl_report(path, step_dims):
 
 def part_job(name):
     fails = []
-    L = load()
+    L = F.load()
     p = next(q for q in L["parts"] if q["name"] == name)
     f = EXPORT / "step" / f"{name}.step"
     if not f.exists():
@@ -112,23 +112,29 @@ def part_job(name):
     shells = sum(len(x.shells()) for x in sols)
     if len(sols) != 1 or not valid or shells != 1:
         fails.append(f"{name}: STEP has {len(sols)} solids, {shells} shells, valid={valid}")
-    model = _model_part(p)
+    model = G.build_part(p)
     a, b = sols[0].bounding_box(), model.bounding_box()
     dbb = max(abs(x - y) for x, y in zip(tuple(a.min) + tuple(a.max), tuple(b.min) + tuple(b.max)))
     ve, vm = volume(s), volume(model)
     try:
-        common = volume(G.as_shape(s.intersect(model)))
+        common = F.common_volume(F.ready(s.wrapped), F.ready(model.wrapped))
         if common < 0.5 * min(ve, vm):                # the boolean failed silently: not a measurement
             raise ValueError("boolean")
         added, removed = ve - common, vm - common
     except Exception:
-        added = removed = float("nan")
+        added, removed = differences(s.wrapped, model.wrapped)
+    # the finishing only takes a little away; anything else means that a feature was lost or built wrongly in Fusion
+    lugs = name.startswith("track_")
+    if abs(ve - vm) > (0.3 if lugs else 0.03) * vm + 3 or added > 0.005 * vm + 3 or dbb > 0.4:
+        fails.append(f"{name}: differs from the layout (volume {ve:.0f} / {vm:.0f}, added {added:.0f}, box {dbb:.2f})")
     row = dict(vol=ve, model=vm, added=added, removed=removed, dbb=dbb, stl=None)
     st = EXPORT / "stl" / f"{name}.stl"
     if not st.exists():
         fails.append(f"{name}: no STL export")
     else:
-        r = stl_report(st, (a.size.X, a.size.Y, a.size.Z))
+        turn = turner(p.get("print_down") or TRACKS.get(name, "-Z"))
+        q = np.array([turn(v.X, v.Y, v.Z) for v in sols[0].tessellate(0.02, 0.2)[0]])
+        r = stl_report(st, q.max(0) - q.min(0))
         row["stl"] = r
         for key in ("closed", "oriented", "mm", "fits"):
             if not r[key]:
@@ -158,7 +164,7 @@ def publishable():
             with zipfile.ZipFile(io.BytesIO(data)) as z:
                 for i in z.namelist():
                     scan(f"{label}/{i.rsplit('/', 1)[-1]}", z.read(i))
-    files = [f for f in EXPORT.rglob("*") if f.is_file() and f.suffix in (".step", ".stl", ".json", ".txt")] + [CAD / "vio_shell.f3d"]
+    files = [f for f in EXPORT.rglob("*") if f.is_file() and f.suffix in (".step", ".stl", ".json", ".txt", ".f3d")] + ([CAD / "vio_shell.f3d"] if EXPORT == CAD / "export" else [])
     for f in files:
         if not f.exists():
             fails.append(f"{f.name}: missing")
@@ -179,12 +185,9 @@ class Tee(io.StringIO):
 
 def main():
     t0 = time.time()
-    args = sys.argv[1:]
-    if "--layout" in args:
-        os.environ["VIO_LAYOUT"] = str(pathlib.Path(args[args.index("--layout") + 1]).resolve())
-    jobs = int(args[args.index("--jobs") + 1]) if "--jobs" in args else max(2, min(16, os.cpu_count() - 4))
-    L = load()
-    names = [p["name"] for p in L["parts"] if p["kind"] == "printed" or p["name"].startswith("track_")]
+    jobs = int(_opt("--jobs", 4))
+    L = F.load()
+    names = [p["name"] for p in L["parts"] if F.is_printed(p)]
     out, fails = Tee(), []
     with contextlib.redirect_stdout(out):
         with Pool(jobs) as pool:
@@ -199,20 +202,21 @@ def main():
             tail = "" if not r else f"{r['tris']:6d} {r['dims'][0]:5.1f} x{r['dims'][1]:5.1f} x{r['dims'][2]:5.1f} {r['bed']:6.0f} {r['overhang']:7.0f}"
             print(f"  {name:20s} {row['vol']:9.0f} {row['model']:9.0f} {row['added']:7.0f} {row['removed']:8.0f} {row['dbb']:6.2f} | {tail}")
         print("  (over45 = mm2 of downward faces steeper than 45 degrees above the bed; flat bridges count too)")
-        print("\n== assembly check with the exported parts")
-        argv, sys.argv = sys.argv, ["check_layout.py", "--jobs", str(jobs)]
-        try:
-            C.main()
-        except SystemExit as e:
-            if e.code:
-                fails.append("assembly check failed (see above)")
-        finally:
-            sys.argv = argv
+        print("\n== the check of the layout with the exported parts", flush=True)
+        if any(row is None for _, row, _ in res):
+            print("  not run: exports are missing")
+        else:
+            tmp = pathlib.Path(tempfile.gettempdir()) / f"vio_verify_{os.getpid()}.txt"
+            p = subprocess.run([sys.executable, str(CAD / "layout" / "check_layout.py"), "--exported", "--jobs", str(jobs), "--out", str(tmp)], stdout=subprocess.DEVNULL)
+            print(tmp.read_text(encoding="utf-8") if tmp.exists() else "  no output")
+            tmp.unlink(missing_ok=True)
+            if p.returncode:
+                fails.append("check_layout with the exported parts failed (see above)")
         fails += publishable()
         print("\n" + ("EXPORTS PASS" if not fails else f"EXPORTS FAIL ({len(fails)}):\n  " + "\n  ".join(fails)))
         print(f"({time.time() - t0:.0f} s)")
     EXPORT.mkdir(exist_ok=True)
-    (EXPORT / "verify_log.txt").write_text(out.getvalue())
+    (EXPORT / "verify_log.txt").write_text(out.getvalue(), encoding="utf-8")
     sys.exit(1 if fails else 0)
 
 
