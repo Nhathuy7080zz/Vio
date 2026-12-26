@@ -22,7 +22,7 @@ HULL_RSIDE = HULL_RPLAN = 11.0          # one radius for the long upper edges an
 SPLIT_Z = 37.0                        # chassis / rear cover for X 0..45
 # ---------------------------------------------------------------- board, battery, speaker
 BZ0, BZ1 = 33.0, 34.6                 # board battery face / upper face
-CELL = [27.8, 33.8, -25.0, 25.0, 41.6, 75.6]                                          # upright cell 6 x 50 x 34; stays above the USB plug body (Z 39.7)
+CELL = [27.8, 33.8, -26.0, 26.0, 41.4, 75.9]                                          # upright cell, largest 603450 with its protection board: 6 x 52 x 34.5; stays above the USB plug body (Z 39.7)
 SPK_C, SPK_TILT = (16.8, 61.3), 22.0  # centre of the speaker front (x, z), it looks backwards and this much upwards
 # ---------------------------------------------------------------- drive
 FRONT, REAR = (73.0, 17.0), (27.0, 13.0)      # axle x, z; the outer track radius equals the axle height

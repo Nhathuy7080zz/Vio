@@ -237,7 +237,8 @@ def rod_shape(L, lift_deg):
     k = L["joints"]["lift"]["linkage"]; y = k["rod_plane_y"]
     end = lambda o, r, a: (o[0] + r * math.cos(math.radians(a)), y, o[1] + r * math.sin(math.radians(a)))
     p = end(k["horn_pivot"], k["horn_length"], horn_angle(k, lift_deg)); q = end(k["crank_pivot"], k["crank_length"], lift_deg + k["crank_angle_minus_arm_angle_deg"])
-    return Compound([cylinder(p, q, k["rod_dia"] / 2)]), p, q
+    e = lambda o, d: cylinder(o, (o[0], o[1] + d, o[2]), k["rod_dia"] / 2)                    # bent ends: into the horn (-Y), into the crank (+Y)
+    return Compound([cylinder(p, q, k["rod_dia"] / 2), e(p, -k["rod_end_horn"]), e(q, k["rod_end_crank"])]), p, q
 
 def build_static(L):
     """shapes at head 0 / arm angle 0 (modelling pose)"""

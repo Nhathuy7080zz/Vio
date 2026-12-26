@@ -87,13 +87,15 @@ def screws(C):
     return lines, fails
 
 # ---------------------------------------------------------------- assembly
-def installed_before(L, k):
+def installed_before(L, k, also=()):
+    """parts and screws on the robot before step k. A screw of a sub-assembly on the bench counts only when its parts are there, or travel now (also)"""
     have, scr = [], []
     for st in L["assembly"][:k]:
         for m in st["moves"]:
             if not m["into"]: have += m["parts"]
         scr += st["screws"]
-    return have, scr
+    into = {s["name"]: set(s["into"]) for s in L["screws"]}
+    return have, [s for s in scr if into[s] <= set(have) | set(also)]
 
 def rigid(C, names):
     """[(name, raw, box)] of the solids that can be in the way"""
@@ -135,7 +137,7 @@ def sweep_move(C, k, j):
     if m["into"]:                  # on the bench: what went into the same part before is in the way
         names = list(m["into"]) + [p for q in st["moves"][:j] if q["into"] and q["into"][0] == m["into"][0] for p in q["parts"]]
     else:
-        names, scr = installed_before(C.L, k)
+        names, scr = installed_before(C.L, k, m["parts"])
         for q in st["moves"][:j]:
             if not q["into"]: names += q["parts"]
         names += ["screw_" + s for s in scr]
@@ -183,7 +185,7 @@ def driver(C, k, name):
     bench = st.get("bench_screws", {}).get(name)
     if bench: names = list(bench)
     else:
-        names, scr = installed_before(L, k)
+        names, scr = installed_before(L, k, [n for m in st["moves"] if not m["into"] for n in m["parts"]])
         for m in st["moves"]:
             if not m["into"]: names += m["parts"]
         names += ["screw_" + s for s in scr + st["screws"] if s != name]
@@ -387,7 +389,7 @@ def drivetrain(C):
         if v["rear"] < 150 * 1.25: fails.append("the slower side does not reach 150 mm/s with 25 % in hand")
     pts = [D.belt(g, 200) for g in (-D.TT, -D.TT / 2)]
     ln = [sum(math.dist(q[i - 1], q[i]) for i in range(len(q))) for q in pts]
-    lines.append(f"  track round both wheels: inner face {ln[0]:.1f}, middle {ln[1]:.1f} mm; layout says {L['interfaces']['track'].get('path_length')}, printed 2.5 % shorter {L['interfaces']['track'].get('print_length')}")
+    lines.append(f"  track round both wheels: inner face {ln[0]:.1f}, middle {ln[1]:.1f} mm; layout says {L['interfaces']['track'].get('path_length')}, printed {L['interfaces']['track'].get('print_length')}")
     return lines, fails
 
 def linkage(C):

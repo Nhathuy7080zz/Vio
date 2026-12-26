@@ -356,7 +356,7 @@ def wheel(k):
     face = extent(k.bodies, "y", s)
     at = lambda m: math.hypot(m[0] - x, m[2] - z)
     k.round("tyre seat edges", where(lambda m, e: at(m) > r - 0.05 and abs(abs(m[1]) - (D.TY0 + D.TY1) / 2) > 4.0), 0.5, "chamfer", False)
-    k.round("rim and hub", where(lambda m, e: 2.6 < at(m) < r - 1.0 and abs(m[1] - face) < 0.6), 0.4, chain=False)
+    k.round("rim and hub", where(lambda m, e: 3.4 < at(m) < r - 1.0 and abs(m[1] - face) < 0.6), 0.4, chain=False)
 
 
 def track_walk(k):

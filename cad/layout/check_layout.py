@@ -49,8 +49,9 @@ TOUCH = [("track_", "wheel_"), ("pushrod", "lift_horn"), ("pushrod", "lift_crank
 # running fits: these turn on or in each other with a small designed clearance (>= 0.1)
 JOURNALS = [("lift_crank", "neck_yoke"), ("lift_fork", "neck_yoke"), ("head_journal", "neck_yoke"), ("head_journal", "disc_left"), ("lift_pin", "neck_yoke"), ("head_servo", "neck_yoke")]
 
-# thrust rings: the pair may run at >= 0.1 inside this radius about the head axis, everything outside it keeps MOVE_GAP
-RINGS = {("head_rear", "neck_yoke"): 9.5, ("head_front", "neck_yoke"): 9.5}
+# thrust rings: (radius, axis x z, |Y| of the face they stand on). Inside the radius the pair may run at >= 0.1, everything outside it keeps MOVE_GAP
+RINGS = {("head_rear", "neck_yoke"): (9.5, (D.PX, D.PZ), D.HW), ("head_front", "neck_yoke"): (9.5, (D.PX, D.PZ), D.HW),
+         ("chassis", "wheel_front_right"): (3.3, D.FRONT, 23.4), ("chassis", "wheel_rear_left"): (3.3, D.REAR, 23.4)}
 
 REQUIRED = """main_board battery thermistor motor_front_left motor_rear_right lift_servo head_servo head_horn lift_horn tof audio
  mic_gasket speaker cliff_front_left cliff_front_right cliff_rear_left cliff_rear_right slide_switch dock_screw_left dock_screw_right
@@ -190,11 +191,10 @@ def clearances(C, res, fails):
 
 def rings(C, fails):
     """a pair with thrust rings: the same distance once more with the rings cut off at the side of the head"""
-    axis = (D.PX, D.PZ)
-    for (a, b), r in RINGS.items():
+    for (a, b), (r, axis, y) in RINGS.items():
         if a not in C.B or b not in C.B or not C.wanted(a, b): continue
-        rest = F.without(C.B[a].raw, axis, r, D.HW); best = (9.0, 0, "")
-        for h in C.HSW:
+        rest = F.without(C.B[a].raw, axis, r, y); best = (9.0, 0, "")
+        for h in (C.HSW if C.metas[a]["group"] == "head" else [0.0]):
             d = F.dist(F.place(rest, F.matrix(C.L, C.metas[a]["group"], h, C.LIFTS[0])), C.raw(b)[0], NEAR, True)
             if d is not None and d[0] < best[0]: best = (d[0], h, d[1])
         ok = best[0] >= MOVE_GAP - 1e-3
