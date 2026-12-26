@@ -1,5 +1,7 @@
 # Handoff: Step 2 (main PCB) to Step 3 (shell)
 
+> **Start with [HANDOFF.md](HANDOFF.md).** It holds the current state and lists what is outdated here.
+
 Written 2026-12-25 for the finished board, after its second audit ([05_step2_layout_report.md](05_step2_layout_report.md), section 12). Every position below was measured twice, on `pcb/Vio.kicad_pcb` and on the exported 3D model. Units are mm.
 
 ## 1. Read this first

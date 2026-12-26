@@ -1,12 +1,14 @@
 # Handoff: Step 1 to Step 2 (main PCB)
 
+> **Start with [HANDOFF.md](HANDOFF.md).** It holds the current state and lists what is outdated here.
+
 > Update 2026-12-24: Session 2A is finished. The board is now 58 x 39 mm, J9 and J10 are gone, the total is 2.202.467 VND, and the schematic is in `pcb/`. Read [04_step2_gate_report.md](04_step2_gate_report.md) first. Where this file disagrees, that report is right. The layout is in [05_step2_layout_report.md](05_step2_layout_report.md).
 
 Written 2026-12-24. The user has provisionally locked Step 1. **No KiCad work exists. Start it only when the user says so.** This file holds only what the other documents do not say, or what is easy to miss in them.
 
 ## 1. File map
 
-**Read, in this order** (all in `C:\Users\nhath\Documents\Project\Vio\docs\`):
+**Read, in this order** (all in `docs/`):
 
 | File | Use it for |
 |---|---|
@@ -22,9 +24,9 @@ These files are the source of truth now. Edit them by hand.
 | Path | Why |
 |---|---|
 | `docs\*.old.*` (4 files) | An earlier ESP32-S3 robot. User's files: do not edit or delete |
-| `C:\Users\nhath\Documents\Project\Anki Vector v18 Pro Max\` | That robot's PCB and CAD. Reference only, never reuse |
-| `C:\Users\nhath\Documents\Project\Vio\c5.txt` | Empty stray file |
-| `C:\Users\nhath\AppData\Local\Temp\claude\` | Old generators, patch scripts and backups. **Running `write8.py` or `arch8.py` overwrites the documents above** |
+| `../Anki Vector v18 Pro Max/` (next to the project folder, not in git) | That robot's PCB and CAD. Reference only, never reuse |
+| `c5.txt` | Empty stray file, deleted on 2026-12-26 |
+| Temp folder of the first sessions | Old generators, patch scripts and backups, deleted on 2026-12-26. The documents are edited by hand |
 
 **Outside sources:** KiCad 10.0 is installed. The ESP32-S31 symbol and footprint are not in it. They are in [espressif/kicad-libraries](https://github.com/espressif/kicad-libraries), as `ESP32-S31-WROOM-1`.
 

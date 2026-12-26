@@ -1,5 +1,7 @@
 # Handoff: clean re-route of the main PCB (paused on 2026-12-26)
 
+> **Start with [HANDOFF.md](HANDOFF.md).** It holds the current state and lists what is outdated here.
+
 > **Outdated plan.** After this handoff was written, the user announced changes to parts and architecture, so the PCB will be partly redone in a new session. Take the new parts, placement and pin map from there first.
 >
 > Still useful: `docs/07_pcb_routing_rules.md`, `pcb/tools/check_routing.py`, `open_power.py`, the router and the traps in section 10. Tied to the old placement: all coordinates in `power.py`, the net groups and widths in `export9.py`, the fault list in section 5 and the questions in section 7.
@@ -141,13 +143,14 @@ Resistance: `irdump.py trial.kicad_pcb out.json` with KiCad's Python, then `irso
 | `docs/07_pcb_routing_rules.md` | 22 rules with source and check |
 | `pcb/tools/check_routing.py` | Style checker |
 | `pcb/tools/reroute/` | `power.py` (copper by hand), `export9.py`, `rt9.cpp`, `build9.py`, viewers, DRC helpers, `rules.py`, `open_power.py`, resistance solver, `silk_old.py` (silkscreen script of the first layout) |
+| `pcb/tools/layout_v1/` | The scripts that placed and routed the committed board from scratch, with a README. Start there when a parts change needs a new placement |
 | `docs/img/reroute_wip/` | Five preview pictures. Delete them when the final renders exist |
 | `docs/refs/` | Four PDF guides. Only in the main project folder, on purpose not in git: they are other people's documents and the repository is public |
 
 ## 10. Traps
 
 - `power.py` needs the committed board as input and removes all tracks, vias and areas in its copy. Never point its output at `pcb/Vio.kicad_pcb` before step 7 is done.
-- KiCad was open on the main project folder when this was written, and `pcb/Vio.kicad_pro` there has local changes by KiCad. Do not overwrite that file. Close KiCad before a new board goes in.
+- KiCad rewrites `pcb/Vio.kicad_pro` with its own defaults when it opens the project; that state is committed since 2026-12-26 and changes no rule. Close KiCad before a new board goes in.
 - "0 DRC errors" does not cover open connections. They are in a separate list, `unconnected_items`. Fault 1 was missed for a while because of this.
-- `docs/refs/` is untracked but not ignored. Never run `git add -A` or `git add docs` in the main folder, or the PDFs end up in a public repository.
+- `docs/refs/` is kept out of git only by `.git/info/exclude` on this computer. Never run `git add -A` or `git add docs` in the main folder, or the PDFs end up in a public repository.
 - `kicad-cli` crashes with more than about four DRC runs at once.

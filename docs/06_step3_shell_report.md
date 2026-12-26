@@ -53,7 +53,7 @@ of the two side screws of the neck (cut the thread slowly, tighten lightly).
 
 ## Open points
 
-- **Measure the ToF board (VL53L0X) before printing the chassis.** No drawing of it exists, and its seat is part
+- **Measure the ToF board (VL53L8CX module) before printing the chassis.** No drawing of it exists, and its seat is part
   of the longest print (4 h 16 min).
 - Servo, motor and switch sizes come from shop drawings. Measure them in the order given in `LAYOUT.md`.
 - Try the camera cable with a 12.5 x 75 mm paper strip first.
